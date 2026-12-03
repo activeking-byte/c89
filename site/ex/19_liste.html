@@ -2,7 +2,7 @@
 <p class="ladder">La scala segue l'ordine in cui le operazioni sulle liste si appoggiano l'una all'altra. Il primo gradino costruisce e stampa una lista e poi la scorre in tre modi (contare, sommare, cercare), fino all'inserimento in fondo, che richiede di fermarsi sull'ultimo nodo. Il secondo gradino aggiunge il puntatore al nodo precedente: inserimento in ordine, cancellazioni, deallocazione. Il terzo riscrive le stesse operazioni in forma ricorsiva, con il riaggancio. Il problema finale è un tema d'esame da risolvere in entrambe le forme. In tutti gli esercizi si usano i tipi della lezione, con campo <code>int info</code>; le liste si stampano nel formato <code>3 -&gt; 1 -&gt; NULL</code> (la lista vuota è <code>NULL</code>) e, salvo dove detto, si leggono come interi non negativi terminati da un numero negativo, che non fa parte della lista.</p>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex"><div class="et"><span>1.1</span>Costruire e stampare</div>
+<div class="ex" data-id="19.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Costruire e stampare</div>
 <p>Definisci i tipi ElemLista e ListaDiElem (campi info e prox) e scrivi le funzioni <code>ListaDiElem InsInTesta(ListaDiElem Lista, int Elem)</code>, che aggiunge un nodo con Elem all'inizio e restituisce la nuova lista, e <code>void Stampa(ListaDiElem Lista)</code>, che stampa i valori nel formato <code>3 -&gt; 2 -&gt; 1 -&gt; NULL</code> seguito da un a capo. Il main parte dalla lista vuota, legge gli interi e inserisce ciascuno in testa, poi stampa la lista. Poiché ogni nodo va in testa, la lista esce in ordine inverso. Esempio: con <code>1 2 3 -1</code> si stampa <code>3 -&gt; 2 -&gt; 1 -&gt; NULL</code>. Per liberare la memoria alla fine, il main usa la funzione DeallocaLista che scriverai nell'esercizio 2.4; per ora puoi copiarla dalla lezione.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>1 2 3 -1</code> → <code>3 -&gt; 2 -&gt; 1 -&gt; NULL</code></div>
@@ -12,7 +12,7 @@
 <details><summary>Soluzione</summary><p>Una lista è il puntatore al suo primo nodo, e la lista vuota è NULL: per questo il main inizializza L a NULL. InsInTesta crea il nodo, lo fa puntare al vecchio primo nodo e lo restituisce come nuovo primo; il caso della lista vuota non va trattato a parte, perché il nuovo nodo punta a NULL e diventa l'unico. Il risultato va assegnato a L, altrimenti il main continuerebbe ad avere l'indirizzo del vecchio primo nodo. Stampa avanza con <code>punt = punt-&gt;prox</code> finché punt non diventa NULL, e scrive NULL alla fine.</p><!--code:ex/19_1_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.2</span>Lunghezza</div>
+<div class="ex" data-id="19.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Lunghezza</div>
 <p>Scrivi la funzione iterativa <code>int Lunghezza(ListaDiElem Lista)</code>, che restituisce il numero di nodi. Il main costruisce la lista come in 1.1 e stampa la lunghezza. Esempio: con <code>3 1 4 -1</code> si stampa <code>3</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 1 4 -1</code> → <code>3</code></div>
@@ -22,7 +22,7 @@
 <details><summary>Soluzione</summary><p>È la scansione di Stampa con un contatore al posto della printf: il contatore parte da 0 e cresce di 1 per ogni nodo visitato. Si può avanzare usando direttamente il parametro Lista, perché è una copia del puntatore del main: il main conserva il suo L, che indica ancora il primo nodo. Con la lista vuota il ciclo non gira e si restituisce 0.</p><!--code:ex/19_1_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.3</span>Somma</div>
+<div class="ex" data-id="19.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Somma</div>
 <p>Scrivi la funzione iterativa <code>int Somma(ListaDiElem Lista)</code>, che restituisce la somma dei valori dei nodi (0 per la lista vuota). Il main costruisce la lista come in 1.1 e stampa la somma. Esempio: con <code>3 1 4 -1</code> si stampa <code>8</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 1 4 -1</code> → <code>8</code></div>
@@ -32,7 +32,7 @@
 <details><summary>Soluzione</summary><p>Stessa scansione di 1.2, con un accumulatore che somma <code>p-&gt;info</code>. Qui la scansione è scritta con un for: inizializzazione <code>p = Lista</code>, condizione <code>p != NULL</code>, avanzamento <code>p = p-&gt;prox</code>, che corrispondono a i = 0, i &lt; n, i++ di un array.</p><!--code:ex/19_1_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.4</span>Ricerca</div>
+<div class="ex" data-id="19.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Ricerca</div>
 <p>Scrivi la funzione iterativa <code>ElemLista *Ricerca(ListaDiElem Lista, int Elem)</code>, che restituisce l'indirizzo del primo nodo che contiene Elem, oppure NULL se nessun nodo lo contiene. Il main costruisce la lista come in 1.1, poi legge un intero x e stampa <code>trovato</code> oppure <code>assente</code>. Esempio: con <code>3 1 4 -1 4</code> la lista è 4 → 1 → 3 e si stampa <code>trovato</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 1 4 -1 4</code> → <code>trovato</code></div>
@@ -43,7 +43,7 @@
 <details><summary>Soluzione</summary><p>È la ricerca lineare con cortocircuito della lezione 8. Il ciclo si ferma per uno di due motivi: p è NULL (la lista è finita) oppure p indica un nodo con il valore cercato. In entrambi i casi p è proprio il risultato. L'ordine delle due condizioni conta: <code>p-&gt;info</code> si valuta solo se p non è NULL, grazie al cortocircuito di &amp;&amp;. I primi due casi di prova cercano il valore nel primo e nell'ultimo nodo.</p><!--code:ex/19_1_4.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.5</span>Inserimento in fondo</div>
+<div class="ex" data-id="19.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Inserimento in fondo</div>
 <p>Scrivi la funzione iterativa <code>ListaDiElem InsInFondo(ListaDiElem Lista, int Elem)</code>, che aggiunge un nodo con Elem dopo l'ultimo e restituisce la lista. Il main costruisce la lista inserendo in fondo ogni valore letto, così l'ordine resta quello di lettura, e la stampa. Esempio: con <code>1 2 3 -1</code> si stampa <code>1 -&gt; 2 -&gt; 3 -&gt; NULL</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>1 2 3 -1</code> → <code>1 -&gt; 2 -&gt; 3 -&gt; NULL</code></div>
@@ -55,7 +55,7 @@
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex"><div class="et"><span>2.1</span>Inserimento in ordine</div>
+<div class="ex" data-id="19.2.1" data-g="2" data-usa="19.1.1,19.1.4,19.1.5" data-schemi=""><div class="et"><span>2.1</span>Inserimento in ordine</div>
 <p class="uses">Parte da: 1.1, 1.4, 1.5</p>
 <p>Scrivi la funzione iterativa <code>ListaDiElem InsInOrdine(ListaDiElem Lista, int Elem)</code> che, ricevuta una lista in ordine non decrescente, inserisce un nodo con Elem in modo che la lista resti ordinata; a parità di valore il nuovo nodo va dopo quelli già presenti. Il main parte dalla lista vuota, inserisce in ordine ogni valore letto e stampa la lista. Esempio: con <code>5 9 2 7 -1</code> si stampa <code>2 -&gt; 5 -&gt; 7 -&gt; 9 -&gt; NULL</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -67,7 +67,7 @@
 <details><summary>Soluzione</summary><p>Ci sono due casi. Se la lista è vuota o Elem è minore del primo valore, è l'inserimento in testa di 1.1. Altrimenti si scorre come in 1.4, ma con due puntatori: curs cerca il primo nodo con valore maggiore di Elem, e prec gli resta un passo indietro, perché è il prox di prec che va modificato (come quello dell'ultimo in 1.5). Se curs arriva a NULL il nuovo nodo va in fondo, e la stessa coppia di istruzioni funziona. L'ordine delle due istruzioni finali è obbligato: prima il nuovo nodo punta a curs, poi prec punta al nuovo nodo; invertendole si perderebbe l'indirizzo del resto della lista.</p><!--code:ex/19_2_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.2</span>Cancellare il primo nodo e un valore</div>
+<div class="ex" data-id="19.2.2" data-g="2" data-usa="19.1.4,19.2.1,19.1.5" data-schemi=""><div class="et"><span>2.2</span>Cancellare il primo nodo e un valore</div>
 <p class="uses">Parte da: 1.4, 2.1</p>
 <p>Scrivi la funzione <code>ListaDiElem CancellaPrimo(ListaDiElem Lista)</code>, che elimina il primo nodo liberandone la memoria (la lista vuota resta vuota), e poi la funzione iterativa <code>ListaDiElem Cancella(ListaDiElem Lista, int Elem)</code>, che elimina il primo nodo contenente Elem, se c'è, e usa CancellaPrimo quando quel nodo è il primo. Entrambe restituiscono la lista risultante. Il main costruisce la lista con InsInFondo (1.5), legge x, esegue <code>L = Cancella(L, x)</code> e stampa la lista, poi esegue <code>L = CancellaPrimo(L)</code> e la stampa di nuovo. Esempio: con <code>4 6 9 6 -1 6</code> si stampa <code>4 -&gt; 9 -&gt; 6 -&gt; NULL</code> e poi <code>9 -&gt; 6 -&gt; NULL</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -79,7 +79,7 @@
 <details><summary>Soluzione</summary><p>In CancellaPrimo il punto delicato è l'ordine: l'indirizzo del secondo nodo va salvato prima della free, perché dopo il nodo non si può più leggere; quel secondo nodo è la nuova lista. In Cancella, se il nodo da eliminare è il primo, la lista cambia testa ed è il caso di CancellaPrimo. Altrimenti si scorre con prec e curs come in 2.1, fermandosi sul nodo che contiene Elem; per toglierlo dalla catena, prec lo scavalca (<code>prec-&gt;prox = curs-&gt;prox</code>) e solo dopo lo si libera. Se curs arriva a NULL il valore non c'è e la lista resta com'è.</p><!--code:ex/19_2_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.3</span>Cancellare tutte le occorrenze</div>
+<div class="ex" data-id="19.2.3" data-g="2" data-usa="19.2.2" data-schemi=""><div class="et"><span>2.3</span>Cancellare tutte le occorrenze</div>
 <p class="uses">Parte da: 2.2</p>
 <p>Scrivi la funzione iterativa <code>ListaDiElem CancellaTutti(ListaDiElem Lista, int Elem)</code>, che elimina tutti i nodi contenenti Elem, liberandoli, e restituisce la lista risultante. Il main costruisce la lista con InsInFondo, legge x, cancella tutte le occorrenze di x e stampa la lista. Esempio: con <code>6 1 6 6 2 6 -1 6</code> si stampa <code>1 -&gt; 2 -&gt; NULL</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -90,7 +90,7 @@
 <details><summary>Soluzione</summary><p>Rispetto a 2.2 ci sono due differenze. Il caso "primo nodo" può ripetersi: dopo aver tolto il primo, anche il nuovo primo può contenere Elem, quindi è un ciclo che continua finché la testa va eliminata. Poi, nella scansione con prec e curs, quando si elimina curs prec non deve avanzare: il nuovo successivo di prec, <code>prec-&gt;prox</code>, non è ancora stato controllato, e nel primo caso di prova due 6 sono consecutivi. Si avanza solo quando curs viene tenuto.</p><!--code:ex/19_2_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.4</span>Deallocazione</div>
+<div class="ex" data-id="19.2.4" data-g="2" data-usa="19.1.2,19.2.2" data-schemi=""><div class="et"><span>2.4</span>Deallocazione</div>
 <p class="uses">Parte da: 1.2, 2.2</p>
 <p>Scrivi la funzione iterativa <code>ListaDiElem DeallocaLista(ListaDiElem Lista)</code>, che libera tutti i nodi e restituisce NULL, così che la chiamata <code>L = DeallocaLista(L);</code> lasci in L la lista vuota. Il main costruisce la lista come in 1.1, la stampa, la dealloca e la stampa di nuovo. Esempio: con <code>1 2 3 -1</code> si stampa <code>3 -&gt; 2 -&gt; 1 -&gt; NULL</code> e poi <code>NULL</code>. Se hai valgrind, verifica che al termine non resti memoria allocata.</p>
 <div class="prova"><b>Prova con</b>
@@ -101,7 +101,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex"><div class="et"><span>3.1</span>Scansioni ricorsive</div>
+<div class="ex" data-id="19.3.1" data-g="3" data-usa="19.1.2,19.1.3,19.1.4" data-schemi=""><div class="et"><span>3.1</span>Scansioni ricorsive</div>
 <p class="uses">Parte da: 1.2, 1.3, 1.4</p>
 <p>Riscrivi in forma ricorsiva, senza cicli, le funzioni dei mattoni: <code>int LunghezzaRic(ListaDiElem Lista)</code>, <code>int SommaRic(ListaDiElem Lista)</code> e <code>ElemLista *RicercaRic(ListaDiElem Lista, int Elem)</code>. Il main costruisce la lista come in 1.1, legge x e stampa sulla stessa riga lunghezza, somma e <code>trovato</code> oppure <code>assente</code>, separati da spazi. Esempio: con <code>3 1 4 -1 4</code> si stampa <code>3 8 trovato</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -112,7 +112,7 @@
 <details><summary>Soluzione</summary><p>Una lista è vuota oppure è un nodo seguito da una lista, <code>Lista-&gt;prox</code>: è la riduzione <code>V + 1, n - 1</code> della lezione 17, con la lista vuota al posto di n = 0. La lunghezza è 1 più la lunghezza del resto, la somma è il primo valore più la somma del resto. La ricerca ha due casi base, come Presente nella lezione 17: lista vuota (NULL) e primo nodo con il valore cercato (il suo indirizzo). In tutte e tre il caso base controlla per primo <code>Lista == NULL</code>, così <code>Lista-&gt;info</code> non si legge mai su un puntatore nullo.</p><!--code:ex/19_3_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.2</span>Inserimenti ricorsivi con il riaggancio</div>
+<div class="ex" data-id="19.3.2" data-g="3" data-usa="19.1.1,19.1.5,19.2.1" data-schemi=""><div class="et"><span>3.2</span>Inserimenti ricorsivi con il riaggancio</div>
 <p class="uses">Parte da: 1.1, 1.5, 2.1</p>
 <p>Scrivi in forma ricorsiva <code>ListaDiElem InsInOrdineRic(ListaDiElem Lista, int Elem)</code> e <code>ListaDiElem InsInFondoRic(ListaDiElem Lista, int Elem)</code>, usando InsInTesta di 1.1 nei casi base. Il main costruisce la lista con InsInOrdineRic e la stampa, poi legge x, lo aggiunge in fondo con InsInFondoRic e stampa di nuovo. Esempio: con <code>5 9 2 7 -1 1</code> si stampa <code>2 -&gt; 5 -&gt; 7 -&gt; 9 -&gt; NULL</code> e poi <code>2 -&gt; 5 -&gt; 7 -&gt; 9 -&gt; 1 -&gt; NULL</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -123,7 +123,7 @@
 <details><summary>Soluzione</summary><p>Il caso base di InsInOrdineRic è lo stesso primo caso di 2.1: lista vuota o Elem minore del primo valore, e allora si inserisce in testa. Altrimenti il primo nodo resta al suo posto e Elem va inserito nel resto. La chiamata restituisce il resto aggiornato, che può avere un nuovo primo nodo, e il nodo corrente si riaggancia a ciò che riceve con <code>Lista-&gt;prox = InsInOrdineRic(Lista-&gt;prox, Elem)</code>; poi si restituisce Lista, il cui primo nodo non è cambiato. Così non serve prec: il "precedente" è il nodo della chiamata che attende. InsInFondoRic è lo stesso schema con un solo caso base, la lista vuota, in cui il nuovo nodo è l'intera lista.</p><!--code:ex/19_3_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.3</span>Cancellazione e deallocazione ricorsive</div>
+<div class="ex" data-id="19.3.3" data-g="3" data-usa="19.2.3,19.2.4,19.3.2" data-schemi=""><div class="et"><span>3.3</span>Cancellazione e deallocazione ricorsive</div>
 <p class="uses">Parte da: 2.3, 2.4, 3.2</p>
 <p>Scrivi in forma ricorsiva <code>ListaDiElem CancellaTuttiRic(ListaDiElem Lista, int Elem)</code>, che elimina tutti i nodi contenenti Elem, e <code>ListaDiElem DeallocaListaRic(ListaDiElem Lista)</code>, che libera tutti i nodi e restituisce NULL. Il main costruisce la lista con InsInFondo, legge x, esegue CancellaTuttiRic e stampa la lista, poi la dealloca con DeallocaListaRic e la stampa ancora. Esempio: con <code>6 1 6 6 2 6 -1 6</code> si stampa <code>1 -&gt; 2 -&gt; NULL</code> e poi <code>NULL</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -135,7 +135,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final"><div class="et"><span>F</span>Eliminare i nodi maggiori del successivo</div>
+<div class="ex final" data-id="19.F.1" data-g="F" data-usa="19.1.5,19.2.2,19.2.3,19.3.3" data-schemi=""><div class="et"><span>F</span>Eliminare i nodi maggiori del successivo</div>
 <p class="uses">Si costruisce con: 1.5, 2.2, 2.3, 3.3</p>
 <p>Data una lista di interi, si vogliono eliminare, liberandone la memoria, tutti i nodi il cui valore è strettamente maggiore del valore del nodo che li segue <strong>nella lista originale</strong>. L'ultimo nodo non ha un successivo e non viene mai eliminato. Scrivi la funzione iterativa <code>ListaDiElem EliminaMaggiori(ListaDiElem Lista)</code> e la funzione ricorsiva <code>ListaDiElem EliminaMaggioriRic(ListaDiElem Lista)</code>, che restituiscono la lista risultante; nella versione iterativa puoi usare CancellaPrimo di 2.2. Il main legge la sequenza e con InsInFondo costruisce due liste uguali, A e B; poi applica EliminaMaggiori ad A e la stampa, applica EliminaMaggioriRic a B e la stampa, e infine dealloca entrambe. Esempio: nella lista 3 → 1 → 4 → 1 → 5 → 9 → 2 → 6 si eliminano 3 (seguito da 1), 4 (seguito da 1) e 9 (seguito da 2), e per entrambe le versioni si stampa <code>1 -&gt; 1 -&gt; 5 -&gt; 2 -&gt; 6 -&gt; NULL</code>.</p>
 <div class="prova"><b>Prova con</b>

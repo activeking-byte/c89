@@ -2,7 +2,7 @@
 <p class="ladder">Il primo gradino usa malloc e free nei casi più piccoli possibili (un int, una struct, un array di dimensione letta) e, su carta, insegna a riconoscere i due errori della gestione manuale. Il secondo gradino sposta la malloc dentro una funzione che restituisce l'indirizzo del blocco, e mette insieme i due errori in un unico frammento da correggere. Il terzo gradino progetta lo stato di un array che cresce durante la lettura e di un array dinamico di struct; il problema finale alloca un risultato della dimensione esatta, che si conosce solo dopo averlo calcolato.</p>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex"><div class="et"><span>1.1</span>Un int nello heap</div>
+<div class="ex" data-id="18.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Un int nello heap</div>
 <p>Scrivi un programma che dichiara solo un puntatore <code>int *p</code> (nessuna variabile int), ottiene con malloc lo spazio per un int, controlla che il risultato non sia NULL (in quel caso stampa <code>memoria esaurita</code> e termina), legge un intero nel blocco, stampa il suo doppio e libera il blocco. Esempio: con <code>21</code> si stampa <code>42</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>21</code> → <code>42</code></div>
@@ -12,7 +12,7 @@
 <details><summary>Soluzione</summary><p>Il blocco non ha nome: si raggiunge solo attraverso p, e <code>*p</code> si usa come una normale variabile int. A scanf si passa p e non &amp;p, perché scanf vuole l'indirizzo in cui scrivere e p contiene già l'indirizzo del blocco. <code>sizeof(int)</code> evita di scrivere a mano la dimensione, che dipende dalla macchina. Dopo la free si assegna NULL a p, così il puntatore non resta a indicare memoria restituita.</p><!--code:ex/18_1_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.2</span>Una struct nello heap</div>
+<div class="ex" data-id="18.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Una struct nello heap</div>
 <p>Con il tipo <code>typedef struct { int giorno, mese, anno; } Data;</code>, scrivi un programma che alloca con malloc una sola Data, controlla il risultato come in 1.1, legge nei suoi campi tre interi (giorno, mese, anno) e li stampa nel formato <code>giorno/mese/anno</code>, poi libera il blocco. Esempio: con <code>5 3 2026</code> si stampa <code>5/3/2026</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>5 3 2026</code> → <code>5/3/2026</code></div>
@@ -21,7 +21,7 @@
 <details><summary>Soluzione</summary><p>Rispetto a 1.1 cambia solo il tipo: <code>sizeof(Data)</code> chiede lo spazio per tutti e tre i campi insieme. Ai campi del blocco si accede con <code>-&gt;</code> (lezione 15), perché p è un puntatore alla struct; <code>&amp;p-&gt;giorno</code> è l'indirizzo del campo giorno, da passare a scanf. Un'unica free restituisce l'intera struct.</p><!--code:ex/18_1_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.3</span>Su carta: chi diventa spazzatura</div>
+<div class="ex" data-id="18.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Su carta: chi diventa spazzatura</div>
 <p>Considera il frammento seguente; i blocchi creati alle righe 2, 3 e 7 si chiamano A, B e C.</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 q = malloc(sizeof(int));</code><br><code>4 *p = 1;</code><br><code>5 *q = 2;</code><br><code>6 p = q;</code><br><code>7 q = malloc(sizeof(int));</code><br><code>8 free(p);</code></p>
 <p>Disegna, dopo le righe 3, 6, 7 e 8, a quale blocco punta ciascun puntatore e quali blocchi sono ancora allocati. Indica in quale riga un blocco diventa spazzatura, quale blocco è ancora allocato alla fine e quale istruzione manca per non lasciare memoria occupata. I casi qui sotto sono frammenti più piccoli, con la risposta, per verificare di aver capito la definizione.</p>
@@ -38,7 +38,7 @@
 <tr><td>8</td><td>B (liberato)</td><td>C</td><td>A (spazzatura), C</td></tr></table></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.4</span>Su carta: riferimenti fluttuanti</div>
+<div class="ex" data-id="18.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Su carta: riferimenti fluttuanti</div>
 <p>Considera i due frammenti seguenti. Il primo:</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 *p = 7;</code><br><code>4 q = p;</code><br><code>5 free(p);</code><br><code>6 p = NULL;</code><br><code>7 printf("%d\n", *q);</code></p>
 <p>Il secondo è una funzione: <code>int *F(void) { int x = 5; return &amp;x; }</code>, chiamata con <code>r = F(); printf("%d\n", *r);</code>. Per ciascun frammento indica quale puntatore è fluttuante, da quale riga, e perché il programma ha un comportamento non prevedibile anche se può capitare che stampi il valore "giusto".</p>
@@ -50,7 +50,7 @@
 <details><summary>Soluzione</summary><p>Nel primo frammento la riga 4 fa puntare q allo stesso blocco di p. La riga 5 libera quel blocco, e da quel momento sia p sia q sono fluttuanti; la riga 6 mette in sicurezza p, ma q contiene ancora l'indirizzo del blocco liberato. La riga 7 legge attraverso q: è l'errore. Il blocco liberato può essere già stato riassegnato o no, quindi a volte si legge 7 e a volte altro, e proprio per questo l'errore è difficile da scoprire provando il programma. Nel secondo frammento x è una variabile locale di F, che vive nel record di attivazione sulla pila e sparisce al ritorno: r riceve l'indirizzo di memoria non più valida. È la differenza con il quesito della lezione: là il blocco era nello heap e sopravviveva alla funzione.</p></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.5</span>Un array di dimensione letta</div>
+<div class="ex" data-id="18.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Un array di dimensione letta</div>
 <p>Scrivi un programma che legge n (n ≥ 1), alloca con <code>malloc(n * sizeof(int))</code> un array di n interi, controlla il risultato come in 1.1, vi legge n interi e li stampa in ordine inverso, separati da uno spazio, poi libera l'array. Non c'è nessun limite massimo a n. Esempio: con <code>3 1 2 3</code> si stampa <code>3 2 1</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 1 2 3</code> → <code>3 2 1</code></div>
@@ -61,7 +61,7 @@
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex"><div class="et"><span>2.1</span>Una funzione che crea un int</div>
+<div class="ex" data-id="18.2.1" data-g="2" data-usa="18.1.1" data-schemi=""><div class="et"><span>2.1</span>Una funzione che crea un int</div>
 <p class="uses">Parte da: 1.1</p>
 <p>Scrivi la funzione <code>int *NuovoInt(int v)</code>, che alloca un int nello heap, gli assegna v e restituisce l'indirizzo del blocco (oppure NULL se la memoria è esaurita). Il main legge due interi x e y, crea due blocchi con NuovoInt, stampa la somma dei due valori leggendoli attraverso i puntatori e libera entrambi i blocchi. Esempio: con <code>3 4</code> si stampa <code>7</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -71,7 +71,7 @@
 <details><summary>Soluzione</summary><p>È 1.1 diviso tra due funzioni. La variabile p di NuovoInt sta nel suo record di attivazione e sparisce al ritorno, ma il suo valore, l'indirizzo del blocco, viene restituito e copiato in a o in b; il blocco sta nello heap e resta allocato. Per questo la free deve farla il main, che è l'unico ad avere ancora l'indirizzo. <code>free(NULL)</code> non fa nulla, quindi il main può liberare senza controllare.</p><!--code:ex/18_2_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.2</span>La data precedente</div>
+<div class="ex" data-id="18.2.2" data-g="2" data-usa="18.1.2,18.2.1" data-schemi=""><div class="et"><span>2.2</span>La data precedente</div>
 <p class="uses">Parte da: 1.2, 2.1</p>
 <p>Con il tipo Data di 1.2, scrivi la funzione <code>Data *NuovaData(int g, int m, int a)</code>, che crea una Data nello heap con quei valori e ne restituisce l'indirizzo, e la funzione <code>int Precede(Data *d1, Data *d2)</code>, che restituisce 1 se *d1 viene strettamente prima di *d2 nel calendario e 0 altrimenti. Il main legge due date (sei interi: giorno, mese, anno della prima, poi della seconda), le crea con NuovaData, stampa nel formato di 1.2 quella che viene prima (se sono uguali, la prima letta) e libera i blocchi. Esempio: con <code>5 3 2026 1 12 2025</code> si stampa <code>1/12/2025</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -82,7 +82,7 @@
 <details><summary>Soluzione</summary><p>NuovaData è NuovoInt di 2.1 con la struct di 1.2 al posto dell'int: si alloca, si riempiono i campi con <code>-&gt;</code> e si restituisce l'indirizzo. Precede confronta prima gli anni; solo se sono uguali conta il mese, e solo se anche i mesi sono uguali conta il giorno. Il puntatore prima non ha un blocco suo: indica uno dei due blocchi già esistenti, per questo non va liberato a parte; le free sono due, una per malloc.</p><!--code:ex/18_2_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.3</span>Copia dei pari nella misura esatta</div>
+<div class="ex" data-id="18.2.3" data-g="2" data-usa="18.1.5,18.2.1" data-schemi=""><div class="et"><span>2.3</span>Copia dei pari nella misura esatta</div>
 <p class="uses">Parte da: 1.5, 2.1</p>
 <p>Scrivi la funzione <code>int *CopiaPari(int V[], int n, int *pm)</code>, che crea un nuovo array dinamico contenente, nell'ordine, i soli elementi pari di V, lungo esattamente quanto serve, e ne restituisce l'indirizzo; la lunghezza va scritta in *pm. Se non ci sono pari la funzione non alloca nulla, scrive 0 in *pm e restituisce NULL. Il main legge n (n ≥ 1) e n interi in un array dinamico come in 1.5, chiama CopiaPari e stampa i pari separati da uno spazio, oppure <code>nessun pari</code>; alla fine libera entrambi gli array. Esempio: con <code>6 1 2 3 4 5 6</code> si stampa <code>2 4 6</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -93,7 +93,7 @@
 <details><summary>Soluzione</summary><p>Per allocare la misura esatta bisogna conoscerla prima di chiamare malloc: perciò una prima scansione conta i pari, poi si alloca, poi una seconda scansione li copia con due indici, la copia selettiva della lezione 9. Come in 2.1, l'array creato sopravvive alla funzione e lo libera il main. La lunghezza è un secondo risultato e torna attraverso il puntatore pm (lezione 14).</p><!--code:ex/18_2_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.4</span>Su carta: trova e correggi</div>
+<div class="ex" data-id="18.2.4" data-g="2" data-usa="18.1.3,18.1.4" data-schemi=""><div class="et"><span>2.4</span>Su carta: trova e correggi</div>
 <p class="uses">Parte da: 1.3, 1.4</p>
 <p>Il frammento seguente dovrebbe creare in q una copia del valore di p, incrementarla, stampare 11 e liberare tutta la memoria:</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 q = malloc(sizeof(int));</code><br><code>4 *p = 10;</code><br><code>5 q = p;</code><br><code>6 free(p);</code><br><code>7 *q = *q + 1;</code><br><code>8 printf("%d\n", *q);</code><br><code>9 free(q);</code></p>
@@ -106,7 +106,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex"><div class="et"><span>3.1</span>Un array che cresce</div>
+<div class="ex" data-id="18.3.1" data-g="3" data-usa="18.1.5,18.2.3" data-schemi=""><div class="et"><span>3.1</span>Un array che cresce</div>
 <p class="uses">Parte da: 1.5, 2.3</p>
 <p>Scrivi un programma che legge interi non negativi terminati da un negativo, senza sapere quanti sono, li conserva in un array dinamico e poi li stampa in ordine inverso, separati da uno spazio; se non ci sono dati stampa <code>nessun dato</code>. L'array parte con spazio per 2 elementi; quando è pieno e arriva un nuovo dato, il programma alloca un array grande il doppio, vi copia gli elementi, libera il vecchio e continua con il nuovo. Non usare funzioni di libreria diverse da malloc e free. Esempio: con <code>1 2 3 4 5 -1</code> l'array passa da 2 a 4 e poi a 8 posti, e si stampa <code>5 4 3 2 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -118,7 +118,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è fatto di tre variabili: V, l'indirizzo del blocco in uso; cap, quanti posti ha; n, quanti ne sono occupati, che è anche l'indice del primo posto libero. All'inizio n = 0 e cap = 2. Prima di inserire un dato si controlla n == cap: se il blocco è pieno se ne crea uno di 2 · cap posti, si copiano gli n elementi (lezione 8), si libera il vecchio e V riceve l'indirizzo del nuovo. Liberare il vecchio prima di perdere il suo indirizzo evita la spazzatura (1.3); assegnare V = nuovo subito dopo la free evita di usare un riferimento fluttuante (1.4). L'ultimo caso di prova riempie l'array senza raddoppiarlo, il primo lo raddoppia due volte.</p><!--code:ex/18_3_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.2</span>Studenti sopra la media</div>
+<div class="ex" data-id="18.3.2" data-g="3" data-usa="18.1.2,18.1.5" data-schemi=""><div class="et"><span>3.2</span>Studenti sopra la media</div>
 <p class="uses">Parte da: 1.2, 1.5</p>
 <p>Con il tipo <code>typedef struct { int matricola, voto; } Studente;</code>, scrivi un programma che legge n (n ≥ 1), alloca un array dinamico di n Studente, vi legge n coppie matricola-voto e stampa, una per riga e nell'ordine di lettura, le matricole degli studenti con voto strettamente maggiore della media; se non ce n'è nessuno stampa <code>nessuno</code>. Il confronto con la media deve essere esatto, senza numeri in virgola. Esempio: con <code>3 101 24 102 30 103 18</code> la media è 24 e si stampa <code>102</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -131,7 +131,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final"><div class="et"><span>F</span>Fusione senza ripetizioni nella misura esatta</div>
+<div class="ex final" data-id="18.F.1" data-g="F" data-usa="18.1.5,18.2.3" data-schemi=""><div class="et"><span>F</span>Fusione senza ripetizioni nella misura esatta</div>
 <p class="uses">Si costruisce con: 1.5, 2.3 e la fusione della lezione 9</p>
 <p>Si leggono due array: prima la lunghezza n (n ≥ 1) e gli n elementi del primo, poi la lunghezza m (m ≥ 1) e gli m elementi del secondo. Ciascun array è in ordine strettamente crescente. Scrivi un programma che memorizza i due array in array dinamici e costruisce un terzo array dinamico, lungo <strong>esattamente</strong> quanto il risultato, che contiene in ordine crescente tutti i valori presenti in almeno uno dei due, ognuno una sola volta; poi lo stampa con gli elementi separati da uno spazio e libera tutta la memoria. Organizza il lavoro con una funzione <code>int Fusione(int A[], int n, int B[], int m, int C[])</code> che esegue la fusione e restituisce il numero di elementi del risultato, e che scrive in C solo se C non è NULL: il main la chiama una prima volta con NULL per conoscere la dimensione, alloca C e la chiama una seconda volta per riempirlo. Esempio: con <code>4 1 3 5 7 3 3 4 7</code> (primo array 1 3 5 7, secondo 3 4 7) si stampa <code>1 3 4 5 7</code>.</p>
 <div class="prova"><b>Prova con</b>

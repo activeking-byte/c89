@@ -101,6 +101,29 @@ Attenzione all'output: se un programma stampa un messaggio di richiesta (es. "vo
 dell'output atteso; preferisci programmi che NON stampano messaggi di richiesta, così i casi di prova
 restano puliti.
 
+## Metadati
+
+Ogni `<div class="ex">` porta quattro attributi, letti da `tools/novice/exmeta.py` (`python3 -I tools/novice/exmeta.py --root .` stampa il numero di esercizi per lezione e fallisce se ne manca uno):
+
+```html
+<div class="ex" data-id="08.2.1" data-g="2" data-usa="08.1.1,08.1.3" data-schemi="">
+<div class="ex final" data-id="17.F.2" data-g="F" data-usa="17.1.2,17.1.5,17.3.3" data-schemi="">
+```
+
+- `data-id`: `NN.G.K`, con NN il prefisso numerico del file della lezione (`08`, `02b`), G il gradino (0, 1, 2, 3, F, R) e K il numero dentro il gradino. Il problema finale è `NN.F.1`; se la lezione ne ha due, con `F1` e `F2` nel `<span>`, sono `NN.F.1` e `NN.F.2`. L'id è unico e il numero del `<span>` dell'intestazione resta quello letto dallo studente (`1.1`, `F`, `F1`).
+- `data-g`: il gradino, cioè `0`, `1`, `2`, `3`, `F` o `R`.
+- `data-usa`: id completi, separati da virgola, degli esercizi su cui l'esercizio si appoggia. Si ricavano dal testo ("Parte da: 1.2", "Si costruisce con: 1.3, 2.2", "riusa 2.1", "dell'esercizio 1.4 della lezione 13") e mai oltre: se il testo non cita un esercizio precedente il valore è vuoto (`data-usa=""`). I riferimenti a lezioni senza un id preciso ("la fusione della lezione 9") e quelli ai file degli appunti del corso non entrano. Ogni id citato esiste e viene prima nell'ordine di pagina.
+- `data-schemi`: id degli schemi usati, separati da virgola; vuoto finché non esiste il catalogo degli schemi.
+- Solo palestra: `data-lez="05,08"`, le lezioni di cui servono i contenuti.
+
+Nella scala di una lezione l'esercizio ha `lez` pari alla sola lezione corrente. Un esercizio senza `data-id` è un errore.
+
+### Gradino 0 e Ripasso
+
+- **Gradino 0 · base base** (`G` = 0, 4-6 esercizi) viene prima del gradino 1: ogni esercizio introduce un solo elemento della lezione in un programma di poche righe. Intestazione `<h3 class="step">Gradino 0 · base base</h3>`, numerazione `0.1`, `0.2`, …, soluzioni `code/ex/NN_0_K.c`.
+- **Ripasso** (`G` = R, 2-3 esercizi) viene dopo il problema finale, dalla lezione 05 in poi: mescola la lezione corrente con almeno una lezione precedente non adiacente, e dichiara `data-usa` e `data-schemi`. Intestazione `<h3 class="step">Ripasso</h3>`, numerazione `R1`, `R2`, … nel `<span>`, id `NN.R.1`, `NN.R.2`, …, soluzioni `code/ex/NN_R_K.c`.
+- Formato, "Prova con", soluzione con il ragionamento prima del codice e test `code/ex/test_NN.sh`: come per gli altri gradini.
+
 ## Cosa introduce ogni lezione (concetti disponibili)
 
 1  macchina — variabili int, assegnamento, stato, scambio con variabile ausiliaria (solo carta)
