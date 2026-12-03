@@ -1,10 +1,12 @@
-.PHONY: all build test audit trace help
+.PHONY: all build test audit trace help check-syntax novice-views
 
 help:
 	@echo "make build   - genera dist/C89_piramide.html"
 	@echo "make test    - esegue tutti i test delle soluzioni (code/ex/test_NN.sh)"
 	@echo "make audit   - controlla l'ordine dei concetti nelle lezioni"
 	@echo "make trace NAME=t05_somma INPUT='4 7 2 -1' - rigenera una traccia (serve gdb)"
+	@echo "make check-syntax - controlla che il codice mostrato non usi costrutti non ancora spiegati (usa novice-views)"
+	@echo "make novice-views - rigenera tools/novice/build (used.json, prose/, student/)"
 	@echo "make all     - test + audit + build"
 
 build:
@@ -19,5 +21,14 @@ audit:
 
 trace:
 	cd site && ./trace.sh $(NAME) "$(INPUT)" && python3 post.py $(NAME) "$(INPUT)"
+
+novice-views:
+	python3 -I tools/novice/extract.py --root .
+	python3 -I tools/novice/prose.py --root .
+	python3 -I tools/novice/student_view.py --root .
+
+check-syntax: novice-views
+	python3 -I -m unittest discover -s tools/novice -p 'test_*.py'
+	python3 -I tools/novice/check.py --root .
 
 all: test audit build
