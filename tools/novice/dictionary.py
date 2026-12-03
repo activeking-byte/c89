@@ -23,12 +23,15 @@ def load(root=None):
     build = build_dir(root)
     raw = {}
     for p in sorted(glob.glob(os.path.join(T, "explained_*.json"))):
-        raw.update(json.load(open(p, encoding="utf-8")))
+        with open(p, encoding="utf-8") as f:
+            raw.update(json.load(f))
     lessons = sorted(f[:-4] for f in os.listdir(os.path.join(build, "prose")))
-    vocab = set(json.load(open(os.path.join(T, "vocab.json"))))
+    with open(os.path.join(T, "vocab.json")) as f:
+        vocab = set(json.load(f))
     out, rejected = [], []
     for les in lessons:
-        txt = _norm(open(os.path.join(build, "prose", les + ".txt"), encoding="utf-8").read())
+        with open(os.path.join(build, "prose", les + ".txt"), encoding="utf-8") as f:
+            txt = _norm(f.read())
         d = {}
         for e in raw.get(les, []):
             ok = e.get("f") in vocab and _norm(e.get("quote", "")) in txt and len(e.get("quote", "")) >= 15

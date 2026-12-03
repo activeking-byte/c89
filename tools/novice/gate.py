@@ -30,7 +30,9 @@ def check_code(root, lesson, src):
     # costrutti visti negli esempi della lezione (non nelle soluzioni) fino a LESSON: imitabili
     seen = set()
     used_json = os.path.join(build_dir(root), "used.json")
-    for L in json.load(open(used_json, encoding="utf-8")):
+    with open(used_json, encoding="utf-8") as f:
+        used_all = json.load(f)
+    for L in used_all:
         for f, us in L["used"].items():
             if any(u["kind"] in ("lezione:codice", "lezione:traccia") for u in us):
                 seen.add(f)
@@ -55,7 +57,8 @@ def main(argv):
     else:
         ap.error("servono LEZIONE ESERCIZIO SOLUZIONE.c (con PROJECT_DIR opzionale in testa)")
     root = os.path.abspath(root)
-    src = open(sol, encoding="utf-8").read()
+    with open(sol, encoding="utf-8") as f:
+        src = f.read()
     bad, imit = check_code(root, lesson, src)
     if imit:
         print("AVVISO: costrutti copiati dagli esempi ma mai spiegati fin qui: " + ", ".join(sorted(imit)))
@@ -72,7 +75,8 @@ def run_cases(root, lesson, exid, sol):
     p = os.path.join(root, "site", "ex", lesson + ".html")
     if not os.path.exists(p):
         p = os.path.join(root, "site", "ch", lesson + ".html")
-    h = open(p, encoding="utf-8").read()
+    with open(p, encoding="utf-8") as f:
+        h = f.read()
     blocks = re.split(r'<div class="ex(?: final)?"><div class="et"><span>', h)[1:]
     blk = next((b for b in blocks if b.startswith(exid + "<")), None)
     if blk is None:

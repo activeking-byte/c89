@@ -29,19 +29,15 @@ def _lezioni(root):
     return out
 
 
-def _catalogo(root):
-    """schema -> prefisso della lezione di introduzione. Senza il modulo schemi: catalogo vuoto."""
+def _catalogo(root, lez):
+    """schema -> prefisso della lezione di introduzione (None se sconosciuta).
+    schemi.load(root) -> {id: {"nome": str, "lez": "06_metodo"}}. Senza il modulo: catalogo vuoto."""
     try:
         import schemi
     except ImportError:
         return {}
-    cat = schemi.load(root)
-    items = cat.items() if isinstance(cat, dict) else ((s["id"], s) for s in cat)
-    out = {}
-    for nome, s in items:
-        lez = s.get("lez") or s.get("lezione") if isinstance(s, dict) else s
-        out[nome] = str(lez) if lez is not None else None
-    return out
+    stem_a_prefisso = {v: k for k, v in lez.items()}
+    return {nome: stem_a_prefisso.get(s.get("lez")) for nome, s in schemi.load(root).items()}
 
 
 def _snippet(root, rif):
@@ -61,7 +57,7 @@ def problemi(root):
     root = os.path.abspath(root)
     lez = _lezioni(root)
     pos = {k: i for i, k in enumerate(lez)}
-    catalogo = _catalogo(root)
+    catalogo = _catalogo(root, lez)
     esercizi = exmeta.load(root)
     out, per_id = [], {}
     for e in esercizi:
@@ -80,7 +76,9 @@ def problemi(root):
         for s in e["schemi"]:
             if s not in catalogo:
                 out.append("%s: schema %s inesistente" % (e["id"], s))
-            elif ultima and catalogo[s] in pos and pos[catalogo[s]] > pos[ultima]:
+            elif catalogo[s] is None:
+                out.append("%s: schema %s ha una lezione di introduzione sconosciuta" % (e["id"], s))
+            elif ultima and pos[catalogo[s]] > pos[ultima]:
                 out.append("%s: schema %s introdotto alla lezione %s, che è successiva" % (e["id"], s, catalogo[s]))
         if ultima is None:
             continue
