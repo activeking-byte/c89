@@ -85,30 +85,30 @@ def run_cases(root, lesson, exid, sol):
             cs = re.findall(r"<code>(.*?)</code>", m.group(1), re.S)
             if len(cs) >= 2 and "→" in m.group(1):
                 cases.append(tuple(html.unescape(re.sub("<[^>]+>", "", c)) for c in cs[:2]))
-    tmp = tempfile.mkdtemp()
-    exe = os.path.join(tmp, "a.out")
-    c = subprocess.run(["gcc", "-std=c89", "-pedantic", "-Wall", "-Wextra", "-Werror", "-o", exe, sol, "-lm"],
-                       capture_output=True, text=True)
-    if c.returncode:
-        print("NON COMPILA:\n" + c.stderr)
-        return 3
-    if not cases:
-        print("COMPILA. Nessun caso 'Prova con' leggibile automaticamente: verifica a mano.")
-        print(re.sub(r"<[^>]+>", "", pr.group(1)) if pr else "")
-        return 0
-    fail = 0
-    for i, o in cases:
-        inp = i.replace("↵", "\n") + "\n"
-        exp = o.replace("↵", "\n")
-        try:
-            r = subprocess.run([exe], input=inp, capture_output=True, text=True, timeout=5, cwd=tmp)
-            got = r.stdout + r.stderr
-        except subprocess.TimeoutExpired:
-            got = "<TIMEOUT>"
-        ok = got.rstrip("\n") == exp.rstrip("\n")
-        fail += not ok
-        print(("OK      " if ok else "FALLITO ") + repr(i), "" if ok else "\n   atteso: %r\n   uscito: %r" % (exp, got))
-    return 1 if fail else 0
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = os.path.join(tmp, "a.out")
+        c = subprocess.run(["gcc", "-std=c89", "-pedantic", "-Wall", "-Wextra", "-Werror", "-o", exe, sol, "-lm"],
+                           capture_output=True, text=True)
+        if c.returncode:
+            print("NON COMPILA:\n" + c.stderr)
+            return 3
+        if not cases:
+            print("COMPILA. Nessun caso 'Prova con' leggibile automaticamente: verifica a mano.")
+            print(re.sub(r"<[^>]+>", "", pr.group(1)) if pr else "")
+            return 0
+        fail = 0
+        for i, o in cases:
+            inp = i.replace("↵", "\n") + "\n"
+            exp = o.replace("↵", "\n")
+            try:
+                r = subprocess.run([exe], input=inp, capture_output=True, text=True, timeout=5, cwd=tmp)
+                got = r.stdout + r.stderr
+            except subprocess.TimeoutExpired:
+                got = "<TIMEOUT>"
+            ok = got.rstrip("\n") == exp.rstrip("\n")
+            fail += not ok
+            print(("OK      " if ok else "FALLITO ") + repr(i), "" if ok else "\n   atteso: %r\n   uscito: %r" % (exp, got))
+        return 1 if fail else 0
 
 
 if __name__ == "__main__":

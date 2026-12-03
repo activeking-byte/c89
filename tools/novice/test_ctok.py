@@ -1,4 +1,4 @@
-"""Test di ctok.features. Uso: python3 -I -m unittest tools/novice/test_ctok.py"""
+"""Test di ctok.features. Uso: python3 -I -m unittest discover -s tools/novice -p 'test_*.py'"""
 import os
 import sys
 import unittest

@@ -17,6 +17,9 @@ ROOT = os.path.abspath(ARGS.root)
 OUT = ARGS.out or os.path.join(build_dir(ROOT), "prose")
 SITE = os.path.join(ROOT, "site")
 os.makedirs(OUT, exist_ok=True)
+for _f in os.listdir(OUT):
+    if _f.endswith(".txt"):
+        os.remove(os.path.join(OUT, _f))
 
 
 def _splice(s, lad):
