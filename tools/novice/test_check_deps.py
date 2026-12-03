@@ -3,7 +3,9 @@ import json
 import os
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_deps
@@ -71,6 +73,31 @@ class DipendenzeTest(unittest.TestCase):
 
     def test_esercizio_senza_codice_tollerato(self):
         self.assertEqual(self.prob(esercizi_05=ex("05.1.1")), [])
+
+
+class SchemiTest(unittest.TestCase):
+    def prob(self, catalogo, **kw):
+        stub = types.ModuleType("schemi")
+        stub.load = lambda root: catalogo
+        with tempfile.TemporaryDirectory() as root:
+            progetto(root, **kw)
+            with mock.patch.dict(sys.modules, {"schemi": stub}):
+                return check_deps.problemi(root)
+
+    def test_schema_introdotto_dopo(self):
+        p = self.prob({"x": {"nome": "X", "lez": "08_array"}}, esercizi_05=ex("05.1.1", schemi="x"))
+        self.assertEqual(len(p), 1)
+        self.assertTrue(p[0].startswith("05.1.1") and "introdotto" in p[0] and "08" in p[0], p)
+
+    def test_schema_stessa_lezione_o_prima(self):
+        cat = {"x": {"nome": "X", "lez": "05_cicli"}}
+        self.assertEqual(self.prob(cat, esercizi_05=ex("05.1.1", schemi="x"),
+                                   esercizi_08=ex("08.1.1", schemi="x")), [])
+
+    def test_schema_lezione_sconosciuta(self):
+        p = self.prob({"x": {"nome": "X", "lez": "99_boh"}}, esercizi_05=ex("05.1.1", schemi="x"))
+        self.assertEqual(len(p), 1)
+        self.assertIn("sconosciut", p[0])
 
 
 if __name__ == "__main__":
