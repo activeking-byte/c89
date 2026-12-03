@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C89 a piramide</title>
+<style>
+/* VOICE: un manuale di laboratorio, calmo e preciso
+   IDEA: la memoria della macchina vista dal vivo, un passo alla volta
+   PICTURE: lo stepper (codice a sinistra, memoria a destra) e la piramide delle lezioni
+   COLOUR and TYPE: notte profonda, verde fosforo per i valori, ambra per la riga corrente; Inter + JetBrains Mono
+   LAYOUT: una lezione per volta, colonna di lettura stretta, strumenti larghi */
+:root{
+  --bg:#0c0e12; --p1:#13161d; --p2:#191d26; --ln:#262c39; --tx:#dde1e8; --t2:#a2aabb; --t3:#6e778b;
+  --acc:#f0b45c; --ok:#6fd0a0; --bad:#ec7b72; --blu:#86aef0; --vio:#bda2ef;
+  --sans:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.62 var(--sans);overflow-x:clip}
+a{color:var(--blu)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:#0c0e12ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.top b{font-size:15px;letter-spacing:.01em}
+.top .sp{flex:1}
+.top button,.btn{font:600 14px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.top button:hover,.btn:hover{border-color:var(--acc)}
+.bar{width:140px;height:6px;background:var(--ln);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.ptx{font-size:13px;color:var(--t2)}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.read{max-width:760px}
+/* mappa */
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:8px 0 10px;text-wrap:balance}
+.hero p{color:var(--t2);max-width:720px;margin:0 0 6px}
+.pyr{display:flex;flex-direction:column;gap:14px;margin:28px 0}
+.lvl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:stretch}
+.lvl .ln{font-size:13px;color:var(--t2);padding-top:10px}
+.lvl .ln strong{display:block;color:var(--acc);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px;border-radius:12px;background:var(--p1);border:1px solid var(--ln)}
+.card{flex:1 1 190px;max-width:260px;text-align:left;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--tx);cursor:pointer;font:inherit}
+.card:hover{border-color:var(--acc)}
+.card .k{font:600 12px var(--mono);color:var(--t3)}
+.card .t{display:block;font-weight:650;font-size:15px;line-height:1.3;margin:2px 0}
+.card .r{font-size:12px;color:var(--t3)}
+.card.done{border-color:#2f6b52}.card.done .k::after{content:" ✓";color:var(--ok)}
+.card.next{box-shadow:0 0 0 2px var(--acc) inset}
+@media(max-width:700px){.lvl{grid-template-columns:1fr}.lvl .ln{padding:0}}
+/* lezione */
+.lh .meta{font-size:13px;color:var(--t2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;font:600 12px var(--sans);padding:3px 9px;border-radius:20px;background:var(--p2);border:1px solid var(--ln);color:var(--t2);cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--tx)}
+.lh h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0 6px;text-wrap:balance}
+.goal{color:var(--t2);font-size:17px;margin:0 0 18px}
+h2{font-size:23px;line-height:1.2;margin:38px 0 8px}
+h3{font-size:18px;margin:26px 0 4px;color:#f2f3f6}
+p{margin:10px 0}
+code{font:13.5px var(--mono);background:#1b2030;border:1px solid #273046;border-radius:5px;padding:1px 5px;color:#f3d8a8;overflow-wrap:anywhere}
+.key{border-left:4px solid var(--acc);background:linear-gradient(90deg,#f0b45c14,transparent 70%);padding:12px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-size:18px}
+.key b{display:block;font-size:12px;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}
+.why{background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 16px;font-size:15px;color:var(--t2)}
+.trap{border:1px solid #5a2f2c;background:#1f1514;border-radius:10px;padding:10px 16px;margin:16px 0;font-size:15.5px}
+.trap b{color:var(--bad)}
+.note{border:1px solid #3e3459;background:#17141f;border-radius:10px;padding:10px 16px;margin:16px 0;font-size:15px}
+.note b{color:var(--vio)}
+.sum{border:1px solid #24503f;background:#111b17;border-radius:12px;padding:14px 18px;margin:30px 0 10px}
+.sum b{color:var(--ok)}
+figure.code{margin:14px 0;background:#090b0e;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+figure.code figcaption{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--t2);background:var(--p1);padding:6px 12px;border-bottom:1px solid var(--ln)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 var(--mono);color:#cfd6e2;tab-size:3}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.k_{color:#e7a0d6}.l_{color:#86c9ea}.m_{color:#f0b45c}.c_{color:#6c7a92;font-style:italic}.p_{color:#a6d77f}.s_{color:#eac27e}.n_{color:#f59f7c}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--ln);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--p2);font-size:13px;color:var(--t2)}
+.scroll{overflow-x:auto}
+.fig{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig .cap{font-size:13px;color:var(--t3);margin-top:4px}
+
+function initBits(w){let v=+(w.dataset.v||0);
+  w.innerHTML='<div class="bits"></div><div class="rd"><div><span>come naturale (senza segno)</span><strong class="u"></strong></div><div class="sg"><span>in complemento a 2</span><strong class="c"></strong></div><div><span>esadecimale</span><strong class="h"></strong></div></div>'+
+   '<div class="bb"><button class="btn" data-x="-1">− 1</button><button class="btn" data-x="1">+ 1</button><button class="btn" data-x="inv">inverti i bit</button><button class="btn" data-x="neg">inverti e somma 1</button><button class="btn" data-x="0">azzera</button></div>'+
+   '<div class="cap">Clicca sui bit per accenderli. I pulsanti fanno i conti su 8 bit: il riporto oltre l\'ottavo bit si perde.</div>';
+  const B=w.querySelector('.bits');
+  for(let i=7;i>=0;i--){const b=document.createElement('button');b.className='bit'+(i===7?' msb':'');b.dataset.i=i;
+    b.innerHTML='<b>0</b><small>'+(i===7?'128 / −128':(1<<i))+'</small>';b.onclick=()=>{v^=(1<<i);r()};B.appendChild(b)}
+  w.querySelectorAll('.bb button').forEach(b=>b.onclick=()=>{const x=b.dataset.x;
+    if(x==='inv')v=255-v;else if(x==='neg')v=(256-v)&255;else if(x==='0')v=0;else v=(v+ +x+256)&255;r()});
+  function r(){B.querySelectorAll('.bit').forEach(b=>{const on=(v>>b.dataset.i)&1;b.classList.toggle('on',!!on);b.querySelector('b').textContent=on});
+    w.querySelector('.u').textContent=v;w.querySelector('.c').textContent=v>127?v-256:v;w.querySelector('.h').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
+  r()}
+/* stepper */
+.trace{margin:18px 0;border:1px solid #3a3322;border-radius:14px;background:var(--p1);overflow:hidden}
+.trace .th{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;background:#1a1810;border-bottom:1px solid #3a3322;font-size:13px;color:var(--acc)}
+.trace .tb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media(max-width:820px){.trace .tb{grid-template-columns:1fr}}
+.trace .src{font:13px/1.6 var(--mono);padding:8px 0;background:#090b0e;overflow-x:auto;border-right:1px solid var(--ln)}
+.trace .src div{white-space:pre;padding:0 12px 0 6px;border-left:3px solid transparent}
+.trace .src div i{display:inline-block;width:22px;color:#465066;font-style:normal;text-align:right;margin-right:10px;user-select:none}
+.trace .src div.cur{background:#f0b45c22;border-left-color:var(--acc)}
+.trace .src div.prev{background:#ffffff08}
+.trace .mem{padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.fr{border:1px solid var(--ln);border-radius:9px;background:var(--p2)}
+.fr.top_{border-color:#6a5a33}
+.fr .fn{font:600 12px var(--mono);color:var(--t2);padding:4px 10px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
+.fr.top_ .fn{color:var(--acc)}
+.vr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:7px 10px;align-items:center}
+.vn{font:600 13px var(--mono);color:#cbb7f2}
+.vv{font:13px var(--mono);color:var(--ok);display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.vv .g{color:#5b6476}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:30px;border:1px solid #2f3646;border-radius:4px;background:#0f1218;padding:1px 4px}
+.cell small{font-size:9.5px;color:#5b6476}
+.ptr{color:var(--blu)}
+.chg{animation:fl 1s ease}
+@keyframes fl{0%{background:#f0b45c55}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.chg{animation:none;outline:1px solid var(--acc)}}
+.heap{border:1px dashed #3a4a6a;border-radius:9px;padding:6px 10px}
+.heap .hl{font:600 12px var(--mono);color:var(--blu);margin-bottom:4px}
+.nodes{display:flex;flex-wrap:wrap;gap:8px}
+.node{display:flex;border:1px solid #3a4a6a;border-radius:6px;font:12.5px var(--mono);overflow:hidden}
+.node span{padding:3px 7px;border-right:1px solid #3a4a6a}.node span:last-child{border-right:0}
+.node .nl{background:#1a2234;color:var(--blu);font-weight:700}
+.node.freed{opacity:.55;border-style:dashed}
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ln)}
+.io div{padding:7px 12px;font:12.5px var(--mono);white-space:pre-wrap;min-height:34px}
+.io div:first-child{border-right:1px solid var(--ln);color:var(--t2)}
+.io div:last-child{color:#a9e3a0}
+.io b{font:600 11px var(--sans);color:var(--t3);display:block}
+.tn{padding:8px 14px;border-top:1px solid var(--ln);font-size:14.5px;color:#e8dcc4;min-height:38px;background:#16140e}
+.ctl{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--ln);flex-wrap:wrap}
+.ctl button{font:600 14px var(--sans);background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:8px;min-width:44px;min-height:40px;cursor:pointer}
+.ctl button.main{background:#3a2e14;border-color:#6a5a33;color:var(--acc);padding:0 16px}
+.ctl input{flex:1;accent-color:var(--acc);min-width:120px}
+.ctl .cnt{font:12px var(--mono);color:var(--t3)}
+/* quiz ed esercizi */
+.quiz{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--p1)}
+.quiz .qq{font-weight:600;margin:0 0 8px}
+.quiz .opts{display:flex;flex-direction:column;gap:6px}
+.quiz button{text-align:left;font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;min-height:42px;cursor:pointer}
+.quiz button code{font-size:13px}
+.quiz button.r{border-color:var(--ok);background:#13261d}.quiz button.w{border-color:var(--bad);background:#2a1716}
+.quiz .qe{display:none;margin-top:8px;font-size:15px;color:var(--t2)}.quiz.ans .qe{display:block}
+.ex{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin:16px 0;background:var(--p1)}
+.ex .et{font-weight:700;font-size:15px}.ex .et span{color:var(--acc);margin-right:6px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:14.5px;min-height:32px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.done-b{background:#16301f;border-color:#2f6b52;color:var(--ok)}
+
+.bw{border:1px solid var(--ln);border-radius:12px;background:var(--p1);padding:14px 16px;margin:16px 0}
+.bw .bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.bw .bit{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px 0;cursor:pointer;font:inherit;color:var(--tx);min-height:64px}
+.bw .bit b{font:700 22px var(--mono)}
+.bw .bit.on{border-color:var(--acc);background:#2a2216}.bw .bit.on b{color:var(--acc)}
+.bw .bit small{font:11px var(--mono);color:var(--t3)}
+.bw .bit.msb small{color:var(--vio)}
+.bw .rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.bw .rd div{background:#0c0e12;border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+.bw .rd span{display:block;font-size:12px;color:var(--t3)}
+.bw .rd strong{font:700 20px var(--mono);color:var(--ok)}
+.bw .rd div.sg strong{color:var(--vio)}
+.bw .bb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bw .cap{font-size:13px;color:var(--t3);margin-top:8px}
+.pq{border-left:3px solid #3e4a63;padding:2px 0 2px 14px;margin:14px 0;color:#c9cfdb;font-size:16px}
+.pq>b{display:block;font-size:12px;letter-spacing:.04em;color:var(--blu)}
+
+.ladder{color:var(--t2);font-size:16px}
+h3.step{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-top:1px solid var(--ln);padding-top:16px;margin-top:30px}
+.ex.final{border-color:#6a5a33;background:linear-gradient(180deg,#1a1810,#13161d)}
+.ex .uses{font-size:13.5px;color:var(--blu);margin:4px 0}
+.prova{background:#0c0e12;border:1px dashed #2f3a4f;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+.prova>b{display:block;font-size:12px;color:var(--t3);letter-spacing:.04em}
+.prova div{margin:2px 0}
+pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e8b4ae;font-size:12.5px;white-space:pre-wrap;margin:10px 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>C89 · Fondamenti di Informatica</b><span class="sp"></span>
+  <span class="ptx" id="ptx"></span><div class="bar"><i id="pbar"></i></div>
+  <button id="toMap">Mappa</button>
+</div>
+
+<section class="view" id="v-map"><div class="wrap">
+  <div class="hero">
+    <h1>Il C costruito a piramide</h1>
+    <p>Ogni lezione usa soltanto ciò che hanno costruito quelle sotto di lei. Si parte dalla base e si sale: la lezione evidenziata è la prossima consigliata.</p>
+    <p>In ogni lezione trovi un'idea chiave, un esempio da eseguire passo per passo (codice a sinistra, memoria a destra, valori reali registrati dal debugger), una verifica veloce ed esercizi graduati con soluzione.</p>
+    <p style="margin-top:16px"><button class="btn" id="go" style="border-color:#6a5a33;color:#f0b45c">Inizia</button></p>
+  </div>
+  <div class="pyr" id="pyr"></div>
+</div></section>
+
+<section class="view" id="v-les"><div class="wrap" id="les"></div></section>
+
+{{LESSONS}}
+
+<script>
+const META={{META}};
+const TR={{TRACES}};
+{
+const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const done=id=>S.get('c89v2:'+id)==='1';
+const byId={};META.forEach(m=>byId[m.id]=m);
+const LV=["","Fondamenta: la macchina e le prime istruzioni","Ripetere: cicli e metodo","Collezioni: array, stringhe, matrici","Organizzare: funzioni, puntatori, struct","Strutture: ricorsione e memoria dinamica","Persistenza e verifica"];
+function nextId(){return (META.find(m=>!done(m.id)&&m.req.every(done))||META.find(m=>!done(m.id))||{}).id}
+function prog(){const d=META.filter(m=>done(m.id)).length;document.getElementById('ptx').textContent=d+'/'+META.length;document.getElementById('pbar').style.width=(100*d/META.length)+'%'}
+function card(m,nx){return '<button class="card'+(done(m.id)?' done':'')+(m.id===nx?' next':'')+'" data-go="'+m.id+'"><span class="k">'+m.n+' · '+m.min+' min</span><span class="t">'+m.t+'</span><span class="r">'+(m.req.length?'richiede '+m.req.map(r=>byId[r].n).join(', '):'nessun prerequisito')+'</span></button>'}
+function map(){const nx=nextId();let h='';
+  const go=document.getElementById('go');if(go&&nx){go.dataset.go=nx;go.textContent=(META.some(m=>done(m.id))?'Continua con ':'Inizia da ')+byId[nx].n+' · '+byId[nx].t+' →'}for(let l=6;l>=1;l--){const ms=META.filter(m=>m.lv===l);if(!ms.length)continue;
+  h+='<div class="lvl"><div class="ln"><strong>Livello '+l+'</strong>'+LV[l]+'</div><div class="row" style="margin-inline:'+(l-1)*3.2+'%">'+ms.map(m=>card(m,nx)).join('')+'</div></div>'}
+  document.getElementById('pyr').innerHTML=h}
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  if(!id||!byId[id]){map();document.getElementById('v-map').classList.add('on');prog();window.scrollTo(0,0);return}
+  const m=byId[id],tpl=document.getElementById('L-'+id),i=META.indexOf(m);
+  const pv=META[i-1],nx=META[i+1];
+  document.getElementById('les').innerHTML='<div class="read lh"><div class="meta"><span>Livello '+m.lv+' · lezione '+m.n+' · circa '+m.min+' minuti</span>'+
+   (m.req.length?'<span>richiede:</span>'+m.req.map(r=>'<span class="chip" data-go="'+r+'">'+byId[r].n+' '+byId[r].t+'</span>').join(''):'')+
+   '</div><h1>'+m.t+'</h1><p class="goal">'+m.goal+'</p></div><div class="body">'+tpl.innerHTML+'</div>'+
+   '<div class="nav2">'+(pv?'<button class="btn" data-go="'+pv.id+'">← '+pv.n+' '+pv.t+'</button>':'<span></span>')+
+   '<button class="btn '+(done(id)?'done-b':'')+'" id="mk">'+(done(id)?'Completata ✓':'Segna come completata')+'</button>'+
+   (nx?'<button class="btn" data-go="'+nx.id+'">'+nx.n+' '+nx.t+' →</button>':'<span></span>')+'</div>';
+  document.getElementById('v-les').classList.add('on');
+  document.getElementById('mk').onclick=function(){S.set('c89v2:'+id,done(id)?'0':'1');this.classList.toggle('done-b',done(id));this.textContent=done(id)?'Completata ✓':'Segna come completata';prog()};
+  document.querySelectorAll('#les .trace').forEach(initTrace);
+  document.querySelectorAll('#les .quiz').forEach(initQuiz);
+  document.querySelectorAll('#les .bw').forEach(initBits);
+  window.scrollTo(0,0);prog();
+}
+function route(){show(location.hash.slice(1))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
+document.getElementById('toMap').onclick=()=>{location.hash='mappa'};
+window.addEventListener('hashchange',route);
+/* quiz */
+function initQuiz(q){q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.classList.contains('ans'))return;q.classList.add('ans');
+  b.classList.add(b.hasAttribute('data-ok')?'r':'w');q.querySelector('[data-ok]').classList.add('r')})}
+
+function initBits(w){let v=+(w.dataset.v||0);
+  w.innerHTML='<div class="bits"></div><div class="rd"><div><span>come naturale (senza segno)</span><strong class="u"></strong></div><div class="sg"><span>in complemento a 2</span><strong class="c"></strong></div><div><span>esadecimale</span><strong class="h"></strong></div></div>'+
+   '<div class="bb"><button class="btn" data-x="-1">− 1</button><button class="btn" data-x="1">+ 1</button><button class="btn" data-x="inv">inverti i bit</button><button class="btn" data-x="neg">inverti e somma 1</button><button class="btn" data-x="0">azzera</button></div>'+
+   '<div class="cap">Clicca sui bit per accenderli. I pulsanti fanno i conti su 8 bit: il riporto oltre l\'ottavo bit si perde.</div>';
+  const B=w.querySelector('.bits');
+  for(let i=7;i>=0;i--){const b=document.createElement('button');b.className='bit'+(i===7?' msb':'');b.dataset.i=i;
+    b.innerHTML='<b>0</b><small>'+(i===7?'128 / −128':(1<<i))+'</small>';b.onclick=()=>{v^=(1<<i);r()};B.appendChild(b)}
+  w.querySelectorAll('.bb button').forEach(b=>b.onclick=()=>{const x=b.dataset.x;
+    if(x==='inv')v=255-v;else if(x==='neg')v=(256-v)&255;else if(x==='0')v=0;else v=(v+ +x+256)&255;r()});
+  function r(){B.querySelectorAll('.bit').forEach(b=>{const on=(v>>b.dataset.i)&1;b.classList.toggle('on',!!on);b.querySelector('b').textContent=on});
+    w.querySelector('.u').textContent=v;w.querySelector('.c').textContent=v>127?v-256:v;w.querySelector('.h').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
+  r()}
+/* stepper */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function fmt(d){
+  if(d===null||d===undefined)return '<span class="g">?</span>';
+  if(typeof d==='number')return String(d);
+  if(d.p!==undefined)return '<span class="ptr">'+(d.p==='NULL'?'NULL':'→ '+esc(d.p))+'</span>';
+  if(d.c!==undefined)return "'"+esc(d.c)+"'";
+  if(d.s)return '<span class="cells">'+d.s.map((c,i)=>'<span class="cell">'+(c==='\\0'?'<span class="g">\\0</span>':esc(c))+'<small>'+i+'</small></span>').join('')+'</span>';
+  if(d.a)return '<span class="cells">'+d.a.map((x,i)=>'<span class="cell">'+(x&&x.a?fmt(x):fmt(x))+'<small>'+i+'</small></span>').join('')+'</span>';
+  if(d.st)return Object.keys(d.st).map(k=>'<span><span class="vn">'+esc(k)+'</span> '+fmt(d.st[k])+'</span>').join(' &nbsp; ');
+  return esc(JSON.stringify(d));
+}
+function initTrace(el){
+  const t=TR[el.dataset.t];if(!t){el.textContent='traccia mancante';return}
+  const notes=JSON.parse(el.querySelector('script')?el.querySelector('script').textContent:'{}');
+  const title=el.dataset.title||'Esecuzione passo per passo';
+  el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span><span>valori reali, registrati con gdb</span></div>'+
+   '<div class="tb"><div class="src">'+t.lines.map((l,i)=>'<div data-l="'+(i+1)+'"><i>'+(i+1)+'</i>'+l+'</div>').join('')+'</div><div class="mem"></div></div>'+
+   '<div class="tn"></div><div class="io"><div><b>INPUT (tastiera)</b>'+(t.in?esc(t.in):'—')+'</div><div><b>OUTPUT (video)</b><span class="o"></span></div></div>'+
+   '<div class="ctl"><button data-a="0" title="inizio">⏮</button><button data-a="-1" title="indietro">◀</button><button class="main" data-a="1">Passo ▶</button><button data-a="9" title="fine">⏭</button><input type="range" min="0" max="'+(t.steps.length-1)+'" value="0"><span class="cnt"></span></div>';
+  const src=el.querySelector('.src'),mem=el.querySelector('.mem'),out=el.querySelector('.o'),tn=el.querySelector('.tn'),rg=el.querySelector('input'),cnt=el.querySelector('.cnt');
+  let k=0,prevL=null;
+  function key(f,depth,name){return depth+':'+f.fn+':'+name}
+  function render(){
+    const s=t.steps[k],p=k>0?t.steps[k-1]:null;
+    src.querySelectorAll('div').forEach(d=>{d.classList.toggle('cur',+d.dataset.l===s.l);d.classList.toggle('prev',p&&+d.dataset.l===p.l&&p.l!==s.l)});
+    const cur=src.querySelector('.cur');if(cur){const top=cur.offsetTop-src.clientHeight/2;if(src.scrollHeight>src.clientHeight)src.scrollTop=top}
+    const pm={};if(p){p.f.forEach((f,i)=>{const d=p.f.length-1-i;f.v.forEach(v=>pm[key(f,d,v[0])]=JSON.stringify(v[1]))})}
+    let h='';
+    s.f.forEach((f,i)=>{const d=s.f.length-1-i;
+      h+='<div class="fr'+(i===0?' top_':'')+'"><div class="fn"><span>'+esc(f.fn)+'()</span><span>'+(i===0?'in esecuzione':'in attesa')+'</span></div><div class="vr">'+
+      f.v.map(v=>{const kk=key(f,d,v[0]);const ch=p&&pm[kk]!==undefined&&pm[kk]!==JSON.stringify(v[1]);
+        return '<span class="vn">'+esc(v[0])+'</span><span class="vv'+(ch?' chg':'')+'">'+fmt(v[1])+'</span>'}).join('')+'</div></div>'});
+    const hs=s.h||{},hk=[],seen={};
+    function walk(d){if(!d||typeof d!=='object')return;if(d.p!==undefined){const l=d.p;if(hs[l]&&!seen[l]){seen[l]=1;hk.push(l);hs[l].forEach(x=>walk(x[1]))}return}
+      if(d.a)d.a.forEach(walk);if(d.st)Object.values(d.st).forEach(walk)}
+    s.f.slice().reverse().forEach(f=>f.v.forEach(v=>walk(v[1])));
+    Object.keys(hs).forEach(l=>{if(!seen[l])hk.push(l)});
+    if(hk.length){h+='<div class="heap"><div class="hl">HEAP (memoria dinamica)</div><div class="nodes">'+hk.map(n=>{const fs=s.h[n];
+      if(fs[0][0]==='liberato')return '<div class="node freed"><span class="nl">'+n+'</span><span>liberato</span></div>';
+      return '<div class="node"><span class="nl">'+n+'</span>'+fs.map(x=>'<span>'+esc(x[0])+' '+fmt(x[1])+'</span>').join('')+'</div>'}).join('')+'</div></div>'}
+    mem.innerHTML=h;
+    out.textContent=s.o;
+    const nt=notes[s.l];tn.innerHTML=k===t.steps.length-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#7d7560">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
+    rg.value=k;cnt.textContent=(k+1)+' / '+t.steps.length;
+  }
+  el.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;k=a===0?0:a===9?t.steps.length-1:Math.max(0,Math.min(t.steps.length-1,k+a));render()});
+  rg.oninput=()=>{k=+rg.value;render()};
+  render();
+}
+route();
+}
+</script>
+</body>
+</html>

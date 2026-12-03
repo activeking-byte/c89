@@ -1,0 +1,89 @@
+#!/bin/bash
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+# Test degli esercizi della lezione 12: compila ogni soluzione senza avvisi
+# e confronta l'output con ogni caso "Prova con" dell'HTML.
+cd "$(dirname "$0")" || exit 1
+CC="gcc -std=c89 -pedantic -Wall -Wextra -Werror"
+TMP=$(mktemp -d)
+ok=1
+compila() {
+   if ! $CC -o "$TMP/$1" "$1.c"; then echo "ERRORE di compilazione: $1.c"; ok=0; return 1; fi
+}
+prova() {   # prova FILE INPUT ATTESO  (nelle stringhe \n separa le righe)
+   local out exp
+   [ -x "$TMP/$1" ] || return
+   out=$(printf '%b' "$2" | "$TMP/$1")
+   exp=$(printf '%b' "$3")
+   if [ "$out" != "$exp" ]; then
+      echo "FALLITO $1.c con input [$2]"; echo "   atteso:   [$exp]"; echo "   ottenuto: [$out]"; ok=0
+   fi
+}
+
+compila 12_1_1 && {
+   prova 12_1_1 '3 8' '8'
+   prova 12_1_1 '-2 -5' '-2'
+   prova 12_1_1 '4 4' '4'
+}
+compila 12_1_2 && {
+   prova 12_1_2 '5' '*****'
+   prova 12_1_2 '1' '*'
+   prova 12_1_2 '3' '***'
+}
+compila 12_1_3 && {
+   prova 12_1_3 '2 10' '1024'
+   prova 12_1_3 '7 0' '1'
+   prova 12_1_3 '-3 3' '-27'
+}
+compila 12_1_4 && {
+   prova 12_1_4 '7' 'primo'
+   prova 12_1_4 '1' 'non primo'
+   prova 12_1_4 '9' 'non primo'
+}
+compila 12_1_5 && {
+   prova 12_1_5 '3' '1\n2\n3'
+   prova 12_1_5 '1' '1'
+   prova 12_1_5 '5' '1\n2\n3\n4\n5'
+}
+compila 12_2_1 && {
+   prova 12_2_1 '4 9 2' '9'
+   prova 12_2_1 '5 5 1' '5'
+   prova 12_2_1 '-1 -7 -3' '-1'
+}
+compila 12_2_2 && {
+   prova 12_2_2 '20' '2 3 5 7 11 13 17 19'
+   prova 12_2_2 '2' '2'
+   prova 12_2_2 '10' '2 3 5 7'
+}
+compila 12_2_3 && {
+   prova 12_2_3 '3' '*\n**\n***'
+   prova 12_2_3 '1' '*'
+   prova 12_2_3 '4' '*\n**\n***\n****'
+}
+compila 12_2_4 && {
+   prova 12_2_4 '2 3' '15'
+   prova 12_2_4 '5 0' '1'
+   prova 12_2_4 '10 2' '111'
+}
+compila 12_3_1 && {
+   prova 12_3_1 '1 2 1 3' '5/6'
+   prova 12_3_1 '1 4 1 4' '1/2'
+   prova 12_3_1 '2 3 1 3' '1/1'
+}
+compila 12_3_2 && {
+   prova 12_3_2 '10' '10 = 3 + 7'
+   prova 12_3_2 '4' '4 = 2 + 2'
+   prova 12_3_2 '28' '28 = 5 + 23'
+}
+compila 12_3_3 && {
+   prova 12_3_3 '153' '3 153'
+   prova 12_3_3 '10' '2 1'
+   prova 12_3_3 '0' '1 0'
+}
+compila 12_F_1 && {
+   prova 12_F_1 '100 500' '153 370 371 407'
+   prova 12_F_1 '1 9' '1 2 3 4 5 6 7 8 9'
+   prova 12_F_1 '10 99' 'nessuno'
+}
+
+rm -rf "$TMP"
+if [ $ok -eq 1 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO TEST FALLITI"; exit 1; fi
