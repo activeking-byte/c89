@@ -2,7 +2,7 @@
 <p class="ladder">Ogni programma legge parole con <code>scanf("%99s", …)</code>, cioè sequenze di caratteri senza spazi. Il primo gradino prende un gesto alla volta sulla stringa (contare fino al terminatore, confrontare caratteri, calcolare con i codici, costruire una stringa chiudendola con il terminatore, usare strcmp); il secondo li combina con due indici che si avvicinano o che avanzano insieme; il terzo li ripete su ogni posizione o su ogni parola letta; il problema finale è un tema d'esame che li riunisce.</p>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex"><div class="et"><span>1.1</span>Lunghezza contata a mano</div>
+<div class="ex" data-id="10.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Lunghezza contata a mano</div>
 <p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e stampa il numero dei suoi caratteri, contandoli fino al terminatore senza usare string.h. Per esempio, con <code>ciao</code> stampa 4.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>ciao</code> → <code>4</code></div>
@@ -12,7 +12,7 @@
 <details><summary>Soluzione</summary><p><code>scanf("%99s", S)</code> legge la parola e scrive da sola il <code>'\0'</code> dopo l'ultimo carattere; il limite 99 lascia nell'array di 100 la cella per il terminatore. Poi si avanza con un indice finché <code>S[i]</code> non è il terminatore: quando il ciclo si ferma, i è la posizione del <code>'\0'</code>, che coincide con il numero di caratteri che lo precedono, perché gli indici partono da 0.</p><!--code:ex/10_1_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.2</span>Quante volte un carattere</div>
+<div class="ex" data-id="10.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Quante volte un carattere</div>
 <p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e poi, separato da uno spazio, un carattere c, e stampa quante volte c compare nella parola. Per esempio, con <code>banana a</code> stampa 3.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>banana a</code> → <code>3</code></div>
@@ -22,7 +22,7 @@
 <details><summary>Soluzione</summary><p>Si scorre la stringa fino al terminatore, come in 1.1, e si conta quando <code>S[i] == c</code>. Il carattere si legge con <code>" %c"</code>: lo spazio prima di %c salta lo spazio (e gli a capo) che separano la parola dal carattere; senza, c varrebbe <code>' '</code>. Il confronto è tra due <code>char</code>, cioè tra due codici numerici.</p><!--code:ex/10_1_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.3</span>In maiuscolo</div>
+<div class="ex" data-id="10.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>In maiuscolo</div>
 <p>Il programma legge una parola (al massimo 99 caratteri, senza spazi), trasforma le lettere minuscole nelle corrispondenti maiuscole lasciando invariati tutti gli altri caratteri, e stampa la parola. Per esempio, <code>C3po</code> diventa <code>C3PO</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>ciao</code> → <code>CIAO</code></div>
@@ -32,7 +32,7 @@
 <details><summary>Soluzione</summary><p>Nel codice ASCII (lezione 3) le minuscole da <code>'a'</code> a <code>'z'</code> sono consecutive, e così le maiuscole. Una minuscola dista <code>S[i] - 'a'</code> posizioni da <code>'a'</code>; la maiuscola corrispondente sta alla stessa distanza da <code>'A'</code>, quindi è <code>S[i] - 'a' + 'A'</code>. Il test <code>S[i] &gt;= 'a' &amp;&amp; S[i] &lt;= 'z'</code> limita la modifica alle minuscole. Il terminatore non viene toccato, quindi la stringa resta valida.</p><!--code:ex/10_1_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.4</span>Copia raddoppiando</div>
+<div class="ex" data-id="10.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Copia raddoppiando</div>
 <p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e costruisce, carattere per carattere e senza usare string.h, una seconda stringa T in cui ogni carattere della parola compare due volte di seguito; poi stampa T. Per esempio, <code>ciao</code> diventa <code>cciiaaoo</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>ciao</code> → <code>cciiaaoo</code></div>
@@ -42,7 +42,7 @@
 <details><summary>Soluzione</summary><p>Come nella copia selettiva della lezione 9 servono due indici: i legge S e avanza di 1, j scrive in T e avanza di 2. T deve avere spazio per 2·99 caratteri più il terminatore. Il punto da non dimenticare è la fine: il ciclo si ferma <em>sul</em> terminatore di S senza copiarlo, quindi <code>T[j] = '\0'</code> va scritto esplicitamente. Senza, <code>printf("%s", T)</code> continuerebbe a stampare quello che trova in memoria dopo l'ultimo carattere.</p><!--code:ex/10_1_4.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.5</span>In ordine con strcmp</div>
+<div class="ex" data-id="10.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>In ordine con strcmp</div>
 <p>Il programma legge due parole (al massimo 99 caratteri ciascuna) e le stampa su una riga, separate da uno spazio, nell'ordine stabilito da <code>strcmp</code>: prima quella che strcmp considera minore. Se sono uguali stampa <code>uguali</code>. Per esempio, con <code>pera mela</code> stampa <code>mela pera</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>pera mela</code> → <code>mela pera</code></div>
@@ -53,7 +53,7 @@
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex"><div class="et"><span>2.1</span>Palindroma</div>
+<div class="ex" data-id="10.2.1" data-g="2" data-usa="10.1.1" data-schemi=""><div class="et"><span>2.1</span>Palindroma</div>
 <p class="uses">Parte da: 1.1</p>
 <p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e stampa <code>palindroma</code> se si legge allo stesso modo nei due versi, altrimenti <code>non palindroma</code>. Per esempio, <code>radar</code> è palindroma, <code>ab</code> no.</p>
 <div class="prova"><b>Prova con</b>
@@ -64,7 +64,7 @@
 <details><summary>Soluzione</summary><p>Prima si trova la lunghezza come in 1.1; l'ultimo carattere utile sta in posizione lunghezza−1. Poi due indici, <code>i</code> dall'inizio e <code>j</code> dalla fine, si avvicinano finché i caratteri corrispondenti coincidono e <code>i &lt; j</code>. Il ciclo ha due uscite: se si è fermato perché <code>i &gt;= j</code>, tutte le coppie sono state controllate e la parola è palindroma; altrimenti si è fermato su una differenza. Con una sola lettera i = j = 0 e il ciclo non parte.</p><!--code:ex/10_2_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.2</span>Invertire nello stesso array</div>
+<div class="ex" data-id="10.2.2" data-g="2" data-usa="10.2.1,09.1.2" data-schemi=""><div class="et"><span>2.2</span>Invertire nello stesso array</div>
 <p class="uses">Parte da: 2.1 e lo scambio della lezione 9 (9.1.2)</p>
 <p>Il programma legge una parola (al massimo 99 caratteri, senza spazi), la inverte nello stesso array (senza usarne un secondo) e la stampa. Per esempio, <code>rosa</code> diventa <code>asor</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -75,7 +75,7 @@
 <details><summary>Soluzione</summary><p>Lo schema è quello di 2.1: due indici che partono dagli estremi e si avvicinano. Invece di confrontare <code>S[i]</code> e <code>S[j]</code> li si scambia, con la variabile ausiliaria; il ciclo continua finché <code>i &lt; j</code>, senza uscite anticipate. Bisogna fermarsi a metà: proseguendo, ogni coppia verrebbe scambiata una seconda volta e la parola tornerebbe com'era. Il terminatore resta al suo posto.</p><!--code:ex/10_2_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.3</span>Quanto coincidono all'inizio</div>
+<div class="ex" data-id="10.2.3" data-g="2" data-usa="10.1.1,10.1.2" data-schemi=""><div class="et"><span>2.3</span>Quanto coincidono all'inizio</div>
 <p class="uses">Parte da: 1.1, 1.2</p>
 <p>Il programma legge due parole (al massimo 99 caratteri ciascuna) e stampa la lunghezza del loro prefisso comune più lungo, cioè quanti caratteri coincidono a partire dall'inizio. Per esempio, con <code>carta cartone</code> stampa 4 (<code>cart</code>).</p>
 <div class="prova"><b>Prova con</b>
@@ -86,7 +86,7 @@
 <details><summary>Soluzione</summary><p>Si scorrono le due stringhe con lo stesso indice k, confrontando carattere per carattere come in 1.2, finché <code>A[k]</code> non è il terminatore e coincide con <code>B[k]</code>. Non serve controllare anche la fine di B: se B finisce prima, <code>B[k]</code> è <code>'\0'</code>, che è diverso da <code>A[k]</code> (non ancora finita), e il ciclo si ferma lo stesso. Se le parole sono uguali ci si ferma sul terminatore comune. Il valore finale di k è la risposta. Questo mattone è il cuore dei due esercizi che seguono.</p><!--code:ex/10_2_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.4</span>Cognome, nome</div>
+<div class="ex" data-id="10.2.4" data-g="2" data-usa="10.1.1,10.1.4" data-schemi=""><div class="et"><span>2.4</span>Cognome, nome</div>
 <p class="uses">Parte da: 1.1, 1.4</p>
 <p>Il programma legge un nome e un cognome (due parole, al massimo 40 caratteri ciascuna) e costruisce in un terzo array la stringa <code>cognome, nome</code> usando <code>strcpy</code> e <code>strcat</code>; poi la stampa e, sulla riga successiva, ne stampa la lunghezza calcolata con <code>strlen</code>. Per esempio, con <code>Ada Lovelace</code> stampa <code>Lovelace, Ada</code> e poi 13.</p>
 <div class="prova"><b>Prova con</b>
@@ -98,7 +98,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex"><div class="et"><span>3.1</span>Tutte le occorrenze di una parola</div>
+<div class="ex" data-id="10.3.1" data-g="3" data-usa="10.2.3,10.1.1" data-schemi=""><div class="et"><span>3.1</span>Tutte le occorrenze di una parola</div>
 <p class="uses">Parte da: 2.3, 1.1</p>
 <p>Il programma legge un testo T e una parola P (due parole senza spazi, al massimo 99 caratteri ciascuna) e stampa su una riga, separate da uno spazio, tutte le posizioni di T in cui comincia una copia di P, comprese quelle che si sovrappongono; se non ce ne sono stampa <code>assente</code>. Per esempio, <code>aba</code> compare in <code>abababa</code> nelle posizioni 0, 2 e 4.</p>
 <div class="prova"><b>Prova con</b>
@@ -110,7 +110,7 @@
 <details><summary>Soluzione</summary><p>Per ogni posizione i di T si misura, come in 2.3, quanti caratteri di P coincidono con quelli di T a partire da i: si confrontano <code>T[i+k]</code> e <code>P[k]</code> finché P non finisce e i caratteri coincidono. P compare in i se il confronto è arrivato al terminatore di P. Se T finisce prima, <code>T[i+k]</code> è <code>'\0'</code>, diverso da <code>P[k]</code>, e il ciclo si ferma: non si legge mai oltre il terminatore di T. Ogni tentativo riparte da i+1, cioè dal carattere dopo l'inizio del tentativo precedente, ed è per questo che in <code>ccccp</code> si trova <code>cccp</code> in posizione 1. È la stessa regola della ricerca con la variabile <code>inizio</code> spiegata nella lezione, scritta con due cicli. Il contatore <code>trovate</code> regola gli spazi e il caso <code>assente</code>.</p><!--code:ex/10_3_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.2</span>Parola anche non consecutiva</div>
+<div class="ex" data-id="10.3.2" data-g="3" data-usa="10.1.2,10.2.3" data-schemi=""><div class="et"><span>3.2</span>Parola anche non consecutiva</div>
 <p class="uses">Parte da: 1.2, 2.3</p>
 <p>(Esercizio 2.7 della raccolta.) Il programma legge un testo T e una parola P (due parole senza spazi, al massimo 99 caratteri ciascuna) e stampa quante volte i caratteri di P compaiono in T nello stesso ordine, anche separati da altri caratteri. T si scorre una volta sola da sinistra: ogni carattere di T può servire a una sola copia, e quando una copia di P è completa se ne comincia una nuova con i caratteri successivi. Per esempio, <code>treno</code> compare 3 volte in <code>tratreorenonpartiresenonintreno</code>; <code>ab</code> compare 0 volte in <code>ba</code>, perché l'ordine conta.</p>
 <div class="prova"><b>Prova con</b>
@@ -121,7 +121,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è n, il numero di caratteri iniziali di P già trovati in ordine; il prossimo carattere atteso è quindi <code>P[n]</code>. Si scorre T come in 1.2, confrontando ogni carattere con quello atteso: se coincide n cresce, e se <code>P[n]</code> diventa il terminatore la copia è completa, si conta e n torna a 0. Se non coincide n resta com'è: a differenza di 2.3 e 3.1 non c'è vincolo di consecutività, quindi un carattere diverso non fa fallire il tentativo.</p><!--code:ex/10_3_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.3</span>Quante parole palindrome</div>
+<div class="ex" data-id="10.3.3" data-g="3" data-usa="10.2.1,10.1.5" data-schemi=""><div class="et"><span>3.3</span>Quante parole palindrome</div>
 <p class="uses">Parte da: 2.1, 1.5 e la lettura fino al terminatore della lezione 6</p>
 <p>Il programma legge una sequenza di parole minuscole (al massimo 99 caratteri ciascuna) separate da spazi, terminata dalla parola <code>fine</code>, che non fa parte della sequenza. Stampa quante delle parole sono palindrome. Per esempio, con <code>radar casa anna x fine</code> stampa 3: radar, anna e x.</p>
 <div class="prova"><b>Prova con</b>
@@ -133,7 +133,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final"><div class="et"><span>F</span>Tema d'esame: la più lunga sequenza comune</div>
+<div class="ex final" data-id="10.F.1" data-g="F" data-usa="10.2.3,10.3.1,10.1.4" data-schemi=""><div class="et"><span>F</span>Tema d'esame: la più lunga sequenza comune</div>
 <p class="uses">Si costruisce con: 2.3, 3.1, 1.4</p>
 <p>Il programma legge due testi T1 e T2 (due parole senza spazi, al massimo 99 caratteri ciascuna) e trova la più lunga sequenza di caratteri <em>consecutivi</em> che compare in entrambi. La copia in un terzo array S, chiusa dal terminatore, e la stampa tra parentesi quadre. Se ci sono più sequenze della stessa lunghezza massima si sceglie quella che comincia per prima in T1; se i testi non hanno caratteri in comune si stampa <code>[]</code>. Per esempio, con <code>alternativamente</code> e <code>eternita</code> si stampa <code>[tern]</code>.</p>
 <div class="prova"><b>Prova con</b>

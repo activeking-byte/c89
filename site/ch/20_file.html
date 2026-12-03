@@ -269,7 +269,7 @@ impossibile aprire manca.txt</pre></figure>
 <p class="ladder">Il primo gradino esercita una funzione alla volta, nell'ordine della lezione: fprintf, fscanf, fgetc, fgets, fwrite e fread. Il secondo aggiunge una sola novità a quegli esercizi (due file insieme, argv, fseek, il massimo su righe); il terzo porta a file di struct e alla fusione; il problema finale è un tema d'esame che usa tutti i pezzi.</p>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex"><div class="et"><span>1.1</span>Scrivere numeri in un file</div>
+<div class="ex" data-id="20.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Scrivere numeri in un file</div>
 <p>Scrivi un programma che legge da tastiera numeri interi fino allo 0, che non fa parte dei dati, e li scrive nel file di testo <code>numeri.txt</code>, uno per riga. Se il file esiste già, il contenuto precedente va perso. Alla fine stampa sullo schermo <code>scritti N</code>, dove N è il numero di valori scritti. Esempio: con <code>4 7 2 0</code> il file contiene le tre righe <code>4</code>, <code>7</code>, <code>2</code> e sullo schermo compare <code>scritti 3</code>. Se il file non si può creare stampa <code>impossibile creare numeri.txt</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>4 7 2 0</code> → <code>scritti 3</code>; numeri.txt: <code>4↵7↵2↵</code></div>
@@ -279,7 +279,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>È la lettura fino a terminatore della lezione 6: si legge prima del ciclo e in fondo al corpo, e ogni valore diverso da 0 viene scritto e contato. L'unica differenza rispetto a una stampa a video è che si usa <code>fprintf(f, …)</code> al posto di <code>printf</code>. Il modo <code>"w"</code> svuota il file, come chiesto. Il file va chiuso prima di terminare, altrimenti le ultime righe potrebbero restare nel buffer.</p><!--code:ex/20_1_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.2</span>Somma dei numeri di un file</div>
+<div class="ex" data-id="20.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Somma dei numeri di un file</div>
 <p>Il file di testo <code>numeri.txt</code> contiene numeri interi separati da spazi o a capo, per esempio quello prodotto da 1.1. Scrivi un programma che li legge tutti e stampa <code>N numeri, somma S</code>. Con il file <code>4↵7↵2↵</code> stampa <code>3 numeri, somma 13</code>. Se il file non esiste stampa <code>impossibile aprire numeri.txt</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div>numeri.txt: <code>4↵7↵2↵</code> → <code>3 numeri, somma 13</code></div>
@@ -289,7 +289,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Lo stato dopo aver letto alcuni numeri è il loro conteggio e la loro somma, entrambi 0 all'inizio. Il ciclo prova a leggere un numero e lo elabora solo se fscanf restituisce 1, cioè se la lettura è riuscita; alla fine del file restituisce EOF e il ciclo termina. Con il file vuoto la prima lettura fallisce subito e il programma stampa i valori iniziali.</p><!--code:ex/20_1_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.3</span>Quante volte compare un carattere</div>
+<div class="ex" data-id="20.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Quante volte compare un carattere</div>
 <p>Scrivi un programma che legge da tastiera un carattere e stampa quante volte compare nel file di testo <code>testo.txt</code>. Se il file contiene <code>banana↵ananas↵</code> e il carattere è <code>a</code>, stampa <code>6</code>. Se il file non esiste stampa <code>impossibile aprire testo.txt</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div>testo.txt: <code>banana↵ananas↵</code>, input <code>a</code> → <code>6</code></div>
@@ -299,7 +299,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Si legge il file un carattere alla volta con fgetc e si incrementa un contatore ogni volta che il carattere letto è quello cercato. La variabile che riceve il risultato di fgetc è un <code>int</code>, perché deve poter contenere EOF; il carattere cercato, letto con scanf, può restare un char. Con il file vuoto la prima fgetc restituisce EOF e il contatore resta 0.</p><!--code:ex/20_1_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.4</span>Le righe che iniziano con un carattere</div>
+<div class="ex" data-id="20.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Le righe che iniziano con un carattere</div>
 <p>Scrivi un programma che legge da tastiera un carattere e stampa, nell'ordine e così come sono, le righe del file <code>testo.txt</code> che iniziano con quel carattere. Ogni riga ha al più 100 caratteri. Se il file contiene <code># titolo↵corpo↵#fine↵</code> e il carattere è <code>#</code>, stampa <code># titolo</code> e <code>#fine</code> su due righe. Se nessuna riga inizia con quel carattere non stampa nulla.</p>
 <div class="prova"><b>Prova con</b>
 <div>testo.txt: <code># titolo↵corpo↵#fine↵</code>, input <code>#</code> → <code># titolo↵#fine↵</code></div>
@@ -309,7 +309,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Si legge il file riga per riga con fgets in un array di 102 caratteri (100 più l'a capo e il terminatore) e si controlla il primo carattere della riga, <code>riga[0]</code>. Poiché fgets conserva l'a capo, per stampare la riga così com'è basta <code>printf("%s", riga)</code>, senza aggiungere <code>\n</code>.</p><!--code:ex/20_1_4.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>1.5</span>Interi in un file binario</div>
+<div class="ex" data-id="20.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Interi in un file binario</div>
 <p>Scrivi un programma che legge da tastiera interi fino allo 0 escluso e li scrive, uno alla volta con fwrite, nel file binario <code>numeri.bin</code>. Poi chiude il file, lo riapre in lettura e, per controllo, stampa su una riga <code>letti:</code> seguito dai valori letti con fread, ciascuno preceduto da uno spazio. Con <code>4 7 2 0</code> stampa <code>letti: 4 7 2</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>4 7 2 0</code> → <code>letti: 4 7 2</code></div>
@@ -320,7 +320,7 @@ impossibile aprire manca.txt</pre></figure>
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex"><div class="et"><span>2.1</span>Copiare i numeri pari in un altro file</div>
+<div class="ex" data-id="20.2.1" data-g="2" data-usa="20.1.1,20.1.2" data-schemi=""><div class="et"><span>2.1</span>Copiare i numeri pari in un altro file</div>
 <p class="uses">Parte da: 1.1, 1.2</p>
 <p>Scrivi un programma che legge i numeri interi di <code>numeri.txt</code> e scrive in <code>pari.txt</code>, uno per riga e nello stesso ordine, quelli pari. Alla fine stampa <code>copiati K su N</code>, dove N è il numero di valori letti e K quello dei valori copiati. Con <code>4↵7↵2↵</code> il file pari.txt contiene <code>4↵2↵</code> e il programma stampa <code>copiati 2 su 3</code>. Se numeri.txt non si apre stampa <code>impossibile aprire numeri.txt</code>; se pari.txt non si può creare stampa <code>impossibile creare pari.txt</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -331,7 +331,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il ciclo è quello di 1.2; dentro, al posto della somma, c'è la scrittura di 1.1, eseguita solo se <code>x % 2 == 0</code>, condizione vera anche per i pari negativi e per lo 0. La novità è avere due file aperti contemporaneamente, ciascuno con il proprio FILE *. Se la seconda apertura fallisce, il primo file è già aperto e va chiuso prima di terminare.</p><!--code:ex/20_2_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.2</span>Il carattere e il file dalla riga di comando</div>
+<div class="ex" data-id="20.2.2" data-g="2" data-usa="20.1.3" data-schemi=""><div class="et"><span>2.2</span>Il carattere e il file dalla riga di comando</div>
 <p class="uses">Parte da: 1.3</p>
 <p>Riscrivi 1.3 in modo che il carattere e il nome del file arrivino dalla riga di comando: il programma, compilato con il nome <code>conta</code>, si lancia come <code>./conta a testo.txt</code> e stampa quante volte il primo carattere della prima parola compare nel file indicato dalla seconda. Se le parole dopo il nome non sono esattamente due stampa <code>uso: conta carattere file</code>; se il file non si apre stampa <code>impossibile aprire</code> seguito dal nome del file.</p>
 <div class="prova"><b>Prova con</b> (testo.txt contiene <code>banana↵ananas↵</code>)
@@ -342,7 +342,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il conteggio è identico a 1.3; cambia solo da dove arrivano i dati. Per prima cosa si controlla che argc valga 3 (il nome del programma più due parole), altrimenti <code>argv[1]</code> o <code>argv[2]</code> potrebbero non esistere. Il carattere cercato è il primo carattere della stringa <code>argv[1]</code>, cioè <code>argv[1][0]</code>; <code>argv[2]</code> si passa direttamente a fopen come nome del file.</p><!--code:ex/20_2_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.3</span>Leggere direttamente l'elemento k</div>
+<div class="ex" data-id="20.2.3" data-g="2" data-usa="20.1.5" data-schemi=""><div class="et"><span>2.3</span>Leggere direttamente l'elemento k</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Il file <code>numeri.bin</code> è stato prodotto da 1.5. Scrivi un programma che stampa <code>elementi: N</code>, dove N è il numero di interi nel file, calcolato senza leggerli; poi legge da tastiera una posizione k (contando da 0) e stampa <code>posizione k: v</code> leggendo solo l'intero in quella posizione, oppure <code>posizione k inesistente</code> se k non è tra 0 e N − 1.</p>
 <div class="prova"><b>Prova con</b> (numeri.bin prodotto da 1.5 con <code>4 7 2 0</code>)
@@ -353,7 +353,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il numero di elementi si ottiene portando l'indicatore alla fine con <code>fseek(f, 0, SEEK_END)</code> e dividendo la posizione restituita da ftell per <code>sizeof(int)</code>. Se k è valido, l'elemento k inizia al byte <code>k * sizeof(int)</code>: una fseek da SEEK_SET porta lì e una sola fread legge il valore. Il controllo su k va fatto prima: una fseek oltre la fine non dà errore, ma la fread successiva non leggerebbe nulla.</p><!--code:ex/20_2_3.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>2.4</span>La riga più lunga</div>
+<div class="ex" data-id="20.2.4" data-g="2" data-usa="20.1.4" data-schemi=""><div class="et"><span>2.4</span>La riga più lunga</div>
 <p class="uses">Parte da: 1.4</p>
 <p>Scrivi un programma che legge <code>testo.txt</code> (righe di al più 100 caratteri) e stampa <code>righe: N</code> e, su una seconda riga, <code>piu' lunga: </code> seguito dalla riga più lunga, senza l'a capo. A parità di lunghezza vale la prima. Se il file è vuoto stampa solo <code>righe: 0</code>. Con <code>ciao↵arrivederci↵ok↵</code> stampa <code>righe: 3</code> e <code>piu' lunga: arrivederci</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -365,7 +365,7 @@ impossibile aprire manca.txt</pre></figure>
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex"><div class="et"><span>3.1</span>Da file di testo a file di struct</div>
+<div class="ex" data-id="20.3.1" data-g="3" data-usa="20.1.2,20.1.5" data-schemi=""><div class="et"><span>3.1</span>Da file di testo a file di struct</div>
 <p class="uses">Parte da: 1.2, 1.5</p>
 <p>Il file di testo <code>magazzino.txt</code> contiene un articolo per riga: il nome (una parola di al più 19 caratteri) e la quantità disponibile, per esempio <code>vite 120</code>. Definisci il tipo <code>Articolo</code>, una struct con i campi <code>nome</code> (char[20]) e <code>qta</code> (int). Scrivi un programma che trasferisce gli articoli nel file binario <code>magazzino.bin</code>, una struct per articolo, e stampa <code>registrati N</code>. Poi, per controllo, rilegge magazzino.bin e stampa ogni articolo come <code>nome qta</code>, uno per riga.</p>
 <div class="prova"><b>Prova con</b>
@@ -376,7 +376,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il ciclo è quello di 1.2, ma fscanf riempie direttamente i due campi di una struct: <code>a.nome</code> è già un indirizzo (è un array) e non vuole &amp;, <code>&amp;a.qta</code> sì. Il limite <code>%19s</code> impedisce di scrivere oltre i 20 caratteri del campo. Il ciclo prosegue finché fscanf restituisce 2; ogni struct letta viene scritta con una sola fwrite, come in 1.5. La parte di controllo è la rilettura di 1.5 con <code>sizeof(Articolo)</code> al posto di <code>sizeof(int)</code>.</p><!--code:ex/20_3_1.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.2</span>Aggiornare un articolo sul posto</div>
+<div class="ex" data-id="20.3.2" data-g="3" data-usa="20.3.1,20.2.3" data-schemi=""><div class="et"><span>3.2</span>Aggiornare un articolo sul posto</div>
 <p class="uses">Parte da: 3.1, 2.3</p>
 <p>Il file <code>magazzino.bin</code> è stato prodotto da 3.1. Scrivi un programma che legge da tastiera un nome e una variazione intera, per esempio <code>dado -5</code>, cerca l'articolo con quel nome e aggiunge la variazione alla sua quantità, <strong>modificando il file senza riscriverlo tutto</strong>. Stampa <code>nome: nuovaqta</code>, oppure <code>nome non trovato</code> se l'articolo non c'è (in quel caso il file non cambia). Poi, per controllo, stampa tutto il magazzino come in 3.1. Se più articoli hanno lo stesso nome si modifica solo il primo.</p>
 <div class="prova"><b>Prova con</b> (magazzino.bin prodotto da 3.1 con <code>vite 120↵dado 75↵rondella 300↵</code>)
@@ -387,7 +387,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il file si apre con <code>"rb+"</code>, che permette di leggere e scrivere senza svuotarlo. Si leggono i record in sequenza finché si trova il nome cercato (confronto con strcmp) oppure il file finisce; la variabile <code>trovato</code> ferma il ciclo al primo record giusto. A quel punto la fread ha già portato l'indicatore alla fine del record: con <code>fseek(f, -(long) sizeof(Articolo), SEEK_CUR)</code> si torna al suo inizio e la fwrite lo sovrascrive con la versione modificata. L'ultimo record modificato è anche l'ultimo, ed è il caso limite da provare: funziona perché si torna indietro di un record, non in avanti. Per la stampa di controllo si torna all'inizio con rewind, che soddisfa anche la regola della fseek obbligatoria tra una scrittura e una lettura.</p><!--code:ex/20_3_2.c#main--></details>
 </div>
 
-<div class="ex"><div class="et"><span>3.3</span>Fondere due file ordinati</div>
+<div class="ex" data-id="20.3.3" data-g="3" data-usa="20.2.1" data-schemi=""><div class="et"><span>3.3</span>Fondere due file ordinati</div>
 <p class="uses">Parte da: 2.1 (e dalla fusione della lezione 9)</p>
 <p>I file di testo <code>a.txt</code> e <code>b.txt</code> contengono ciascuno numeri interi in ordine crescente, uno per riga; uno dei due, o entrambi, possono essere vuoti. Scrivi un programma che crea <code>fusione.txt</code> con tutti i numeri dei due file in ordine crescente, uno per riga, e stampa <code>scritti N</code>. I numeri non si possono caricare in un array: il file potrebbe essere più grande di qualunque array. Se uno dei tre file non si apre stampa <code>impossibile aprire i file</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -399,7 +399,7 @@ impossibile aprire manca.txt</pre></figure>
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final"><div class="et"><span>F</span>Tema d'esame: classificazione degli imballi</div>
+<div class="ex final" data-id="20.F.1" data-g="F" data-usa="20.1.5,20.2.1,20.2.3,20.3.1" data-schemi=""><div class="et"><span>F</span>Tema d'esame: classificazione degli imballi</div>
 <p class="uses">Si costruisce con: 1.5, 2.1, 2.3, 3.1</p>
 <p>Un magazzino registra gli imballi nel file binario <code>Input</code>, che contiene struct di tipo</p>
 <pre class="c">typedef struct {
