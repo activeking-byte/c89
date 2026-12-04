@@ -49,7 +49,62 @@ media: 8.000000</pre>
 <p class="qe">Il file .c e l'eseguibile sono due file distinti: il secondo si aggiorna solo ricompilando.</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Da "far girare un programma" a "trovare da soli gli errori di un programma che sembra funzionare".</p>
+<p class="ladder">Il gradino 0 prende un comando per volta: controllare il compilatore, compilare, eseguire, ricompilare, leggere un messaggio. Da "far girare un programma" a "trovare da soli gli errori di un programma che sembra funzionare".</p>
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="02b.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il compilatore c'è?</div>
+<p>Apri il terminale e scrivi <code>gcc --version</code>. Se il compilatore è installato, il comando stampa il suo nome e la sua versione; se non lo è, stampa un messaggio come <code>command not found</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>gcc --version</code> → <code>il nome e la versione del compilatore, su una o più righe</code></div>
+<div><code>(compilatore assente)</code> → <code><code>command not found</code> o un messaggio equivalente</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il numero di versione dipende dal computer, quindi non è un valore da confrontare: conta solo che il comando risponda con il nome del compilatore. Se risponde <code>command not found</code>, il compilatore non è installato o non è nel percorso dei comandi: vedi il paragrafo &laquo;Dove trovare un compilatore&raquo;. Su macOS la risposta può contenere il nome <code>Apple clang</code>, che accetta le stesse opzioni.</p></details>
+</div>
+
+<div class="ex" data-id="02b.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Compilare</div>
+<p>Nella cartella in cui hai salvato <code>ciao.c</code> esegui <code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code>. Controlla che il comando non stampi nulla e che nella cartella compaia il nuovo file <code>ciao</code> (<code>ciao.exe</code> su Windows). Per vedere i file della cartella scrivi <code>ls</code> (<code>dir</code> su Windows).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code> → <code>nessun messaggio</code></div>
+<div><code>ls</code> → <code><code>ciao ciao.c</code></code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un compilatore silenzioso significa che la traduzione è riuscita, senza errori e senza avvisi. Il file dopo <code>-o</code> è il nome dell'eseguibile che il compilatore crea; l'ultimo nome, <code>ciao.c</code>, è il file di testo da tradurre. I due file sono distinti: il primo non esisteva prima del comando.</p></details>
+</div>
+
+<div class="ex" data-id="02b.0.3" data-g="0" data-usa="02b.0.2" data-schemi=""><div class="et"><span>0.3</span>Eseguire</div>
+<p>Lancia l'eseguibile appena creato con <code>./ciao</code> (<code>ciao.exe</code> su Windows). Il programma non legge nulla dalla tastiera.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>./ciao</code> → <code>Ciao, C89!</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si lancia l'eseguibile, non il file <code>.c</code>: il testo del programma da solo non si può eseguire. Il prefisso <code>./</code> dice al terminale di cercare il comando nella cartella corrente. L'uscita è esattamente il testo della <code>printf</code>, e l'<code>\n</code> finale fa andare a capo il cursore.</p></details>
+</div>
+
+<div class="ex" data-id="02b.0.4" data-g="0" data-usa="02b.0.3" data-schemi=""><div class="et"><span>0.4</span>Modificare senza ricompilare</div>
+<p>Nel file <code>ciao.c</code> cambia il testo della <code>printf</code> in <code>Salve</code>, salva il file e lancia di nuovo <code>./ciao</code> senza ricompilare. Che cosa stampa? Poi ricompila, rilancia, e confronta.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>./ciao (dopo la modifica, senza ricompilare)</code> → <code>Ciao, C89!</code></div>
+<div><code>./ciao (dopo aver ricompilato)</code> → <code>Salve</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il file <code>.c</code> e l'eseguibile sono due file separati: l'eseguibile contiene la traduzione fatta al momento della compilazione, e modificare il testo non la cambia. Solo ricompilando si produce un nuovo eseguibile che contiene <code>Salve</code>. Se un programma modificato si comporta come prima, la prima cosa da controllare è di avere ricompilato.</p></details>
+</div>
+
+<div class="ex" data-id="02b.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Riga e colonna di un errore</div>
+<p>Il compilatore stampa <code>errore.c:5:4: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'somma'</code>. Indica il file, la riga e la colonna segnalate, e di' se è un errore o un avviso. Poi apri <code>errore.c</code> e cerca che cosa manca, tenendo presente che l'errore è segnalato dove il compilatore se ne accorge.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>errore.c:5:4: error: …</code> → <code>file <code>errore.c</code>, riga 5, colonna 4, errore</code></div>
+<div><code>avvisi.c:6:21: warning: …</code> → <code>file <code>avvisi.c</code>, riga 6, colonna 21, avviso</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il messaggio ha la forma <code>file:riga:colonna: tipo: descrizione</code>. Il tipo è <code>error</code> o <code>warning</code>. In <code>errore.c</code> il compilatore si accorge del problema alla riga 5, ma il <code>;</code> manca alla fine della dichiarazione della riga 4: l'istruzione precedente non è terminata e la parola <code>somma</code>, che compare dopo, non può continuarla.</p></details>
+</div>
+
+<div class="ex" data-id="02b.0.6" data-g="0" data-usa="02b.0.5" data-schemi=""><div class="et"><span>0.6</span>Errore o avviso</div>
+<p>Dei due file <code>errore.c</code> e <code>avvisi.c</code> della lezione, uno produce un messaggio <code>error</code> e l'altro un messaggio <code>warning</code>. Prova a compilarli e controlla in quale dei due casi il file eseguibile viene creato.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>gcc … errore.c</code> → <code>error: l'eseguibile non viene creato</code></div>
+<div><code>gcc … avvisi.c</code> → <code>warning: l'eseguibile viene creato</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un <code>error</code> impedisce la traduzione: senza eseguibile non c'è niente da lanciare. Un <code>warning</code> segnala un costrutto sospetto ma la traduzione riesce, e l'eseguibile viene prodotto. Per questo gli avvisi sono pericolosi: il programma gira ma può essere sbagliato, come <code>avvisi.c</code>, che legge senza <code>&amp;</code>. Il corso chiede zero avvisi.</p></details>
+</div>
+
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="02b.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Il primo programma</div><p>Scrivi <code>ciao.c</code> come sopra, compilalo con le tre opzioni ed eseguilo.</p>
 <div class="prova"><b>Prova con</b><div>nessun input → <code>Ciao, C89!</code></div></div>

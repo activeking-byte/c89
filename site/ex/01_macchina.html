@@ -1,5 +1,67 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Tutti gli esercizi si fanno su carta, scrivendo lo stato delle variabili dopo ogni assegnamento. Il primo gradino isola una regola alla volta (l'assegnamento copia, la destra si calcola prima, lo stato cambia a ogni riga, una variabile non inizializzata è indeterminata, lo scambio richiede un'ausiliaria); il secondo le combina; il terzo chiede di progettare sequenze; il problema finale chiede una sequenza e la dimostrazione che non se ne può fare a meno dell'ausiliaria. Nei blocchi "Prova con" a sinistra c'è lo stato iniziale e a destra lo stato finale: servono a controllare il tuo metodo su altri valori.</p>
+<p class="ladder">Tutti gli esercizi si fanno su carta, scrivendo lo stato delle variabili dopo ogni assegnamento. Il gradino 0 prende un'istruzione per volta: scrivere un valore, copiare, usare la variabile a destra. Il primo gradino isola una regola alla volta (l'assegnamento copia, la destra si calcola prima, lo stato cambia a ogni riga, una variabile non inizializzata è indeterminata, lo scambio richiede un'ausiliaria); il secondo le combina; il terzo chiede di progettare sequenze; il problema finale chiede una sequenza e la dimostrazione che non se ne può fare a meno dell'ausiliaria. Nei blocchi "Prova con" a sinistra c'è lo stato iniziale e a destra lo stato finale: servono a controllare il tuo metodo su altri valori.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="01.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un valore in una scatola</div>
+<p>Partendo da <code>a = 0</code>, esegui l'istruzione <code>a = 7;</code> e scrivi il valore di a. Poi di' che cosa c'era nella scatola prima dell'istruzione e che fine ha fatto.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 0</code> → <code>a = 7</code></div>
+<div><code>a = 7</code> → <code>a = 7</code></div>
+<div><code>a = -3</code> → <code>a = 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'assegnamento scrive il numero 7 nella scatola a. Il valore precedente viene cancellato e non si può più recuperare: in tutti e tre i casi di prova lo stato finale è lo stesso, qualunque cosa ci fosse prima. Anche nel secondo caso, in cui a valeva già 7, l'istruzione riscrive 7 sopra 7 e lo stato non cambia.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>L'ultimo valore scritto</div>
+<p>Partendo da <code>a = 1</code>, esegui <code>a = 3; a = 8; a = 5;</code> e scrivi il valore finale di a. Compila una tabella con una riga per ogni istruzione.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1</code> → <code>a = 5</code></div>
+<div><code>a = 0</code> → <code>a = 5</code></div>
+<div><code>a = -4</code> → <code>a = 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le istruzioni si eseguono una dopo l'altra, nell'ordine in cui sono scritte, e ognuna cancella il valore lasciato dalla precedente. Lo stato di a è:</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>1</td></tr><tr><td><code>a = 3;</code></td><td>3</td></tr><tr><td><code>a = 8;</code></td><td>8</td></tr><tr><td><code>a = 5;</code></td><td>5</td></tr></table><p>Conta soltanto l'ultimo assegnamento: i primi due non lasciano traccia nello stato finale.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Copiare da un'altra variabile</div>
+<p>Partendo da <code>a = 2, b = 9</code>, esegui <code>a = b;</code> e scrivi i valori di a e di b. Per esempio, partendo da <code>a = 1, b = 4</code> si ottiene <code>a = 4, b = 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2, b = 9</code> → <code>a = 9, b = 9</code></div>
+<div><code>a = 0, b = 0</code> → <code>a = 0, b = 0</code></div>
+<div><code>a = 5, b = -1</code> → <code>a = -1, b = -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>A destra del segno <code>=</code> c'è la scatola b: l'istruzione ne legge il valore, 9, e lo scrive nella scatola a. La scatola b viene soltanto letta, quindi conserva il suo valore. Alla fine le due scatole contengono lo stesso numero ma restano due scatole distinte.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una variabile a destra e a sinistra</div>
+<p>Partendo da <code>a = 4</code>, esegui <code>a = a + 1;</code> e scrivi il valore di a. Ripeti con gli stati di partenza <code>a = 0</code> e <code>a = -1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 4</code> → <code>a = 5</code></div>
+<div><code>a = 0</code> → <code>a = 1</code></div>
+<div><code>a = -1</code> → <code>a = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La macchina calcola prima il lato destro: <code>a + 1</code> usa il valore che a ha in quel momento, per esempio 4 + 1 = 5. Solo dopo scrive il risultato nella scatola a, cancellando il vecchio 4. A destra il nome a significa &laquo;il valore di a adesso&raquo;, a sinistra significa &laquo;la scatola a&raquo;. Il terzo caso mostra che il risultato può essere 0 senza che l'istruzione sia speciale.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un calcolo con due variabili</div>
+<p>Partendo da <code>a = 2, b = 3, c = 0</code>, esegui <code>c = a + b;</code> e scrivi lo stato finale delle tre variabili. Quali variabili sono cambiate e quali no?</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2, b = 3, c = 0</code> → <code>a = 2, b = 3, c = 5</code></div>
+<div><code>a = 0, b = 0, c = 9</code> → <code>a = 0, b = 0, c = 0</code></div>
+<div><code>a = -4, b = 4, c = 1</code> → <code>a = -4, b = 4, c = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il lato destro legge i valori di a e di b senza modificarli e ne calcola la somma, 5. Il risultato viene scritto nella sola scatola che sta a sinistra, c. Una scatola cambia solo se compare a sinistra di un assegnamento: a e b compaiono soltanto a destra, quindi restano come erano. Il valore iniziale di c, qualunque fosse, è andato perso.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due istruzioni una dopo l'altra</div>
+<p>Partendo da <code>a = 3</code>, esegui <code>a = a * 2; a = a + 1;</code> e compila la tabella dello stato dopo ogni istruzione. Poi ripeti con <code>a = 0</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 3</code> → <code>a = 7</code></div>
+<div><code>a = 0</code> → <code>a = 1</code></div>
+<div><code>a = -2</code> → <code>a = -3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La seconda istruzione parte dallo stato lasciato dalla prima, non da quello iniziale.</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>3</td></tr><tr><td><code>a = a * 2;</code></td><td>6</td></tr><tr><td><code>a = a + 1;</code></td><td>7</td></tr></table><p>Con a = 0 si ottiene prima 0 e poi 1. Con le istruzioni in ordine inverso, <code>a = a + 1; a = a * 2;</code>, da 3 si arriverebbe a 8: l'ordine cambia lo stato finale.</p></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 

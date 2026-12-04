@@ -1,5 +1,71 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino introduce uno alla volta il test con il resto, la scelta tra due rami, la condizione con <code>&amp;&amp;</code>, la catena di <code>else if</code> e lo <code>switch</code>; il secondo combina questi pezzi (candidato da migliorare, condizioni composte, cortocircuito); il terzo chiede di progettare la sequenza dei confronti; il problema finale, la data del giorno dopo, si ottiene montando i programmi già scritti.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il confronto come numero, <code>if</code>, <code>else</code>, <code>||</code>, la condizione numerica, <code>switch</code>) in programmi di poche righe; Il primo gradino introduce uno alla volta il test con il resto, la scelta tra due rami, la condizione con <code>&amp;&amp;</code>, la catena di <code>else if</code> e lo <code>switch</code>; il secondo combina questi pezzi (candidato da migliorare, condizioni composte, cortocircuito); il terzo chiede di progettare la sequenza dei confronti; il problema finale, la data del giorno dopo, si ottiene montando i programmi già scritti.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="04.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Un confronto è un numero</div>
+<p>Leggi due interi a e b e stampa il valore del confronto <code>a &gt; b</code>: <code>1</code> se è vero, <code>0</code> se è falso. Per esempio, letti <code>5 3</code>, stampa <code>1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 3</code> → <code>1</code></div>
+<div><code>3 5</code> → <code>0</code></div>
+<div><code>4 4</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In C un confronto non è una parola ma un numero: vale 1 quando è vero e 0 quando è falso, e si può passare a <code>printf</code> con <code>%d</code> come qualunque altro intero. Nel terzo caso 4 non è maggiore di 4, quindi il confronto è falso: <code>&gt;</code> esclude l'uguaglianza.</p><!--code:ex/04_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un if senza else</div>
+<p>Leggi un intero n. Se n è negativo stampa <code>negativo</code>; poi, in ogni caso, stampa <code>fine</code>. Ogni parola va su una riga. Per esempio, letto <code>-3</code>, stampa <code>negativo</code> e poi <code>fine</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>-3</code> → <code>negativo↵fine</code></div>
+<div><code>5</code> → <code>fine</code></div>
+<div><code>0</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'<code>if</code> esegue l'istruzione che lo segue solo se la condizione è vera; se è falsa la salta e il programma prosegue. La riga con <code>fine</code> non è un ramo dell'<code>if</code>: viene dopo ed è eseguita sempre. Lo zero non è negativo, quindi per 0 il programma stampa solo <code>fine</code>.</p><!--code:ex/04_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>if ed else</div>
+<p>Leggi l'età di una persona, un intero non negativo, e stampa <code>maggiorenne</code> se è almeno 18, <code>minorenne</code> altrimenti. Per esempio, letto <code>20</code>, stampa <code>maggiorenne</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>maggiorenne</code></div>
+<div><code>18</code> → <code>maggiorenne</code></div>
+<div><code>17</code> → <code>minorenne</code></div>
+<div><code>0</code> → <code>minorenne</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La condizione <code>eta &gt;= 18</code> divide i valori in due insiemi che non si sovrappongono e coprono tutto: se è vera si esegue il ramo dell'<code>if</code>, altrimenti quello dell'<code>else</code>, mai entrambi. Il caso limite è 18: l'operatore <code>&gt;=</code> lo include, mentre <code>&gt;</code> lo avrebbe escluso.</p><!--code:ex/04_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il connettivo o</div>
+<p>Leggi un intero g tra 1 e 7, il giorno della settimana con 1 = lunedì. Stampa <code>weekend</code> se g vale 6 o 7, <code>feriale</code> altrimenti. Per esempio, letto <code>6</code>, stampa <code>weekend</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6</code> → <code>weekend</code></div>
+<div><code>7</code> → <code>weekend</code></div>
+<div><code>1</code> → <code>feriale</code></div>
+<div><code>5</code> → <code>feriale</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il connettivo <code>||</code> si legge &laquo;o&raquo; ed è vero se almeno una delle due condizioni è vera: <code>g == 6 || g == 7</code>. Il confronto di uguaglianza si scrive con due segni <code>==</code>; con uno solo si assegnerebbe un valore a g invece di confrontarlo. I casi 5 e 6 sono i due lati del confine tra giorni feriali e weekend.</p><!--code:ex/04_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un numero come condizione</div>
+<p>Leggi un intero n e stampa <code>falso</code> se n vale 0, <code>vero</code> per qualunque altro valore, anche negativo. Nella condizione dell'<code>if</code> scrivi soltanto <code>n</code>, senza confronti. Per esempio, letto <code>7</code>, stampa <code>vero</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>vero</code></div>
+<div><code>0</code> → <code>falso</code></div>
+<div><code>-2</code> → <code>vero</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In C la condizione di un <code>if</code> è un numero: 0 significa falso e qualunque altro valore significa vero. Per questo <code>if (n)</code> equivale a <code>if (n != 0)</code>. Il caso con n negativo mostra che &laquo;vero&raquo; non vuol dire &laquo;positivo&raquo;: tutto ciò che non è zero è vero.</p><!--code:ex/04_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il primo switch</div>
+<p>Leggi un intero n e stampa <code>uno</code> se vale 1, <code>due</code> se vale 2, <code>tre</code> se vale 3, <code>altro</code> per ogni altro valore. Usa uno <code>switch</code>. Per esempio, letto <code>2</code>, stampa <code>due</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>due</code></div>
+<div><code>3</code> → <code>tre</code></div>
+<div><code>1</code> → <code>uno</code></div>
+<div><code>0</code> → <code>altro</code></div>
+<div><code>9</code> → <code>altro</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo <code>switch</code> salta al <code>case</code> che coincide con il valore di n e prosegue fino al primo <code>break</code>: senza <code>break</code> si eseguirebbero anche i casi successivi. Il ramo <code>default</code> raccoglie i valori che non coincidono con nessun <code>case</code>; essendo l'ultimo non ha bisogno di <code>break</code>.</p><!--code:ex/04_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
