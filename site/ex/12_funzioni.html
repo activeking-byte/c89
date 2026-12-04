@@ -1,5 +1,73 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino trasforma in funzioni piccoli programmi già scritti nelle lezioni precedenti, un aspetto alla volta: il valore restituito, la procedura void, le variabili locali, il return anticipato, la variabile static. Il secondo gradino chiama quelle funzioni dentro altre funzioni o dentro un main; il terzo progetta più funzioni che collaborano; il problema finale le mette insieme tutte.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il valore restituito, l'ordine dei parametri, la procedura, la copia del parametro, la chiamata in un'espressione, la variabile <code>static</code>), spesso con il main già scritto e una sola funzione da scrivere. Il primo gradino trasforma in funzioni piccoli programmi già scritti nelle lezioni precedenti, un aspetto alla volta: il valore restituito, la procedura void, le variabili locali, il return anticipato, la variabile static. Il secondo gradino chiama quelle funzioni dentro altre funzioni o dentro un main; il terzo progetta più funzioni che collaborano; il problema finale le mette insieme tutte.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="12.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Una funzione che restituisce un valore</div>
+<p>Scrivi la funzione <code>int Quadrato(int x)</code>, che restituisce il quadrato di x. Il main è già scritto: legge un intero e stampa il valore restituito dalla funzione. Per esempio, con <code>5</code> si stampa <code>25</code>.</p>
+<!--code:ex/12_0_1.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>25</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-3</code> → <code>9</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'intestazione dice che la funzione riceve un <code>int</code> e restituisce un <code>int</code>. L'istruzione <code>return</code> termina la funzione e consegna il valore: la chiamata <code>Quadrato(n)</code> vale quel valore, e infatti si può passare a <code>printf</code> come un'espressione. Il parametro <code>x</code> è una copia di <code>n</code>. La funzione è scritta prima del main, quindi il compilatore ne conosce già l'intestazione.</p><!--code:ex/12_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Due parametri: conta l'ordine</div>
+<p>Scrivi la funzione <code>int Differenza(int a, int b)</code>, che restituisce a − b. Il main è già scritto: legge due interi x e y e stampa <code>Differenza(x, y)</code>. Per esempio, con <code>7 3</code> si stampa <code>4</code>.</p>
+<!--code:ex/12_0_2.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>7 3</code> → <code>4</code></div>
+<div><code>3 7</code> → <code>-4</code></div>
+<div><code>5 5</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I valori della chiamata si associano ai parametri per posizione: il primo argomento, <code>x</code>, finisce in <code>a</code>, il secondo, <code>y</code>, in <code>b</code>. I nomi non c'entrano: la funzione calcola sempre il primo meno il secondo, per questo <code>Differenza(3, 7)</code> vale −4 e <code>Differenza(7, 3)</code> vale 4. Con due valori uguali il risultato è 0.</p><!--code:ex/12_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Una procedura</div>
+<p>Scrivi la procedura <code>void StampaSegno(int x)</code>, che stampa <code>positivo</code>, <code>negativo</code> o <code>zero</code>, secondo il segno di x, e va a capo. Il main è già scritto: legge un intero e chiama la procedura. Per esempio, con <code>5</code> si stampa <code>positivo</code>.</p>
+<!--code:ex/12_0_3.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>positivo</code></div>
+<div><code>-2</code> → <code>negativo</code></div>
+<div><code>0</code> → <code>zero</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una funzione di tipo <code>void</code> non restituisce nulla: stampa da sé, e per questo non ha <code>return</code> con un valore. Si chiama come istruzione a sé, <code>StampaSegno(n);</code>, e non dentro un'espressione, perché non c'è un valore da usare. Con 0 non vale nessuno dei due confronti stretti e resta il ramo finale.</p><!--code:ex/12_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il parametro è una copia</div>
+<p>Prima di eseguire il programma qui sotto, prevedi che cosa stampa con l'input <code>5</code>: la funzione somma 1 a <code>x</code>, ma il main stampa <code>a</code>. Poi compilalo e controlla anche gli altri casi.</p>
+<!--code:ex/12_0_4.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>5</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-1</code> → <code>-1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Stampa il valore letto, invariato. Alla chiamata <code>Incrementa(a)</code> viene creato il record di attivazione della funzione, con un parametro <code>x</code> inizializzato a una copia del valore di <code>a</code>. L'istruzione <code>x = x + 1;</code> modifica soltanto quella copia, che sparisce al ritorno: <code>a</code> nel main non è mai toccata. Per far arrivare il nuovo valore al main si può far restituire il valore alla funzione, <code>int Incrementa(int x)</code> con <code>return x + 1;</code>, e scrivere nel main <code>a = Incrementa(a);</code>; per modificare direttamente <code>a</code> servono i puntatori della lezione 13.</p></details>
+</div>
+
+<div class="ex" data-id="12.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Chiamare la funzione dentro un'espressione</div>
+<p>È già scritta la funzione <code>int Quadrato(int x)</code>. Scrivi il main, che legge due interi a e b e stampa <code>Quadrato(a) + Quadrato(b)</code>. Per esempio, con <code>3 4</code> si stampa <code>25</code>.</p>
+<!--code:ex/12_0_5.c#dato|La funzione fornita-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>25</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+<div><code>-3 4</code> → <code>25</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni chiamata alla funzione vale il valore che restituisce, quindi si può usare dove servirebbe un intero, come qui dentro una somma, e si può chiamare più volte con argomenti diversi. Le due chiamate sono indipendenti: ognuna ha il suo record di attivazione, con il proprio <code>x</code>. Il main può essere scritto dopo la funzione senza altro, perché il compilatore l'ha già vista.</p><!--code:ex/12_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una variabile static</div>
+<p>Il programma qui sotto legge un intero k (almeno 1), chiama la funzione <code>Conta</code> per k volte e stampa il valore restituito dall'ultima chiamata. Prevedi che cosa stampa con l'input <code>4</code>, poi controlla gli altri casi.</p>
+<!--code:ex/12_0_6.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>4</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>3</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Stampa k. La variabile <code>n</code> è dichiarata <code>static</code>: viene creata e inizializzata a 0 una sola volta, prima della prima chiamata, e conserva il suo valore tra una chiamata e l'altra, invece di rinascere nel record di attivazione. Ogni chiamata la porta a 1, 2, 3, … e l'ultima restituisce k. Se la dichiarazione fosse <code>int n = 0;</code> ogni chiamata ripartirebbe da 0 e il programma stamperebbe sempre 1.</p></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="12.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Massimo di due</div>

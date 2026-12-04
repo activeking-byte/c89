@@ -1,5 +1,70 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino usa un puntatore alla volta: per leggere e scrivere una variabile, per seguirne il valore su carta, per scegliere tra due variabili, per scambiarle in una funzione, per scorrere un array. Il secondo gradino costruisce funzioni che restituiscono risultati attraverso puntatori; il terzo le fa collaborare e usa due puntatori sullo stesso array; il problema finale è un tema d'esame di tracciamento.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (scrivere attraverso un puntatore, <code>*p = *q</code>, <code>p = q</code>, <code>NULL</code>, il passaggio di un indirizzo, <code>V + k</code>), alcuni da tracciare su carta e altri con il main già scritto. Il primo gradino usa un puntatore alla volta: per leggere e scrivere una variabile, per seguirne il valore su carta, per scegliere tra due variabili, per scambiarle in una funzione, per scorrere un array. Il secondo gradino costruisce funzioni che restituiscono risultati attraverso puntatori; il terzo le fa collaborare e usa due puntatori sullo stesso array; il problema finale è un tema d'esame di tracciamento.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="13.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere attraverso un puntatore</div>
+<p>Scrivi un programma con una variabile <code>int x</code> e un puntatore <code>int *p</code>. Il programma legge un intero in x, pone <code>p = &amp;x;</code>, aumenta di 1 la variabile soltanto con l'istruzione <code>*p = *p + 1;</code> e stampa x. Per esempio, con <code>21</code> si stampa <code>22</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>21</code> → <code>22</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>-1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>&amp;x</code> è l'indirizzo della scatola x e <code>p</code> lo conserva. <code>*p</code> indica la scatola che sta a quell'indirizzo, cioè x stessa: leggerla o scriverla è come leggere o scrivere x. Per questo l'istruzione <code>*p = *p + 1;</code> legge x, aggiunge 1 e riscrive il risultato in x, e il <code>printf</code> di x vede il valore nuovo senza che il nome x compaia nell'incremento.</p><!--code:ex/13_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare il contenuto: *p = *q</div>
+<p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore. Poi controlla con gli altri casi.</p>
+<!--code:ex/13_0_2.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>4 4</code></div>
+<div><code>5 5</code> → <code>5 5</code></div>
+<div><code>0 -1</code> → <code>-1 -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>p</code> punta ad a e <code>q</code> punta a b. L'istruzione <code>*p = *q;</code> copia il contenuto della scatola puntata da q nella scatola puntata da p: il valore di b va in a, mentre i due puntatori restano dove sono. Con 3 e 4 si stampa quindi <code>4 4</code>; con due valori già uguali non cambia nulla.</p></details>
+</div>
+
+<div class="ex" data-id="13.0.3" data-g="0" data-usa="13.0.2" data-schemi=""><div class="et"><span>0.3</span>Copiare l'indirizzo: p = q</div>
+<p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole e le frecce, e confronta il risultato con quello di 0.2. Poi controlla con gli altri casi.</p>
+<!--code:ex/13_0_3.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>3 0</code></div>
+<div><code>0 5</code> → <code>0 0</code></div>
+<div><code>7 0</code> → <code>7 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>p = q;</code> copia l'indirizzo: da quel momento p e q puntano alla stessa scatola, cioè b, e a non è più raggiungibile da p. Perciò <code>*p = 0;</code> scrive 0 in b e a resta com'era: con 3 e 4 si stampa <code>3 0</code>. In 0.2 l'istruzione <code>*p = *q;</code> lasciava invece i puntatori dove erano e cambiava il contenuto di a.</p></details>
+</div>
+
+<div class="ex" data-id="13.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il puntatore NULL</div>
+<p>Il programma legge un intero x. Se x è positivo pone <code>p = &amp;x;</code>, altrimenti pone <code>p = NULL;</code>. Poi, se p è <code>NULL</code> stampa <code>nessuno</code>, altrimenti stampa il valore puntato da p. Per esempio, con <code>5</code> si stampa <code>5</code>, con <code>0</code> si stampa <code>nessuno</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>5</code></div>
+<div><code>0</code> → <code>nessuno</code></div>
+<div><code>-2</code> → <code>nessuno</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>NULL</code> è il valore di un puntatore che non punta a nulla. Si può confrontare con <code>==</code>, ma non si può seguire: scrivere <code>*p</code> con <code>p</code> uguale a <code>NULL</code> fa terminare il programma. Per questo il controllo viene prima: <code>*p</code> si usa solo nel ramo in cui p è diverso da <code>NULL</code>. Con 0 e con i negativi p non è mai stato assegnato a &amp;x, quindi resta <code>NULL</code>.</p><!--code:ex/13_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Passare un indirizzo a una funzione</div>
+<p>Scrivi la procedura <code>void Incrementa(int *p)</code>, che aumenta di 1 la variabile puntata da p. Il main è già scritto: legge a, chiama <code>Incrementa(&amp;a)</code> e stampa a. Per esempio, con <code>5</code> si stampa <code>6</code>.</p>
+<!--code:ex/13_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>6</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>-1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Alla funzione non si passa il valore di a ma il suo indirizzo, <code>&amp;a</code>. Il parametro <code>p</code> è ancora una copia, ma di un indirizzo: copiato o no, indica sempre la scatola a del main, e <code>*p = *p + 1;</code> la modifica davvero. Nella lezione 12 una procedura con un parametro <code>int</code> modificava invece solo una copia, e il main non vedeva il cambiamento.</p><!--code:ex/13_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Un elemento con V + k</div>
+<p>Dichiara <code>int V[5];</code>, leggi cinque interi con un ciclo e poi un intero k (0 ≤ k &lt; 5). Stampa l'elemento di posizione k scrivendolo come <code>*(V + k)</code>, senza usare le parentesi quadre nella stampa. Per esempio, con <code>10 20 30 40 50 3</code> si stampa <code>40</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10 20 30 40 50 3</code> → <code>40</code></div>
+<div><code>10 20 30 40 50 0</code> → <code>10</code></div>
+<div><code>10 20 30 40 50 4</code> → <code>50</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il nome dell'array vale l'indirizzo del suo primo elemento, quindi <code>V</code> è <code>&amp;V[0]</code>. Sommare k a un puntatore lo sposta di k elementi, non di k byte: <code>V + k</code> è l'indirizzo di <code>V[k]</code> e <code>*(V + k)</code> è il valore che vi sta dentro. Le parentesi intorno a <code>V + k</code> sono necessarie: <code>*V + k</code> sarebbe il valore di <code>V[0]</code> più k.</p><!--code:ex/13_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="13.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Raddoppiare attraverso un puntatore</div>
