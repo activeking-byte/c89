@@ -8,6 +8,7 @@
 <h2>Dichiarare e inizializzare</h2>
 <p><code>int V[DIM];</code> con DIM costante (un numero o una <code>#define</code>, mai una variabile letta). Inizializzazione solo nella dichiarazione: <code>int V[5] = {1, 2, 3, 4, 5};</code>; con meno valori i restanti valgono 0, quindi <code>{0}</code> azzera tutto. Se i dati utili sono meno di DIM si tiene a parte un intero con quanti sono.</p>
 <p>Una cella <code>V[i]</code> si usa come una variabile qualsiasi, anche in scanf: <code>scanf("%d", &amp;V[i]);</code> legge un intero e lo scrive nella cella i. La <code>&amp;</code> serve per la stessa ragione della lezione 2: scanf deve sapere <em>dove</em> scrivere, e <code>&amp;V[i]</code> è l'indirizzo di quella cella. Per riempire tutto l'array la lettura sta in un <code>for (i = 0; i &lt; DIM; i++)</code>.</p>
+<p>L'indice può essere un'espressione intera: <code>V[i + 1]</code> è la cella che segue <code>V[i]</code>. Il valore dell'espressione deve comunque stare tra 0 e DIM−1: per questo, scorrendo coppie di celle adiacenti, <code>i</code> si ferma una cella prima della fine.</p>
 <div class="trap"><b>Gli array non si assegnano e non si confrontano.</b> <code>A = B;</code> non compila; <code>A == B</code> compila ma confronta indirizzi (lezione 13). Copia e confronto si fanno elemento per elemento con un ciclo.</div>
 
 <h2>Scorrere: il massimo parziale</h2>

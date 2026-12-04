@@ -1,5 +1,67 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">I classici non compaiono già fatti: nel primo gradino si scrivono i cicli elementari (staccare l'ultima cifra, sottrarre ripetutamente, dividere ripetutamente, aggiungere una cifra a destra); nel secondo, combinandoli, emergono il conteggio delle cifre, la base b al contrario, Euclide e il numero rovesciato; nel terzo la base b nell'ordine giusto, Horner e il Run-Length; il problema finale è la compressione di una sequenza di caratteri.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (accorciare un numero, una cifra in base b, sottrarre ripetutamente, dividere ripetutamente, un passo di Euclide, aggiungere una cifra a destra) in programmi di poche righe. I classici non compaiono già fatti: nel primo gradino si scrivono i cicli elementari (staccare l'ultima cifra, sottrarre ripetutamente, dividere ripetutamente, aggiungere una cifra a destra); nel secondo, combinandoli, emergono il conteggio delle cifre, la base b al contrario, Euclide e il numero rovesciato; nel terzo la base b nell'ordine giusto, Horner e il Run-Length; il problema finale è la compressione di una sequenza di caratteri.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="07.0.1" data-g="0" data-usa="" data-schemi="cifre"><div class="et"><span>0.1</span>Accorciare un numero</div>
+<p>Leggi un intero n ≥ 1. Finché n è positivo stampa n su una riga e poi togli l'ultima cifra dividendo per 10. Per esempio, con n = 472 si stampano 472, 47 e 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>472</code> → <code>472↵47↵4</code></div>
+<div><code>7</code> → <code>7</code></div>
+<div><code>100</code> → <code>100↵10↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La divisione intera per 10 elimina l'ultima cifra: 472 diventa 47, poi 4, poi 0. Il ciclo stampa n prima di accorciarlo e si ferma quando n arriva a 0, perché la condizione <code>n &gt; 0</code> diventa falsa. Il numero 7 ha una sola cifra: viene stampato, poi <code>7 / 10</code> vale 0 e il ciclo finisce.</p><!--code:ex/07_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.2" data-g="0" data-usa="" data-schemi="cifre"><div class="et"><span>0.2</span>Una cifra in base b</div>
+<p>Leggi due interi n ≥ 0 e b ≥ 2. Stampa <code>ultima cifra r, restano q</code>, dove r è l'ultima cifra di n scritto in base b e q è il numero che resta togliendola. Per esempio, 13 in base 2 si scrive 1101: l'ultima cifra è 1 e restano 110, cioè 6; si stampa <code>ultima cifra 1, restano 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>13 2</code> → <code>ultima cifra 1, restano 6</code></div>
+<div><code>13 8</code> → <code>ultima cifra 5, restano 1</code></div>
+<div><code>0 2</code> → <code>ultima cifra 0, restano 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In base b ogni numero si scrive n = (n / b) · b + r, con r compreso tra 0 e b − 1: r è l'ultima cifra e <code>n / b</code> è il numero formato dalle altre. È la scomposizione in base 10 con 10 sostituito da b. In base 8 il numero 13 si scrive 15: l'ultima cifra è 5 e resta 1.</p><!--code:ex/07_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Il resto per sottrazioni</div>
+<p>Leggi due interi M ≥ 0 e N &gt; 0 e stampa il resto della divisione di M per N senza usare gli operatori <code>/</code> e <code>%</code>: togli N da M finché quello che resta è almeno N. Per esempio, con M = 17 e N = 5 si toglie 5 tre volte e resta 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>17 5</code> → <code>2</code></div>
+<div><code>15 5</code> → <code>0</code></div>
+<div><code>4 5</code> → <code>4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è quanto resta da dividere, <code>r</code>, che parte da M. Finché <code>r &gt;= N</code> si può togliere ancora N, e a ogni giro r diminuisce, quindi il ciclo termina. Quando si esce, <code>r</code> è minore di N ed è il resto. Il confronto deve essere <code>&gt;=</code>: con 15 e 5 il ciclo deve togliere il terzo 5 e arrivare a 0, mentre con <code>&gt;</code> si fermerebbe a 5. Se M è minore di N il corpo non si esegue e il resto è M.</p><!--code:ex/07_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Dividere ripetutamente</div>
+<p>Leggi due interi N ≥ 1 e B ≥ 2. Parti da N e, finché il valore corrente è almeno B, stampalo su una riga e sostituiscilo con il suo quoziente per B; alla fine stampa anche l'ultimo valore. Per esempio, con N = 20 e B = 2 si stampano 20, 10, 5, 2 e 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20 2</code> → <code>20↵10↵5↵2↵1</code></div>
+<div><code>7 10</code> → <code>7</code></div>
+<div><code>1000 10</code> → <code>1000↵100↵10↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il valore corrente <code>r</code>, che parte da N. Finché <code>r &gt;= B</code> lo si stampa e lo si divide per B con la divisione intera, che scarta il resto. Il ciclo si ferma quando <code>r</code> è minore di B, e quel valore finale va stampato fuori dal ciclo, perché nel corpo non ci è entrato. Con N = 7 e B = 10 il corpo non si esegue e si stampa solo 7.</p><!--code:ex/07_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un passo di Euclide</div>
+<p>Leggi due interi m, n &gt; 0 e stampa la coppia <code>n m%n</code>, cioè n seguito dal resto della divisione di m per n: è la coppia che nell'algoritmo di Euclide sostituisce (m, n). Per esempio, con 18 e 12 il resto è 6 e si stampa <code>12 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>18 12</code> → <code>12 6</code></div>
+<div><code>12 18</code> → <code>18 12</code></div>
+<div><code>10 5</code> → <code>5 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il massimo comun divisore di m e n è uguale a quello di n e <code>m % n</code>: un passo di Euclide sostituisce la coppia (m, n) con (n, m % n). Se m è minore di n il resto è m stesso, e il passo si limita a scambiare i due numeri: da (12, 18) si passa a (18, 12). Quando il resto è 0, come in (10, 5), n divide m ed è già il massimo comun divisore.</p><!--code:ex/07_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.6" data-g="0" data-usa="" data-schemi="cifre"><div class="et"><span>0.6</span>Aggiungere una cifra a destra</div>
+<p>Leggi tre cifre decimali, dalla più significativa, e stampa il numero che formano. Mantieni un solo numero <code>v</code> che parte da 0 e a ogni cifra <code>c</code> letta diventa <code>v * 10 + c</code>. Per esempio, con 4 7 2 si stampa <code>472</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2</code> → <code>472</code></div>
+<div><code>0 0 5</code> → <code>5</code></div>
+<div><code>9 9 9</code> → <code>999</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se <code>v</code> è il numero formato dalle cifre lette finora, aggiungere una cifra a destra fa salire ogni cifra già presente di una posizione, cioè moltiplica per 10, e poi si somma la nuova cifra. Lo stato iniziale, con nessuna cifra, è 0. Per 4, 7, 2 i valori successivi sono 4, 47 e 472; per 0, 0, 5 sono 0, 0 e 5, perché gli zeri iniziali non cambiano il valore.</p><!--code:ex/07_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 

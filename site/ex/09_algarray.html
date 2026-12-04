@@ -1,5 +1,67 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi. La scala segue tre linee che si incontrano nel problema finale: posizione del minimo e scambio portano all'ordinamento per selezione; lo spostamento a destra porta all'inserimento in ordine e poi all'ordinamento per inserimento; la copia selettiva con due indici porta alla separazione in due array e poi alla fusione.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il punto di mezzo, un passo della ricerca binaria, lo spostamento dal primo elemento, un passaggio di scambi adiacenti, il confronto con i due vicini, i primi due passi di una fusione) su array di pochi elementi con i dati scritti nel testo. Salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi. La scala segue tre linee che si incontrano nel problema finale: posizione del minimo e scambio portano all'ordinamento per selezione; lo spostamento a destra porta all'inserimento in ordine e poi all'ordinamento per inserimento; la copia selettiva con due indici porta alla separazione in due array e poi alla fusione.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="09.0.1" data-g="0" data-usa="" data-schemi="binaria"><div class="et"><span>0.1</span>Il punto di mezzo</div>
+<p>Leggi due interi inf ≤ sup e stampa la posizione centrale <code>(inf + sup) / 2</code> dell'intervallo, con la divisione intera. Per esempio, con inf = 0 e sup = 9 si stampa <code>4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0 9</code> → <code>4</code></div>
+<div><code>5 5</code> → <code>5</code></div>
+<div><code>3 4</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nella ricerca binaria <code>med</code> è la posizione centrale dell'intervallo [inf, sup]. La divisione intera scarta la parte decimale: tra 0 e 9 la media è 4,5 e il risultato è 4; tra 3 e 4 è 3,5 e il risultato è 3, la prima delle due posizioni centrali. Se l'intervallo ha un solo elemento, inf e sup coincidono e il punto di mezzo è quell'elemento.</p><!--code:ex/09_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.2" data-g="0" data-usa="" data-schemi="binaria"><div class="et"><span>0.2</span>Un passo della ricerca binaria</div>
+<p>Dichiara <code>int V[7] = {2, 5, 8, 11, 14, 17, 20};</code> e poni <code>inf = 0</code> e <code>sup = 6</code>. Leggi un intero x e calcola <code>med = (inf + sup) / 2</code>. Se <code>V[med]</code> è uguale a x stampa <code>trovato in posizione med</code>. Altrimenti scarta la metà che non può contenere x e stampa i nuovi estremi nella forma <code>inf I sup S</code>. Per esempio, con x = 20 si stampa <code>inf 4 sup 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>inf 4 sup 6</code></div>
+<div><code>2</code> → <code>inf 0 sup 2</code></div>
+<div><code>11</code> → <code>trovato in posizione 3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il punto di mezzo è 3 e <code>V[3]</code> vale 11. Se x è maggiore di 11, l'array è crescente e x può stare solo dopo la posizione 3: <code>inf</code> diventa <code>med + 1</code> e <code>sup</code> non cambia. Se x è minore, può stare solo prima: <code>sup</code> diventa <code>med - 1</code>. In entrambi i casi la posizione <code>med</code> è già stata esaminata e viene esclusa, quindi l'intervallo si restringe sempre.</p><!--code:ex/09_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.3" data-g="0" data-usa="" data-schemi="inserimento"><div class="et"><span>0.3</span>Spostare dal primo elemento</div>
+<p>Leggi cinque interi in un array <code>V</code> di cinque celle. Poi esegui il ciclo <code>for (i = 0; i &lt; 4; i++) V[i + 1] = V[i];</code>, che cerca di spostare ogni elemento di una posizione a destra partendo dal primo, e stampa l'array su una riga, con gli elementi separati da uno spazio. Prima di eseguire, prevedi che cosa stampa. Per esempio, letti 1 2 3 4 5, <code>V[0]</code> vale ancora 1 alla fine.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5</code> → <code>1 1 1 1 1</code></div>
+<div><code>7 0 0 0 0</code> → <code>7 7 7 7 7</code></div>
+<div><code>5 4 3 2 1</code> → <code>5 5 5 5 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Al primo giro <code>V[1]</code> riceve <code>V[0]</code> e il vecchio contenuto di <code>V[1]</code> è perso. Al giro dopo <code>V[2]</code> riceve <code>V[1]</code>, che ormai contiene lo stesso valore di <code>V[0]</code>: il primo valore si propaga a tutte le celle. Per spostare a destra senza perdere dati si parte dall'ultima cella, come dice la lezione, così ogni cella viene copiata prima di essere sovrascritta.</p><!--code:ex/09_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.4" data-g="0" data-usa="" data-schemi="scambio"><div class="et"><span>0.4</span>Un passaggio di scambi adiacenti</div>
+<p>Leggi cinque interi in un array. Scorri le coppie adiacenti con <code>i</code> da 0 a 3: se <code>V[i]</code> è maggiore di <code>V[i + 1]</code> scambiali. Dopo un solo passaggio stampa l'array su una riga, con gli elementi separati da uno spazio. Per esempio, letti 5 1 4 2 8, stampa <code>1 4 2 5 8</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 1 4 2 8</code> → <code>1 4 2 5 8</code></div>
+<div><code>1 2 3 4 5</code> → <code>1 2 3 4 5</code></div>
+<div><code>5 4 3 2 1</code> → <code>4 3 2 1 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo scambio di due celle usa una variabile ausiliaria. Nel passaggio il 5 viene confrontato con ogni elemento che lo segue e, essendo maggiore, si sposta avanti finché incontra l'8, che è maggiore di lui: alla fine del passaggio il massimo dell'array è nell'ultima cella. Un solo passaggio non ordina tutto: 1 4 2 5 8 ha ancora il 4 prima del 2. Con l'array già ordinato non avviene nessuno scambio.</p><!--code:ex/09_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un picco</div>
+<p>Leggi tre interi in un array <code>V</code> di tre celle. Stampa <code>picco</code> se <code>V[1]</code> è strettamente maggiore sia di <code>V[0]</code> sia di <code>V[2]</code>, altrimenti stampa <code>no</code>. Per esempio, letti 1 5 2, stampa <code>picco</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 5 2</code> → <code>picco</code></div>
+<div><code>1 5 5</code> → <code>no</code></div>
+<div><code>3 2 1</code> → <code>no</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un elemento è un picco quando supera entrambi i vicini, quindi le due condizioni si uniscono con <code>&amp;&amp;</code>: basta che una sia falsa perché non lo sia. Il confronto è stretto, quindi nel caso 1 5 5 il 5 centrale non supera il vicino a destra, che è uguale, e la risposta è <code>no</code>. In 3 2 1 il centrale è minore del vicino a sinistra.</p><!--code:ex/09_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.6" data-g="0" data-usa="" data-schemi="fusione"><div class="et"><span>0.6</span>I primi due passi di una fusione</div>
+<p>Leggi tre interi in ordine crescente in un array A e altri tre, anch'essi in ordine crescente, in un array B. Stampa su una riga, separati da uno spazio, i primi due elementi dell'array che si otterrebbe fondendo A e B in ordine, cioè i due più piccoli. Se i primi elementi sono uguali, prendi quello di A. Per esempio, con A = 1 5 9 e B = 2 6 7 si stampa <code>1 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 9 3 6 7</code> → <code>1 2</code></div>
+<div><code>3 4 5 1 6 7</code> → <code>1 3</code></div>
+<div><code>2 3 4 2 3 4</code> → <code>2 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Due indici, <code>iA</code> e <code>iB</code>, indicano il primo elemento non ancora usato di ciascun array; all'inizio valgono 0. A ogni passo si prende il minore tra <code>A[iA]</code> e <code>B[iB]</code> e si fa avanzare soltanto l'indice dell'array da cui è stato preso. Con <code>&lt;=</code> a parità si prende da A. Nell'ultimo caso A[0] e B[0] valgono entrambi 2: il primo passo prende A[0] e sposta iA a 1, il secondo confronta A[1] = 3 con B[0] = 2 e prende B[0].</p><!--code:ex/09_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="09.1.1" data-g="1" data-usa="08.1.3" data-schemi="massimo"><div class="et"><span>1.1</span>Posizione del minimo da k in poi</div>

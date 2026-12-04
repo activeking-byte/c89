@@ -19,6 +19,34 @@ caso() {   # file, input, output atteso, riga attesa nell'HTML
    if ! grep -qF -- "$4" "$HTML"; then echo "CASO NON PRESENTE NELL'HTML: $1: $4"; fail=1; fi
 }
 
+if comp 08_0_1.c; then
+   caso 08_0_1.c $'1 2 3\n' $'3 2 1\n' $'<div><code>1 2 3</code> → <code>3 2 1</code></div>'
+   caso 08_0_1.c $'5 5 5\n' $'5 5 5\n' $'<div><code>5 5 5</code> → <code>5 5 5</code></div>'
+   caso 08_0_1.c $'-1 0 7\n' $'7 0 -1\n' $'<div><code>-1 0 7</code> → <code>7 0 -1</code></div>'
+fi
+if comp 08_0_2.c; then
+   caso 08_0_2.c $'' $'3 1 4 0 0\n' $'<div><code>(il programma non legge nulla)</code> → <code>3 1 4 0 0</code></div>'
+fi
+if comp 08_0_3.c; then
+   caso 08_0_3.c $'3 1 4 1 5\n' $'0 3\n1 1\n2 4\n3 1\n4 5\n' $'<div><code>3 1 4 1 5</code> → <code>0 3↵1 1↵2 4↵3 1↵4 5</code></div>'
+   caso 08_0_3.c $'0 0 0 0 0\n' $'0 0\n1 0\n2 0\n3 0\n4 0\n' $'<div><code>0 0 0 0 0</code> → <code>0 0↵1 0↵2 0↵3 0↵4 0</code></div>'
+   caso 08_0_3.c $'9 8 7 6 5\n' $'0 9\n1 8\n2 7\n3 6\n4 5\n' $'<div><code>9 8 7 6 5</code> → <code>0 9↵1 8↵2 7↵3 6↵4 5</code></div>'
+fi
+if comp 08_0_4.c; then
+   caso 08_0_4.c $'1 2 3 4 5\n' $'3\n5\n7\n9\n' $'<div><code>1 2 3 4 5</code> → <code>3↵5↵7↵9</code></div>'
+   caso 08_0_4.c $'0 0 0 0 0\n' $'0\n0\n0\n0\n' $'<div><code>0 0 0 0 0</code> → <code>0↵0↵0↵0</code></div>'
+   caso 08_0_4.c $'5 -5 5 -5 5\n' $'0\n0\n0\n0\n' $'<div><code>5 -5 5 -5 5</code> → <code>0↵0↵0↵0</code></div>'
+fi
+if comp 08_0_5.c; then
+   caso 08_0_5.c $'3 -7 9 2 9\n' $'9\n' $'<div><code>3 -7 9 2 9</code> → <code>9</code></div>'
+   caso 08_0_5.c $'-4 -2 -9 -8 -6\n' $'-2\n' $'<div><code>-4 -2 -9 -8 -6</code> → <code>-2</code></div>'
+   caso 08_0_5.c $'5 5 5 5 5\n' $'5\n' $'<div><code>5 5 5 5 5</code> → <code>5</code></div>'
+fi
+if comp 08_0_6.c; then
+   caso 08_0_6.c $'1 2 1 3 1\n1\n' $'3\n' $'<div><code>1 2 1 3 1↵1</code> → <code>3</code></div>'
+   caso 08_0_6.c $'4 5 6 7 8\n9\n' $'0\n' $'<div><code>4 5 6 7 8↵9</code> → <code>0</code></div>'
+   caso 08_0_6.c $'7 7 7 7 7\n7\n' $'5\n' $'<div><code>7 7 7 7 7↵7</code> → <code>5</code></div>'
+fi
 if comp 08_1_1.c; then
    caso 08_1_1.c $'4\n1 2 3 4\n' $'4 3 2 1\n' $'<div><code>4↵1 2 3 4</code> → <code>4 3 2 1</code></div>'
    caso 08_1_1.c $'1\n7\n' $'7\n' $'<div><code>1↵7</code> → <code>7</code></div>'
