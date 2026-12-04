@@ -1,5 +1,68 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino usa malloc e free nei casi più piccoli possibili (un int, una struct, un array di dimensione letta) e, su carta, insegna a riconoscere i due errori della gestione manuale. Il secondo gradino sposta la malloc dentro una funzione che restituisce l'indirizzo del blocco, e mette insieme i due errori in un unico frammento da correggere. Il terzo gradino progetta lo stato di un array che cresce durante la lettura e di un array dinamico di struct; il problema finale alloca un risultato della dimensione esatta, che si conosce solo dopo averlo calcolato.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (che cosa sta nella pila e che cosa nello heap, un int con malloc, due puntatori allo stesso blocco, un array di dimensione fissa, una struct, il blocco che diventa spazzatura), in programmi di poche righe. Il primo gradino usa malloc e free nei casi più piccoli possibili (un int, una struct, un array di dimensione letta) e, su carta, insegna a riconoscere i due errori della gestione manuale. Il secondo gradino sposta la malloc dentro una funzione che restituisce l'indirizzo del blocco, e mette insieme i due errori in un unico frammento da correggere. Il terzo gradino progetta lo stato di un array che cresce durante la lettura e di un array dinamico di struct; il problema finale alloca un risultato della dimensione esatta, che si conosce solo dopo averlo calcolato.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="18.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Pila o heap</div>
+<p>Una funzione contiene il frammento <code>int a; int *p; p = malloc(sizeof(int)); *p = 5; a = 7;</code>. Per ciascuno dei dati seguenti indica se si trova nella pila o nello heap.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a</code> → <code>pila</code></div>
+<div><code>p</code> → <code>pila</code></div>
+<div><code>*p</code> → <code>heap</code></div>
+<div><code>p dopo il ritorno della funzione</code> → <code>non esiste più (era nella pila)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le variabili dichiarate, a e p, sono locali: vivono nel record di attivazione della funzione, nella pila. La variabile p contiene un indirizzo, ma la sua scatola è nella pila; è l'indirizzo che punta nello heap. Il blocco ottenuto con malloc, cioè <code>*p</code>, non ha un nome e vive nello heap. Quando la funzione termina il suo record sparisce, e con esso a e p; il blocco invece resta finché non viene liberato con free.</p></details>
+</div>
+
+<div class="ex" data-id="18.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un int nello heap</div>
+<p>Scrivi un programma che dichiara <code>int *p</code> e un intero x, ottiene con <code>malloc</code> lo spazio per un int (se il risultato è NULL stampa <code>memoria esaurita</code> e termina), legge x, scrive nel blocco il valore x + 1, stampa il contenuto del blocco e libera il blocco. Servono <code>#include &lt;stdio.h&gt;</code> e <code>#include &lt;stdlib.h&gt;</code>. Per esempio, con <code>41</code> si stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>41</code> → <code>42</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>-1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il blocco non ha un nome: lo si raggiunge solo attraverso p, e <code>*p</code> si usa come una normale variabile int. <code>sizeof(int)</code> evita di scrivere a mano la dimensione, che dipende dalla macchina. Il controllo di NULL va fatto prima di usare il blocco. La free lo restituisce; senza di essa resterebbe occupato fino alla fine del programma, e assegnare NULL a p dopo la free evita di tenere un puntatore a memoria restituita.</p><!--code:ex/18_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="18.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Due puntatori, un solo blocco</div>
+<p>Scrivi un programma che dichiara due puntatori <code>int *p, *q</code> e un intero x, ottiene con <code>malloc</code> un solo blocco per un int (se il risultato è NULL stampa <code>memoria esaurita</code> e termina), assegna <code>q = p</code>, legge x, scrive nel blocco il valore 2 · x attraverso q, stampa il contenuto del blocco attraverso p e libera il blocco una volta sola. Per esempio, con <code>4</code> si stampa <code>8</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>8</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-3</code> → <code>-6</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'assegnamento <code>q = p</code> copia l'indirizzo, non il blocco: i puntatori sono due ma il blocco è uno, quindi scrivere attraverso q e leggere attraverso p dà lo stesso dato. Il blocco si libera una volta sola, con <code>free(p)</code> o <code>free(q)</code> indifferentemente. Dopo la free né p né q devono più essere usati, e per questo si assegna NULL a entrambi.</p><!--code:ex/18_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="18.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Tre interi nello heap</div>
+<p>Scrivi un programma che ottiene con <code>malloc(3 * sizeof(int))</code> un array di 3 interi, controlla il risultato (se è NULL stampa <code>memoria esaurita</code> e termina), legge 3 interi in <code>V[0]</code>, <code>V[1]</code> e <code>V[2]</code>, stampa la loro somma e libera l'array con una sola free. Per esempio, con <code>1 2 3</code> si stampa <code>6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3</code> → <code>6</code></div>
+<div><code>0 0 0</code> → <code>0</code></div>
+<div><code>-5 5 -5</code> → <code>-5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>malloc restituisce l'indirizzo della prima di tre celle consecutive, e <code>V[i]</code> significa <code>*(V + i)</code> come per un array dichiarato (lezione 13): la scansione è quella di sempre. Una sola free libera tutto, perché malloc ha riservato un unico blocco di <code>3 * sizeof(int)</code> byte.</p><!--code:ex/18_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="18.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Una struct nello heap</div>
+<p>Con <code>typedef struct { int x; int y; } Punto;</code>, scrivi un programma che ottiene con <code>malloc</code> un solo Punto (se il risultato è NULL stampa <code>memoria esaurita</code> e termina), legge due interi a e b, li copia nei campi <code>x</code> e <code>y</code> del blocco con la freccia, stampa la somma <code>p-&gt;x + p-&gt;y</code> e libera il blocco. Per esempio, con <code>3 4</code> si stampa <code>7</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>7</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+<div><code>-2 2</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Rispetto a un int cambia solo il tipo: <code>sizeof(Punto)</code> comprende entrambi i campi. Il puntatore p indica la struct nello heap e i campi si raggiungono con la freccia della lezione 15: <code>p-&gt;x</code> è <code>(*p).x</code>. Una sola free libera la struct intera.</p><!--code:ex/18_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="18.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Quando un blocco diventa spazzatura</div>
+<p>Per ciascuno dei frammenti seguenti, in cui <code>p</code> e <code>q</code> sono di tipo <code>int *</code>, indica quanti blocchi alla fine non sono più raggiungibili da nessun puntatore e non sono stati liberati.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>p = malloc(sizeof(int)); p = malloc(sizeof(int)); free(p);</code> → <code>1 blocco di spazzatura</code></div>
+<div><code>p = malloc(sizeof(int)); q = p; p = NULL; free(q);</code> → <code>nessuna spazzatura</code></div>
+<div><code>p = malloc(sizeof(int)); free(p); p = malloc(sizeof(int)); free(p);</code> → <code>nessuna spazzatura</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un blocco diventa spazzatura quando l'ultimo puntatore che ne contiene l'indirizzo viene sovrascritto senza averlo liberato. Nel primo frammento la seconda malloc scrive in p l'indirizzo di un nuovo blocco: quello del primo blocco va perso, e la free libera soltanto il secondo. Nel secondo, p viene messo a NULL ma q conserva l'indirizzo, e con q il blocco si libera. Nel terzo il primo blocco è liberato prima che p venga riassegnato, quindi niente va perso.</p></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="18.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Un int nello heap</div>

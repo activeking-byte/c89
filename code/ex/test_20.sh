@@ -78,6 +78,33 @@ printf '' | ./contarighe testo.txt > out.txt;  atteso 'testo.txt: 2 righe\n'
 printf '' | ./contarighe > out.txt;            atteso 'uso: contarighe nomefile\n'
 printf '' | ./contarighe manca.txt > out.txt;  atteso 'impossibile aprire manca.txt\n'
 
+# ---------------- gradino 0 ----------------
+nuovo "0.1 a"; esegui 20_0_1 '42\n';  atteso 'scritto numero.txt\n'; file numero.txt '42\n'
+nuovo "0.1 b"; esegui 20_0_1 '0\n';   atteso 'scritto numero.txt\n'; file numero.txt '0\n'
+nuovo "0.1 c"; esegui 20_0_1 '-7\n';  atteso 'scritto numero.txt\n'; file numero.txt '-7\n'
+
+nuovo "0.2 a"; put numero.txt '42\n'; esegui 20_0_2 ''; atteso '84\n'
+nuovo "0.2 b"; put numero.txt '0\n';  esegui 20_0_2 ''; atteso '0\n'
+nuovo "0.2 c"; put numero.txt '-5\n'; esegui 20_0_2 ''; atteso '-10\n'
+nuovo "0.2 d";                         esegui 20_0_2 ''; atteso 'impossibile aprire numero.txt\n'
+
+nuovo "0.3 a"; put numeri.txt '4\n7\n2\n'; esegui 20_0_3 ''; atteso '3\n'
+nuovo "0.3 b"; put numeri.txt '';          esegui 20_0_3 ''; atteso '0\n'
+nuovo "0.3 c";                             esegui 20_0_3 ''; atteso 'impossibile aprire numeri.txt\n'
+
+nuovo "0.4 a"; put testo.txt 'Ciao\n'; esegui 20_0_4 ''; atteso 'C\n'
+nuovo "0.4 b"; put testo.txt '';       esegui 20_0_4 ''; atteso 'file vuoto\n'
+nuovo "0.4 c";                         esegui 20_0_4 ''; atteso 'impossibile aprire testo.txt\n'
+
+nuovo "0.5 a"; put testo.txt 'ciao\nmondo\n'; esegui 20_0_5 ''; atteso '[ciao\n]\n'
+nuovo "0.5 b"; put testo.txt 'x';            esegui 20_0_5 ''; atteso '[x]\n'
+nuovo "0.5 c"; put testo.txt '';             esegui 20_0_5 ''; atteso 'file vuoto\n'
+
+nuovo "0.6 a"; esegui 20_0_6 '42\n';      atteso '42\n'
+nuovo "0.6 b"; esegui 20_0_6 '0\n';       atteso '0\n'
+nuovo "0.6 c"; esegui 20_0_6 '-7\n';      atteso '-7\n'
+nuovo "0.6 d"; esegui 20_0_6 '1000000\n'; atteso '1000000\n'
+
 # ---------------- gradino 1 ----------------
 nuovo "1.1 a"; esegui 20_1_1 '4 7 2 0\n'; atteso 'scritti 3\n'; file numeri.txt '4\n7\n2\n'
 nuovo "1.1 b"; esegui 20_1_1 '0\n';       atteso 'scritti 0\n'; file numeri.txt ''

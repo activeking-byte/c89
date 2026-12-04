@@ -28,7 +28,7 @@ python3 - "$HTML" > "$TMP/casi.tsv" <<'PY'
 import re, sys, html
 s = open(sys.argv[1], encoding='utf-8').read()
 for b in re.split(r'(?=<div class="ex)', s)[1:]:
-    m = re.search(r'<!--code:ex/(\w+)\.c#main-->', b)
+    m = re.search(r'<!--code:ex/(\w+)\.c#(?:main|dato)(?:\|[^>]*)?-->', b)
     if not m:
         continue
     casi = re.findall(r'<div><code>(.*?)</code> → <code>(.*?)</code></div>', b)

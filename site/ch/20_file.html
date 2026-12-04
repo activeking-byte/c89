@@ -268,7 +268,71 @@ impossibile aprire manca.txt</pre></figure>
 <p class="qe">Le parole sono tre, compreso il nome del programma. argv contiene solo stringhe: il file b.txt va ancora aperto con fopen(argv[2], …).</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino esercita una funzione alla volta, nell'ordine della lezione: fprintf, fscanf, fgetc, fgets, fwrite e fread. Il secondo aggiunge una sola novità a quegli esercizi (due file insieme, argv, fseek, il massimo su righe); il terzo porta a file di struct e alla fusione; il problema finale è un tema d'esame che usa tutti i pezzi.</p>
+<p class="ladder">Il gradino 0 prende una funzione dei file per volta (fprintf, fscanf, il ciclo di lettura con il valore restituito da fscanf, fgetc, fgets, fwrite e fread) con programmi di poche righe che lavorano su un solo file. Il primo gradino esercita una funzione alla volta, nell'ordine della lezione: fprintf, fscanf, fgetc, fgets, fwrite e fread. Il secondo aggiunge una sola novità a quegli esercizi (due file insieme, argv, fseek, il massimo su righe); il terzo porta a file di struct e alla fusione; il problema finale è un tema d'esame che usa tutti i pezzi.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="20.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un numero in un file</div>
+<p>Scrivi un programma che legge da tastiera un intero e lo scrive, seguito da un a capo, nel file di testo <code>numero.txt</code>, poi stampa sullo schermo <code>scritto numero.txt</code>. Se il file esiste già, il contenuto precedente va perso. Se il file non si può creare stampa <code>impossibile creare numero.txt</code>. Esempio: con <code>42</code> il file contiene la riga 42 e sullo schermo compare <code>scritto numero.txt</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>42</code> → <code>scritto numero.txt; numero.txt: 42↵</code></div>
+<div><code>0</code> → <code>scritto numero.txt; numero.txt: 0↵</code></div>
+<div><code>-7</code> → <code>scritto numero.txt; numero.txt: -7↵</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il modo <code>"w"</code> crea il file, o lo svuota se esiste già, e fopen restituisce NULL soltanto se non riesce a crearlo: il controllo viene subito dopo. <code>fprintf</code> funziona come printf con il file come primo argomento: il formato <code>"%d\n"</code> scrive il numero e l'a capo. <code>fclose</code> svuota il buffer e chiude il file; senza di essa il numero potrebbe non arrivare nel file.</p><!--code:ex/20_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Leggere un numero da un file</div>
+<p>Il file di testo <code>numero.txt</code> contiene un intero seguito da un a capo. Scrivi un programma che lo legge con <code>fscanf</code> e stampa il suo doppio. Se il file non si apre stampa <code>impossibile aprire numero.txt</code>. Esempio: con il file <code>42↵</code> si stampa <code>84</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>numero.txt: 42↵</code> → <code>84</code></div>
+<div><code>numero.txt: 0↵</code> → <code>0</code></div>
+<div><code>numero.txt: -5↵</code> → <code>-10</code></div>
+<div><code>numero.txt assente</code> → <code>impossibile aprire numero.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si apre il file in lettura con <code>"r"</code>: se non esiste fopen restituisce NULL, e passarlo a fscanf farebbe crollare il programma, perciò si controlla. <code>fscanf(f, "%d", &amp;n)</code> è la scanf del file: parte dall'inizio e legge un numero. Qui il file contiene sempre il numero, quindi il valore restituito da fscanf non serve; diventa essenziale quando si leggono più numeri (paragrafo 3).</p><!--code:ex/20_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.3" data-g="0" data-usa="" data-schemi="eof"><div class="et"><span>0.3</span>Quanti numeri contiene il file</div>
+<p>Il file di testo <code>numeri.txt</code> contiene interi separati da spazi o a capo, anche nessuno. Scrivi un programma che conta quanti sono e stampa il conteggio. Se il file non si apre stampa <code>impossibile aprire numeri.txt</code>. Esempio: con il file <code>4↵7↵2↵</code> si stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>numeri.txt: 4↵7↵2↵</code> → <code>3</code></div>
+<div><code>numeri.txt vuoto</code> → <code>0</code></div>
+<div><code>numeri.txt assente</code> → <code>impossibile aprire numeri.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si prova a leggere un numero alla volta con fscanf, nella condizione del ciclo, e si conta solo se la lettura è riuscita: <code>while (fscanf(f, "%d", &amp;x) == 1) n++;</code>. Il valore restituito è 1 quando il numero è stato convertito, ed è diverso da 1 alla fine del file. Con il file vuoto la prima lettura fallisce e il contatore resta 0. Non si usa feof: guarda soltanto una lettura già fatta.</p><!--code:ex/20_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il primo carattere</div>
+<p>Scrivi un programma che legge con <code>fgetc</code> il primo carattere del file di testo <code>testo.txt</code> e lo stampa su una riga. Se il file è vuoto stampa <code>file vuoto</code>; se non si apre stampa <code>impossibile aprire testo.txt</code>. Esempio: con il file <code>Ciao↵</code> si stampa <code>C</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>testo.txt: Ciao↵</code> → <code>C</code></div>
+<div><code>testo.txt vuoto</code> → <code>file vuoto</code></div>
+<div><code>testo.txt assente</code> → <code>impossibile aprire testo.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fgetc</code> restituisce il prossimo carattere come intero, oppure EOF se il file è finito. La variabile che riceve il risultato è un <code>int</code> e non un <code>char</code>, perché deve poter contenere anche EOF. Prima di stampare si confronta con EOF: con il file vuoto la prima lettura lo restituisce subito.</p><!--code:ex/20_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>La prima riga, con l'a capo</div>
+<p>Scrivi un programma che legge con <code>fgets</code> la prima riga del file di testo <code>testo.txt</code>, lunga al più 100 caratteri, e la stampa racchiusa tra parentesi quadre, così come è stata letta, seguita da un a capo. Se il file è vuoto stampa <code>file vuoto</code>; se non si apre stampa <code>impossibile aprire testo.txt</code>. Esempio: con il file <code>ciao↵mondo↵</code> si stampa <code>[ciao</code> e, sulla riga successiva, <code>]</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>testo.txt: ciao↵mondo↵</code> → <code>[ciao↵]</code></div>
+<div><code>testo.txt: x (senza a capo finale)</code> → <code>[x]</code></div>
+<div><code>testo.txt vuoto</code> → <code>file vuoto</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fgets(riga, 102, f)</code> legge fino al primo <code>'\n'</code> compreso e lo conserva nella stringa: per questo la parentesi chiusa compare sulla riga dopo. L'array è di 102 caratteri, cioè 100 più l'a capo e il terminatore. Se l'ultima riga del file non finisce con un a capo, fgets la legge lo stesso senza <code>'\n'</code>. Restituisce NULL quando non c'è più nulla da leggere, ed è il controllo per il file vuoto.</p><!--code:ex/20_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Un intero in un file binario</div>
+<p>Scrivi un programma che legge da tastiera un intero n, lo scrive con <code>fwrite</code> nel file binario <code>valore.bin</code>, chiude il file, lo riapre in lettura e rilegge l'intero con <code>fread</code> in una seconda variabile m, che stampa. Se una apertura fallisce stampa <code>impossibile creare valore.bin</code> oppure <code>impossibile aprire valore.bin</code>. Esempio: con <code>42</code> si stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>42</code> → <code>42</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-7</code> → <code>-7</code></div>
+<div><code>1000000</code> → <code>1000000</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fwrite(&amp;n, sizeof(int), 1, f)</code> scrive i byte di n così come stanno in memoria: un blocco di <code>sizeof(int)</code> byte. <code>fread(&amp;m, sizeof(int), 1, f)</code> li rilegge dentro m, che è un'altra variabile, e il valore stampato arriva quindi dal file. Il file va chiuso prima di essere riaperto, così il buffer è trasferito sul disco. I modi portano la lettera b, <code>"wb"</code> e <code>"rb"</code>; il file non si legge con un editor.</p><!--code:ex/20_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="20.1.1" data-g="1" data-usa="" data-schemi="terminatore"><div class="et"><span>1.1</span>Scrivere numeri in un file</div>

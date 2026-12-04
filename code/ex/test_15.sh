@@ -19,6 +19,36 @@ prova() {   # prova FILE INPUT ATTESO  (nelle stringhe \n separa le righe)
    fi
 }
 
+compila 15_0_1 && {
+   prova 15_0_1 '3 4' '(3, 4)'
+   prova 15_0_1 '0 0' '(0, 0)'
+   prova 15_0_1 '-1 5' '(-1, 5)'
+}
+compila 15_0_2 && {
+   prova 15_0_2 '3 4' 'p=(3, 4) q=(0, 4)'
+   prova 15_0_2 '0 0' 'p=(0, 0) q=(0, 0)'
+   prova 15_0_2 '-1 5' 'p=(-1, 5) q=(0, 5)'
+}
+compila 15_0_3 && {
+   prova 15_0_3 '2' 'via'
+   prova 15_0_3 '0' 'stop'
+   prova 15_0_3 '1' 'stop'
+}
+compila 15_0_4 && {
+   prova 15_0_4 '3 4' '7'
+   prova 15_0_4 '0 0' '0'
+   prova 15_0_4 '-2 2' '0'
+}
+compila 15_0_5 && {
+   prova 15_0_5 '3 4 5 6' '6'
+   prova 15_0_5 '1 9' '9'
+   prova 15_0_5 '2 8 8' '8'
+}
+compila 15_0_6 && {
+   prova 15_0_6 '3 1 2 3' 'N=2'
+   prova 15_0_6 '0' 'N=0'
+   prova 15_0_6 '1 5' 'N=0'
+}
 compila 15_1_1 && {
    prova 15_1_1 '5 3 2024' '5/3/2024 5/3/2025'
    prova 15_1_1 '31 12 1999' '31/12/1999 31/12/2000'
