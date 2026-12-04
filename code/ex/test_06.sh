@@ -30,7 +30,7 @@ t() {
    fi
 }
 
-for f in 06_0_1 06_0_2 06_0_3 06_0_4 06_0_5 06_1_1 06_1_2 06_1_3 06_1_4 06_1_5 06_2_1 06_2_2 06_2_3 06_2_4 06_3_1 06_3_2 06_3_3 06_F_1 ; do compila $f; done
+for f in 06_0_1 06_0_2 06_0_3 06_0_4 06_0_5 06_1_1 06_1_2 06_1_3 06_1_4 06_1_5 06_2_1 06_2_2 06_2_3 06_2_4 06_3_1 06_3_2 06_3_3 06_F_1  06_R_1 06_R_2; do compila $f; done
 
 t 06_0_1 '3 5 -1' '6↵10↵fine'
 t 06_0_1 '-1' 'fine'
@@ -93,6 +93,13 @@ t 06_F_1 '7 -1' 'posizione 1: 7↵minimi: 1, il minore in posizione 1'
 t 06_F_1 '5 5 -1' 'minimi: 0'
 t 06_F_1 '2 9 2 8 -1' 'posizione 1: 2↵posizione 3: 2↵minimi: 2, il minore in posizione 1'
 t 06_F_1 '-3' 'nessun dato'
+
+t 06_R_1 '28 17 30 12 18 -1' 'promossi: 3↵rimandati: 1↵bocciati: 1↵media promossi: 25.33'
+t 06_R_1 '-1' 'promossi: 0↵rimandati: 0↵bocciati: 0↵media promossi: nessuna'
+t 06_R_1 '15 14 -1' 'promossi: 0↵rimandati: 1↵bocciati: 1↵media promossi: nessuna'
+t 06_R_2 '3 8 2 2 5 999' 'sbalzo massimo: 6'
+t 06_R_2 '-10 10 999' 'sbalzo massimo: 20'
+t 06_R_2 '7 999' 'servono due letture'
 
 # Ogni caso "Prova con" dell'HTML deve comparire, identico, tra quelli provati qui sopra.
 python3 - "$HTML" "$TMP/fatti" <<'PY' || FAIL=1

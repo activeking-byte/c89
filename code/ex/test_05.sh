@@ -31,7 +31,7 @@ t() {
 }
 
 for f in 05_0_1 05_0_2 05_0_3 05_0_4 05_0_5 05_0_6 05_1_1 05_1_2 05_1_3 05_1_4 05_1_5 05_2_1 05_2_2 05_2_3 05_2_4 \
-         05_3_1 05_3_2 05_3_3 05_F_1; do compila $f; done
+         05_3_1 05_3_2 05_3_3 05_F_1 05_R_1 05_R_2; do compila $f; done
 
 t 05_0_1 '(il programma non legge nulla)' '1↵2↵3↵4↵5'
 t 05_0_2 '(il programma non legge nulla)' '2↵4↵6↵8↵10'
@@ -86,6 +86,13 @@ t 05_3_3 '10' '9 3↵6 5↵1 7↵-6 9↵4'                # risposta della tracc
 t 05_F_1 '19' 'radice 4 resto 3'
 t 05_F_1 '-5↵16' 'radice 4 resto 0'
 t 05_F_1 '0' 'radice 0 resto 0'
+
+t 05_R_1 '-40 -30 5' '-40 -40.0↵-35 -31.0↵-30 -22.0'
+t 05_R_1 '0 7 3' '0 32.0↵3 37.4↵6 42.8'
+t 05_R_1 '5 5 3' '5 41.0'
+t 05_R_2 '1000 400 10' 'mesi: 4↵ultima rata: 7.70'
+t 05_R_2 '50 100 2' 'mesi: 1↵ultima rata: 51.00'
+t 05_R_2 '100 5 5' 'non si estingue'
 
 # Ogni caso "Prova con" dell'HTML deve comparire, identico, tra quelli provati qui sopra.
 python3 - "$HTML" "$TMP/fatti" <<'PY' || FAIL=1

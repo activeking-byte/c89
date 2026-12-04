@@ -202,3 +202,27 @@
 </div>
 <details><summary>Soluzione</summary><p>Le due richieste sono indipendenti e si risolvono una dopo l'altra. Per la prima riga si conta, per ogni i, quante volte <code>V[i]</code> compare in tutto l'array, esattamente come in 3.3; si stampa <code>V[i]</code> se il conteggio è 1. Il primo valore stampato non ha una posizione nota in anticipo, quindi la regola dello spazio di 1.1 diventa: si stampa lo spazio se è già stato stampato qualcosa, e per saperlo si tiene il contatore <code>stampati</code>, che alla fine dice anche se scrivere <code>nessuno</code>. Per la seconda riga si contano i valori "nuovi": <code>V[i]</code> è nuovo se non compare nelle posizioni da 0 a i−1, cioè se la ricerca di 1.4, limitata a quelle posizioni, fallisce. Ogni valore diverso viene così contato una sola volta, alla sua prima occorrenza.</p><!--code:ex/08_F_1.c#main--></details>
 </div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="08.R.1" data-g="R" data-usa="08.1.2,06.2.1" data-schemi="accumulatore,contatore"><div class="et"><span>R1</span>Sopra la media</div>
+<p class="uses">Ti servono: la <a href="#programma">lezione 2</a> (cast e <code>%.2f</code>), la <a href="#metodo">lezione 6</a> (la media reale), la <a href="#cicli">lezione 5</a>, la <a href="#array">lezione 8</a>, gli schemi <a href="#schema-accumulatore">accumulatore</a> e <a href="#schema-contatore">contatore</a>, e gli esercizi <a href="#array/ex-08.1.2">esercizio 1.2 della lezione 8</a> e <a href="#metodo/ex-06.2.1">esercizio 2.1 della lezione 6</a>.</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi. Stampa la media dei valori con due decimali, nella forma <code>media: m</code>, e sulla riga successiva quanti valori sono strettamente maggiori della media, nella forma <code>sopra la media: k</code>. Per esempio, in 10 20 30 40 la media è 25,00 e i valori sopra la media sono due (30 e 40).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵10 20 30 40</code> → <code>media: 25.00↵sopra la media: 2</code></div>
+<div><code>1↵5</code> → <code>media: 5.00↵sopra la media: 0</code></div>
+<div><code>3↵-4 0 3</code> → <code>media: -0.33↵sopra la media: 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La media si conosce solo dopo aver visto tutti i dati, ma il confronto con ciascun dato richiede di averla: per questo i valori vanno conservati in un array e i passaggi sono due. Nel primo si legge e si accumula la somma (schema dell'accumulatore); poi si calcola la media in modo reale con il cast, <code>(double)somma / n</code>, come in 2.1 della lezione 6. Nel secondo passaggio si scorre l'array con un contatore che cresce quando <code>V[i]</code> supera la media. Il confronto è fra un intero e un <code>double</code>, quindi usa il valore reale della media, non un valore troncato: nell'ultimo esempio la media è −0,33 e lo 0 la supera, mentre una media troncata a 0 non sarebbe superata dallo 0. Con un solo elemento la media è quel valore e nessuno lo supera.</p><!--code:ex/08_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.R.2" data-g="R" data-usa="06.2.3,08.1.3" data-schemi="precedente,massimo,contatore"><div class="et"><span>R2</span>Corsa crescente più lunga in un array</div>
+<p class="uses">Ti servono: la <a href="#array">lezione 8</a>, gli schemi <a href="#schema-precedente">confronto con il precedente</a>, <a href="#schema-massimo">massimo e minimo</a> e <a href="#schema-contatore">contatore</a>, e gli esercizi <a href="#metodo/ex-06.2.3">esercizio 2.3 della lezione 6</a> e <a href="#array/ex-08.1.3">esercizio 1.3 della lezione 8</a>.</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi. Una corsa crescente è una sequenza di posizioni consecutive in cui ogni valore è strettamente maggiore del precedente; un singolo elemento è una corsa di lunghezza 1. Stampa la lunghezza della corsa più lunga e la posizione (da 0) in cui inizia, nella forma <code>lunghezza L, da posizione P</code>; se più corse hanno la lunghezza massima vale la prima. Per esempio, in 1 3 2 4 6 7 1 0 la corsa più lunga è 2 4 6 7, lunga 4, e inizia nella posizione 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>8↵1 3 2 4 6 7 1 0</code> → <code>lunghezza 4, da posizione 2</code></div>
+<div><code>1↵5</code> → <code>lunghezza 1, da posizione 0</code></div>
+<div><code>5↵1 2 0 3 1</code> → <code>lunghezza 2, da posizione 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la corsa più lunga di 2.3 della lezione 6, ma sui dati di un array: il precedente non va più ricordato in una variabile, è <code>V[i - 1]</code>. Un contatore <code>lcorr</code> dà la lunghezza della corsa che finisce in posizione i: cresce di uno se <code>V[i] &gt; V[i - 1]</code>, altrimenti torna a 1 perché V[i] apre una nuova corsa. Il massimo si aggiorna con il confronto stretto, che a parità lascia la prima corsa trovata. La posizione d'inizio si ricava senza ricordarla a parte: una corsa lunga lcorr che termina in i comincia in <code>i - lcorr + 1</code>. Il ciclo parte da i = 1, perché V[0] è già una corsa di lunghezza 1 e non ha un precedente.</p><!--code:ex/08_R_2.c#main--></details>
+</div>

@@ -112,5 +112,15 @@ if comp 08_F_1.c; then
    caso 08_F_1.c $'4\n3 3 3 3\n' $'nessuno\ndistinti: 1\n' $'<div><code>4↵3 3 3 3</code> → <code>nessuno↵distinti: 1</code></div>'
    caso 08_F_1.c $'1\n8\n' $'8\ndistinti: 1\n' $'<div><code>1↵8</code> → <code>8↵distinti: 1</code></div>'
 fi
+if comp 08_R_1.c; then
+   caso 08_R_1.c $'4\n10 20 30 40\n' $'media: 25.00\nsopra la media: 2\n' $'<div><code>4↵10 20 30 40</code> → <code>media: 25.00↵sopra la media: 2</code></div>'
+   caso 08_R_1.c $'1\n5\n' $'media: 5.00\nsopra la media: 0\n' $'<div><code>1↵5</code> → <code>media: 5.00↵sopra la media: 0</code></div>'
+   caso 08_R_1.c $'3\n-4 0 3\n' $'media: -0.33\nsopra la media: 2\n' $'<div><code>3↵-4 0 3</code> → <code>media: -0.33↵sopra la media: 2</code></div>'
+fi
+if comp 08_R_2.c; then
+   caso 08_R_2.c $'8\n1 3 2 4 6 7 1 0\n' $'lunghezza 4, da posizione 2\n' $'<div><code>8↵1 3 2 4 6 7 1 0</code> → <code>lunghezza 4, da posizione 2</code></div>'
+   caso 08_R_2.c $'1\n5\n' $'lunghezza 1, da posizione 0\n' $'<div><code>1↵5</code> → <code>lunghezza 1, da posizione 0</code></div>'
+   caso 08_R_2.c $'5\n1 2 0 3 1\n' $'lunghezza 2, da posizione 0\n' $'<div><code>5↵1 2 0 3 1</code> → <code>lunghezza 2, da posizione 0</code></div>'
+fi
 rm -rf "$T"
 if [ $fail -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO ERRORI"; exit 1; fi
