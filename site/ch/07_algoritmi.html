@@ -16,6 +16,7 @@
 <tr><td>Polinomio (Horner)</td><td>valore del polinomio letto finora</td><td><code>v = v * x + coeff</code></td></tr>
 <tr><td>Run Length Code</td><td>bit corrente, lunghezza della corsa</td><td>uguale: allunga; diverso: stampa e riparti</td></tr>
 </table>
+<p>Le cifre si staccano con la divisione per la base: in base b l'ultima cifra di n è <code>n % b</code> e il numero formato dalle altre è <code>n / b</code>, come in base 10 con 10 al posto di b. Il procedimento inverso costruisce un numero cifra per cifra, dalla più significativa: se v è il numero formato dalle cifre già lette, aggiungere la cifra c a destra dà <code>v * 10 + c</code>, perché ogni cifra già presente sale di una posizione.</p>
 <p class="schref">Scheda dello schema: <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>.</p>
 
 <h2>Esercizi</h2>

@@ -1,5 +1,63 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino prende un ciclo alla volta (for crescente, for decrescente, while su un evento, do…while di controllo, traccia di un for); il secondo li combina tra loro e con l'if della lezione 4; il terzo chiede di ragionare sullo stato all'uscita dal ciclo e su quante volte il corpo viene eseguito; il problema finale mette insieme i tre gradini.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il <code>for</code>, il passo diverso da 1, il <code>while</code>, il <code>do…while</code>, il contatore, l'accumulatore) in programmi di poche righe. Il primo gradino prende un ciclo alla volta (for crescente, for decrescente, while su un evento, do…while di controllo, traccia di un for); il secondo li combina tra loro e con l'if della lezione 4; il terzo chiede di ragionare sullo stato all'uscita dal ciclo e su quante volte il corpo viene eseguito; il problema finale mette insieme i tre gradini.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="05.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il primo for</div>
+<p>Stampa i numeri da 1 a 5, uno per riga, con un ciclo <code>for</code>. Il programma non legge nulla. Le tre parti tra parentesi del <code>for</code> sono l'inizializzazione, la condizione e l'aggiornamento.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>1↵2↵3↵4↵5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La variabile <code>i</code> parte da 1 (inizializzazione), il corpo si esegue finché <code>i &lt;= 5</code> (condizione) e dopo ogni giro <code>i++</code> la aumenta di 1 (aggiornamento). Quando <code>i</code> vale 6 la condizione è falsa e il ciclo finisce senza stampare 6. Con <code>i &lt; 5</code> il ciclo si fermerebbe a 4: il confronto <code>&lt;=</code> include l'estremo.</p><!--code:ex/05_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un passo diverso da 1</div>
+<p>Stampa i numeri pari da 2 a 10, uno per riga, con un <code>for</code> il cui aggiornamento è <code>i += 2</code>. Il programma non legge nulla.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>2↵4↵6↵8↵10</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'istruzione <code>i += 2</code> equivale a <code>i = i + 2</code>: ad ogni giro <code>i</code> sale di 2 invece che di 1. I valori successivi sono 2, 4, 6, 8, 10, 12. Il 10 è stampato perché <code>10 &lt;= 10</code> è vero; il 12 no, perché la condizione è falsa e il ciclo termina.</p><!--code:ex/05_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Il primo while</div>
+<p>Leggi un intero n ≥ 1 e stampa i numeri da n fino a 1, uno per riga, con un <code>while</code>. Per esempio, letto <code>3</code>, stampa le righe 3, 2 e 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>3↵2↵1</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>5</code> → <code>5↵4↵3↵2↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il <code>while</code> controlla la condizione prima di ogni giro e non ha né inizializzazione né aggiornamento: <code>n</code> ha già il suo valore iniziale, perché è stato letto, e l'aggiornamento <code>n--</code> si scrive nel corpo. Senza <code>n--</code> la condizione resterebbe sempre vera e il ciclo non finirebbe mai. Con n = 1 il corpo si esegue una sola volta: stampa 1 e porta <code>n</code> a 0.</p><!--code:ex/05_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il primo do…while</div>
+<p>Leggi un intero n ≥ 0 e stampa la parola <code>ciao</code>, una per riga, n volte; se n vale 0 la stampa comunque una volta. Usa un <code>do…while</code>. Per esempio, letto <code>2</code>, stampa due righe <code>ciao</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>ciao↵ciao↵ciao</code></div>
+<div><code>1</code> → <code>ciao</code></div>
+<div><code>0</code> → <code>ciao</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nel <code>do…while</code> la condizione si controlla dopo ogni giro, quindi il corpo si esegue sempre almeno una volta. Con n = 0 il corpo stampa <code>ciao</code>, porta <code>n</code> a −1, la condizione <code>n &gt; 0</code> è falsa e il ciclo finisce: una sola riga. Un <code>while</code> con la stessa condizione, con n = 0, non avrebbe stampato nulla.</p><!--code:ex/05_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.5" data-g="0" data-usa="" data-schemi="contatore"><div class="et"><span>0.5</span>Un contatore</div>
+<p>Leggi un intero n ≥ 1 e stampa quanti dei numeri da 1 a n sono multipli di 3. Per esempio, con n = 10 i multipli di 3 sono 3, 6 e 9, quindi si stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10</code> → <code>3</code></div>
+<div><code>2</code> → <code>0</code></div>
+<div><code>9</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il contatore <code>c</code> parte da 0, che è la risposta quando non si è ancora esaminato nessun numero, e aumenta di 1 solo quando il numero <code>i</code> è un multiplo di 3, cioè quando <code>i % 3 == 0</code>. Si stampa dopo il ciclo, perché prima la risposta non è ancora completa. Con n = 2 la condizione non è mai vera e il contatore resta 0.</p><!--code:ex/05_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.6" data-g="0" data-usa="" data-schemi="accumulatore"><div class="et"><span>0.6</span>Un accumulatore</div>
+<p>Leggi un intero n ≥ 1 e stampa la somma dei numeri da 1 a n. Per esempio, con n = 4 si calcola 1 + 2 + 3 + 4 e si stampa <code>10</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>10</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>100</code> → <code>5050</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'accumulatore <code>somma</code> parte da 0, la somma di nessun numero, e a ogni giro incorpora il numero <code>i</code> con <code>somma += i</code>, che equivale a <code>somma = somma + i</code>. Dopo l'ultimo giro contiene il risultato, che si stampa fuori dal ciclo. Con n = 1 il ciclo fa un solo giro e la somma è 1.</p><!--code:ex/05_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 

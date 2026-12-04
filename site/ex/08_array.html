@@ -1,5 +1,65 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi. Il primo gradino prende un gesto alla volta (memorizzare e scorrere, scegliere le posizioni, cercare il massimo, cercare un valore, confrontare due array); il secondo li combina nei grattacieli e nelle ricerche ripetute; il terzo chiede di interrogare, per ogni elemento, il resto dell'array; il problema finale riunisce conteggio e ricerca.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (una cella, l'inizializzazione, la scansione con il <code>for</code>, la cella successiva, il massimo, il conteggio) su array di 5 o meno celle, sempre con i dati scritti nel testo. Salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi. Il primo gradino prende un gesto alla volta (memorizzare e scorrere, scegliere le posizioni, cercare il massimo, cercare un valore, confrontare due array); il secondo li combina nei grattacieli e nelle ricerche ripetute; il terzo chiede di interrogare, per ogni elemento, il resto dell'array; il problema finale riunisce conteggio e ricerca.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="08.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Le celle di un array</div>
+<p>Dichiara <code>int V[3];</code> e leggi tre interi, uno per volta, nelle celle <code>V[0]</code>, <code>V[1]</code> e <code>V[2]</code> con tre <code>scanf</code> distinte. Stampa poi le tre celle da <code>V[2]</code> a <code>V[0]</code>, separate da uno spazio. Per esempio, letti 1 2 3, stampa <code>3 2 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3</code> → <code>3 2 1</code></div>
+<div><code>5 5 5</code> → <code>5 5 5</code></div>
+<div><code>-1 0 7</code> → <code>7 0 -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni cella <code>V[k]</code> si usa come una variabile qualsiasi, anche in <code>scanf</code> con l'indirizzo <code>&amp;V[k]</code>. Gli indici partono da 0: un array di tre celle ha <code>V[0]</code>, <code>V[1]</code> e <code>V[2]</code>, e la cella <code>V[3]</code> non esiste.</p><!--code:ex/08_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Inizializzare un array</div>
+<p>Dichiara <code>int V[5] = {3, 1, 4};</code> e stampa le cinque celle su una riga, nell'ordine, separate da uno spazio. Il programma non legge nulla. Prima di eseguire, prevedi che cosa contengono le ultime due celle.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>3 1 4 0 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con meno valori di quanti sono le celle, l'inizializzazione riempie le prime posizioni e porta a 0 tutte le altre: <code>V[3]</code> e <code>V[4]</code> valgono 0. Questo vale solo nella dichiarazione: più avanti nel programma <code>V</code> non si può più assegnare con le graffe.</p><!--code:ex/08_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Riempire e scorrere</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi in un array con un <code>for</code>. Poi, con un secondo <code>for</code>, stampa una riga per cella nella forma <code>i v</code>, dove i è l'indice della cella e v il suo contenuto. Per esempio, letti 3 1 4 1 5, la prima riga è <code>0 3</code> e l'ultima <code>4 5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 4 1 5</code> → <code>0 3↵1 1↵2 4↵3 1↵4 5</code></div>
+<div><code>0 0 0 0 0</code> → <code>0 0↵1 0↵2 0↵3 0↵4 0</code></div>
+<div><code>9 8 7 6 5</code> → <code>0 9↵1 8↵2 7↵3 6↵4 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il primo <code>for</code> scrive nella cella <code>V[i]</code> con <code>scanf</code>, il secondo la rilegge. Gli indici vanno da 0 a DIM − 1, quindi la condizione è <code>i &lt; DIM</code>, non <code>i &lt;= DIM</code>. L'indice e il contenuto sono due cose diverse: nell'ultima riga dell'esempio l'indice è 4 e il contenuto è 5.</p><!--code:ex/08_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>La cella successiva</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi in un array. Per ogni cella tranne l'ultima stampa, su una riga, la somma del suo contenuto e di quello della cella che la segue. Per esempio, letti 1 2 3 4 5, si stampano 3, 5, 7 e 9.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5</code> → <code>3↵5↵7↵9</code></div>
+<div><code>0 0 0 0 0</code> → <code>0↵0↵0↵0</code></div>
+<div><code>5 -5 5 -5 5</code> → <code>0↵0↵0↵0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'indice può essere un'espressione: <code>V[i + 1]</code> è la cella dopo <code>V[i]</code>. L'ultima cella, <code>V[DIM - 1]</code>, non ha un successivo: con <code>i = DIM - 1</code> la lettura di <code>V[i + 1]</code> andrebbe fuori dall'array. Per questo il ciclo si ferma prima, con <code>i &lt; DIM - 1</code>, e produce DIM − 1 somme.</p><!--code:ex/08_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.5" data-g="0" data-usa="" data-schemi="massimo"><div class="et"><span>0.5</span>Il massimo di un array</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi, anche negativi, in un array e stampa il maggiore. Per esempio, letti 3 −7 9 2 9, stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 -7 9 2 9</code> → <code>9</code></div>
+<div><code>-4 -2 -9 -8 -6</code> → <code>-2</code></div>
+<div><code>5 5 5 5 5</code> → <code>5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il maggiore tra le celle esaminate finora. Parte da <code>V[0]</code>, la soluzione per una cella sola, non da 0, perché i dati possono essere tutti negativi. La scansione può allora cominciare da <code>i = 1</code> e sostituisce <code>max</code> quando trova una cella strettamente maggiore.</p><!--code:ex/08_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.6" data-g="0" data-usa="" data-schemi="contatore"><div class="et"><span>0.6</span>Quante celle valgono x</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi in un array e poi un intero x. Stampa quante celle dell'array valgono x. Per esempio, letti 1 2 1 3 1 e poi x = 1, stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 1 3 1↵1</code> → <code>3</code></div>
+<div><code>4 5 6 7 8↵9</code> → <code>0</code></div>
+<div><code>7 7 7 7 7↵7</code> → <code>5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si esaminano tutte le celle, senza fermarsi alla prima: il contatore <code>c</code> parte da 0 e aumenta di 1 per ogni cella uguale a x. Il confronto si scrive con <code>==</code>. Se x non compare il contatore resta 0, se tutte le celle sono uguali a x arriva a DIM.</p><!--code:ex/08_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="08.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Stampa al contrario</div>

@@ -1,5 +1,57 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Ogni esercizio del primo gradino introduce un solo tipo di stato (accumulatore, contatore, prodotto, massimo, dato precedente), sempre con la lettura fino a un terminatore; il secondo gradino ne unisce due nello stesso ciclo; il terzo chiede stati con più variabili che si aggiornano in modo coordinato, fino alla finestra di tre dati che serve al problema finale.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (la lettura fino al terminatore, il conteggio dei dati, la somma parziale, il massimo, il dato precedente) in programmi di poche righe. Ogni esercizio del primo gradino introduce un solo tipo di stato (accumulatore, contatore, prodotto, massimo, dato precedente), sempre con la lettura fino a un terminatore; il secondo gradino ne unisce due nello stesso ciclo; il terzo chiede stati con più variabili che si aggiornano in modo coordinato, fino alla finestra di tre dati che serve al problema finale.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="06.0.1" data-g="0" data-usa="" data-schemi="terminatore"><div class="et"><span>0.1</span>Il doppio, fino al terminatore</div>
+<p>Leggi interi non negativi finché non arriva un numero negativo, che fa da terminatore e non è un dato. Per ogni dato stampa il suo doppio su una riga; alla fine stampa la riga <code>fine</code>. Per esempio, con i numeri 3 5 −1 si stampano 6, 10 e <code>fine</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 5 -1</code> → <code>6↵10↵fine</code></div>
+<div><code>-1</code> → <code>fine</code></div>
+<div><code>0 -4</code> → <code>0↵fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si legge il primo numero prima del ciclo; il corpo elabora il dato che c'è in <code>n</code> e poi legge il successivo, così la condizione <code>n &gt;= 0</code> controlla sempre l'ultimo numero letto. Se il primo numero è già il terminatore il corpo non si esegue e si stampa solo <code>fine</code>. Con la lettura in cima al corpo il terminatore verrebbe raddoppiato e stampato come se fosse un dato.</p><!--code:ex/06_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="06.0.2" data-g="0" data-usa="" data-schemi="terminatore,contatore"><div class="et"><span>0.2</span>Quanti dati</div>
+<p>Leggi interi non negativi finché non arriva un numero negativo, che fa da terminatore e non è un dato. Stampa <code>dati: c</code>, dove c è il numero di dati letti, il terminatore escluso. Per esempio, con i numeri 4 7 2 −1 si stampa <code>dati: 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2 -1</code> → <code>dati: 3</code></div>
+<div><code>-1</code> → <code>dati: 0</code></div>
+<div><code>0 -5</code> → <code>dati: 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il numero di dati esaminati finora. All'inizio vale 0, la risposta quando non si è letto nulla; ogni giro del ciclo esamina un dato e lo aumenta di 1. Il terminatore non entra mai nel corpo, quindi non viene contato. Il caso <code>0 -5</code> mostra che lo zero è un dato valido: il terminatore è soltanto un numero negativo.</p><!--code:ex/06_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="06.0.3" data-g="0" data-usa="" data-schemi="accumulatore"><div class="et"><span>0.3</span>Somma parziale</div>
+<p>Leggi tre interi, anche negativi. Dopo ciascuno stampa, su una riga, la somma dei dati letti fino a quel momento. Per esempio, con 4 7 2 si stampano 4, 11 e 13.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2</code> → <code>4↵11↵13</code></div>
+<div><code>0 0 0</code> → <code>0↵0↵0</code></div>
+<div><code>-3 5 -2</code> → <code>-3↵2↵0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato dopo k dati è la somma dei k dati letti: all'inizio, con zero dati, vale 0, e ogni lettura lo porta allo stato successivo con <code>somma += x</code>. Stampare dentro il ciclo, subito dopo l'aggiornamento, mostra lo stato dopo il primo, il secondo e il terzo dato. Il caso con numeri negativi mostra che la somma parziale può anche diminuire.</p><!--code:ex/06_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="06.0.4" data-g="0" data-usa="" data-schemi="massimo"><div class="et"><span>0.4</span>Il maggiore di tre</div>
+<p>Leggi tre interi, anche negativi, e stampa il maggiore. Mantieni una sola variabile <code>max</code> che contiene il maggiore dei dati letti finora. Per esempio, con 3 −7 9 si stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 -7 9</code> → <code>9</code></div>
+<div><code>-4 -2 -9</code> → <code>-2</code></div>
+<div><code>5 5 5</code> → <code>5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il maggiore dei dati letti finora, e il suo valore iniziale è il primo dato, non 0: con i dati −4, −2 e −9 il valore 0 non verrebbe mai superato e il risultato sarebbe sbagliato. Ogni dato successivo sostituisce <code>max</code> solo se è strettamente maggiore. Se i tre numeri sono uguali <code>max</code> non cambia mai e vale ancora quel numero.</p><!--code:ex/06_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="06.0.5" data-g="0" data-usa="" data-schemi="precedente"><div class="et"><span>0.5</span>Su o non su</div>
+<p>Leggi tre interi a, b, c. Stampa su una riga <code>su</code> se b è maggiore di a, altrimenti <code>non su</code>; poi, su un'altra riga, <code>su</code> se c è maggiore di b, altrimenti <code>non su</code>. Per esempio, con 3 8 1 si stampano <code>su</code> e <code>non su</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 8 1</code> → <code>su↵non su</code></div>
+<div><code>4 4 4</code> → <code>non su↵non su</code></div>
+<div><code>1 2 3</code> → <code>su↵su</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il dato precedente, che il primo dato inizializza. Ogni nuovo dato si confronta con <code>prec</code> e solo dopo diventa a sua volta il precedente: se l'assegnamento <code>prec = x;</code> venisse prima del confronto, si confronterebbe il dato con se stesso e si stamperebbe sempre <code>non su</code>. Con tre numeri uguali la parità non è una salita.</p><!--code:ex/06_0_5.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
