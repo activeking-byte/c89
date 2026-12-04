@@ -126,12 +126,12 @@ compila 12_R_1 && {
    nellhtml '<div><code>12 20</code> → <code>quanti: 0↵somma: 0</code></div>'
 }
 compila 12_R_2 && {
-   prova 12_R_2 '17 16 0 -1' 'radice di 17: 4\nradice di 16: 4\nradice di 0: 0\nquadrati perfetti: 2'
-   nellhtml '<div><code>17 16 0 -1</code> → <code>radice di 17: 4↵radice di 16: 4↵radice di 0: 0↵quadrati perfetti: 2</code></div>'
-   prova 12_R_2 '-1' 'quadrati perfetti: 0'
-   nellhtml '<div><code>-1</code> → <code>quadrati perfetti: 0</code></div>'
-   prova 12_R_2 '10000 2 -1' 'radice di 10000: 100\nradice di 2: 1\nquadrati perfetti: 1'
-   nellhtml '<div><code>10000 2 -1</code> → <code>radice di 10000: 100↵radice di 2: 1↵quadrati perfetti: 1</code></div>'
+   prova 12_R_2 '7 10 13 4 0' 'primi: 2\nmassimo: 13'
+   nellhtml '<div><code>7 10 13 4 0</code> → <code>primi: 2↵massimo: 13</code></div>'
+   prova 12_R_2 '1 0' 'nessun primo'
+   nellhtml '<div><code>1 0</code> → <code>nessun primo</code></div>'
+   prova 12_R_2 '2 0' 'primi: 1\nmassimo: 2'
+   nellhtml '<div><code>2 0</code> → <code>primi: 1↵massimo: 2</code></div>'
 }
 
 rm -rf "$TMP"
