@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Catalogo degli schemi: legge le schede site/schemi/ID.html.
 
-Ogni scheda inizia con <!--schema {"id":"massimo","nome":"Massimo e minimo","lez":"06_metodo"}-->,
+Ogni scheda inizia con <!--schema {"id":"massimo","nome":"Massimo e minimo","lez":"06_metodo","cosa":"..."}-->,
 dove lez e' il nome del file (senza .html) della lezione che introduce lo schema.
 API: load(root) -> {id: {"nome", "lez"}}; codice(root) -> {id: ["schemi/ID.c#nome", ...]}.
 Errori di formato (meta mancante, id diverso dal nome del file, lezione inesistente): ValueError.
@@ -36,7 +36,10 @@ def _meta(root, sid, testo):
         raise ValueError("scheda %s: nome mancante" % sid)
     if not os.path.exists(os.path.join(root, "site", "ch", "%s.html" % meta.get("lez"))):
         raise ValueError("scheda %s: lezione %s inesistente" % (sid, meta.get("lez")))
-    return {"nome": meta["nome"], "lez": meta["lez"]}
+    out = {"nome": meta["nome"], "lez": meta["lez"]}
+    if meta.get("cosa"):
+        out["cosa"] = meta["cosa"]
+    return out
 
 
 def load(root=None):
