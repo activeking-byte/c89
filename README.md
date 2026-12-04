@@ -5,11 +5,12 @@ linguaggio ANSI C89. Le lezioni sono in ordine di prerequisiti: ogni lezione usa
 spiegato prima. Il programma si esegue passo per passo, gli esercizi hanno casi di prova verificati e
 soluzioni con il ragionamento prima del codice.
 
-Sito: https://<utente>.github.io/<repo>/  (da sostituire con l'indirizzo reale dopo la pubblicazione)
+Sito: https://activeking-byte.github.io/c89/
 
 ## Come si usa
 
-- **La mappa.** La pagina iniziale è una piramide di lezioni. Parti dal basso e sali. Ogni lezione indica i prerequisiti; quella evidenziata è la prossima consigliata.
+- **Il percorso.** La pagina iniziale mostra le lezioni come una linea a tappe, dalla 1 in alto: verde = fatta, gialla = sei qui. "Continua da qui" apre la prossima lezione da fare.
+- **Le tre tappe.** Ogni lezione è divisa in *Capire* (teoria), *Vedere* (esempio passo passo e verifica) e *Allenarsi* (la scala di esercizi). In fondo a ogni tappa c'è un solo pulsante "Avanti"; l'ultima segna la lezione come fatta.
 - **I gradini.** Ogni lezione ha una scala di esercizi: 0 (si parte da zero, con la teoria appena letta),
   1 (mattoni, un concetto alla volta), 2 (combinare i mattoni), 3 (ragionare), F (problema finale in
   stile esame), R (ripasso).
@@ -61,4 +62,3 @@ Codice, script e template: MIT (`LICENSE`). Testi di lezioni, esercizi e schemi:
 3. Ogni push su `main` esegue `.github/workflows/pages.yml`: lancia `make all` e pubblica
    `dist/C89_piramide.html` come `index.html`. Il workflow si può lanciare anche a mano (Actions →
    Pubblica il sito → Run workflow).
-4. Sostituisci il segnaposto del link in questo README con l'indirizzo mostrato da Pages.
