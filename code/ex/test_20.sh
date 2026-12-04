@@ -180,4 +180,25 @@ nuovo "F b"; put imballi.txt ''; esegui 20_F_1 '1\n'
 atteso 'letti 0\npesanti 0, leggeri 0\n'; file Rapporto.txt ''
 nuovo "F c"; esegui 20_F_1 '1\n'; atteso 'impossibile aprire imballi.txt\n'
 
+# ---------------- ripasso ----------------
+HTML=${ROOT}/site/ch/20_file.html
+nellhtml() { grep -qF -- "$1" "$HTML" || { echo "CASO NON PRESENTE NELL'HTML: $1"; FALLITI=1; }; }
+nuovo "R.1 a"; put voti.txt 'anna 27\nbruno 30\ncarla 24\n'; esegui 20_R_1 ''; atteso 'studenti: 3\nmedia: 27.00\nmigliore: bruno (30)\n'
+nellhtml '<div>voti.txt: <code>anna 27↵bruno 30↵carla 24↵</code> → <code>studenti: 3↵media: 27.00↵migliore: bruno (30)</code></div>'
+nuovo "R.1 b"; put voti.txt 'luca 25\ngina 25\n'; esegui 20_R_1 ''; atteso 'studenti: 2\nmedia: 25.00\nmigliore: luca (25)\n'
+nellhtml '<div>voti.txt: <code>luca 25↵gina 25↵</code> → <code>studenti: 2↵media: 25.00↵migliore: luca (25)</code></div>'
+nuovo "R.1 c"; put voti.txt ''; esegui 20_R_1 ''; atteso 'nessuno studente\n'
+nellhtml '<div>voti.txt vuoto → <code>nessuno studente</code></div>'
+nuovo "R.1 d"; esegui 20_R_1 ''; atteso 'impossibile aprire voti.txt\n'
+nellhtml '<div>voti.txt assente → <code>impossibile aprire voti.txt</code></div>'
+
+nuovo "R.2 a"; put testo.txt 'anna\nciao\nossesso\n'; esegui 20_R_2 ''; atteso 'palindrome 2 su 3\n'; file palindrome.txt 'anna\nossesso\n'
+nellhtml '<div>testo.txt: <code>anna↵ciao↵ossesso↵</code> → <code>palindrome 2 su 3</code>; palindrome.txt: <code>anna↵ossesso↵</code></div>'
+nuovo "R.2 b"; put testo.txt 'a b\n\nxy\n'; esegui 20_R_2 ''; atteso 'palindrome 1 su 3\n'; file palindrome.txt '\n'
+nellhtml '<div>testo.txt: <code>a b↵↵xy↵</code> → <code>palindrome 1 su 3</code>; palindrome.txt: <code>↵</code></div>'
+nuovo "R.2 c"; put testo.txt ''; esegui 20_R_2 ''; atteso 'palindrome 0 su 0\n'; file palindrome.txt ''
+nellhtml '<div>testo.txt vuoto → <code>palindrome 0 su 0</code>; palindrome.txt vuoto</div>'
+nuovo "R.2 d"; esegui 20_R_2 ''; atteso 'impossibile aprire testo.txt\n'
+nellhtml '<div>testo.txt assente → <code>impossibile aprire testo.txt</code></div>'
+
 if [ $FALLITI -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "TEST FALLITI"; exit 1; fi
