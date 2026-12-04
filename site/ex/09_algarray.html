@@ -1,5 +1,5 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il gradino 0 prende un elemento per volta (il punto di mezzo, un passo della ricerca binaria, lo spostamento dal primo elemento, un passaggio di scambi adiacenti, il confronto con i due vicini, i primi due passi di una fusione) su array di pochi elementi con i dati scritti nel testo. Salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi. La scala segue tre linee che si incontrano nel problema finale: posizione del minimo e scambio portano all'ordinamento per selezione; lo spostamento a destra porta all'inserimento in ordine e poi all'ordinamento per inserimento; la copia selettiva con due indici porta alla separazione in due array e poi alla fusione.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il punto di mezzo, un passo della ricerca binaria, lo spostamento dal primo elemento, un passaggio di scambi adiacenti, il confronto con i due vicini, i primi due passi di una fusione) su array di pochi elementi con i dati scritti nel testo. Dal gradino 1 in poi, salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi; nel gradino 0 i dati sono quelli del testo o l'input è descritto nell'esercizio. La scala segue tre linee che si incontrano nel problema finale: posizione del minimo e scambio portano all'ordinamento per selezione; lo spostamento a destra porta all'inserimento in ordine e poi all'ordinamento per inserimento; la copia selettiva con due indici porta alla separazione in due array e poi alla fusione.</p>
 
 <h3 class="step">Gradino 0 · base base</h3>
 
@@ -14,7 +14,7 @@
 </div>
 
 <div class="ex" data-id="09.0.2" data-g="0" data-usa="" data-schemi="binaria"><div class="et"><span>0.2</span>Un passo della ricerca binaria</div>
-<p>Dichiara <code>int V[7] = {2, 5, 8, 11, 14, 17, 20};</code> e poni <code>inf = 0</code> e <code>sup = 6</code>. Leggi un intero x e calcola <code>med = (inf + sup) / 2</code>. Se <code>V[med]</code> è uguale a x stampa <code>trovato in posizione med</code>. Altrimenti scarta la metà che non può contenere x e stampa i nuovi estremi nella forma <code>inf I sup S</code>. Per esempio, con x = 20 si stampa <code>inf 4 sup 6</code>.</p>
+<p>Dichiara l'array <code>int V[7] = {2, 5, 8, 11, 14, 17, 20};</code>, in ordine crescente, e poni <code>inf = 0</code> e <code>sup = 6</code>. Leggi un intero x e calcola <code>med = (inf + sup) / 2</code>. Se <code>V[med]</code> è uguale a x stampa <code>trovato in posizione med</code>. Altrimenti scarta la metà che non può contenere x e stampa i nuovi estremi nella forma <code>inf I sup S</code>. Per esempio, con x = 20 si stampa <code>inf 4 sup 6</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>20</code> → <code>inf 4 sup 6</code></div>
 <div><code>2</code> → <code>inf 0 sup 2</code></div>
