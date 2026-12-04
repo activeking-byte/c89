@@ -1,42 +1,42 @@
 /*@snip main*/
 #include <stdio.h>
 
-int Radice(int n)
+int Primo(int n)
 {
-   int inf, sup, med, r;
+   int i;
 
-   inf = 0;
-   sup = n;
-   r = 0;                           /* il piu' grande k provato finora con k * k <= n */
-   while (inf <= sup)
-   {
-      med = (inf + sup) / 2;
-      if (med * med <= n)
-      {
-         r = med;
-         inf = med + 1;
-      }
-      else
-         sup = med - 1;
-   }
-   return r;
+   if (n < 2)
+      return 0;
+   for (i = 2; i * i <= n; i++)
+      if (n % i == 0)
+         return 0;
+   return 1;
 }
 
 int main()
 {
-   int n, r, k;
+   int n, k, m;
 
    k = 0;
+   m = 0;
    scanf("%d", &n);
-   while (n != -1)
+   while (n != 0)
    {
-      r = Radice(n);
-      printf("radice di %d: %d\n", n, r);
-      if (r * r == n)
+      if (Primo(n))
+      {
          k++;
+         if (n > m)
+            m = n;
+      }
       scanf("%d", &n);
    }
-   printf("quadrati perfetti: %d\n", k);
+   if (k == 0)
+      printf("nessun primo\n");
+   else
+   {
+      printf("primi: %d\n", k);
+      printf("massimo: %d\n", m);
+   }
    return 0;
 }
 /*@end*/
