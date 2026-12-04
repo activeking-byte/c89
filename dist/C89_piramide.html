@@ -10201,7 +10201,7 @@ impossibile aprire manca.txt</pre></figure>
 <div class="read">
 <div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede una somma, un prodotto, una media, un totale dei dati letti.</div>
 <table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
-<tr><td>s = somma (o prodotto) dei dati esaminati finora</td><td>l'elemento neutro: 0 per la somma, 1 per il prodotto</td><td><code>s = s + n</code> oppure <code>p = p * n</code></td><td>s è la risposta; la media si calcola dopo il ciclo, solo se il conteggio è positivo</td></tr></table>
+<tr><td>s = somma (o prodotto) dei dati esaminati finora</td><td>l'elemento neutro: 0 per la somma, 1 per il prodotto</td><td><code>somma = somma + x</code> oppure <code>prodotto = prodotto * x</code></td><td>s è la risposta; la media si calcola dopo il ciclo, solo se il conteggio è positivo</td></tr></table>
 <figure class="code"><figcaption><span>Somma e prodotto di quanti dati letti</span><span>schemi/accumulatore.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> n, i, x, somma, prodotto;
@@ -10239,7 +10239,7 @@ impossibile aprire manca.txt</pre></figure>
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure>
 <p>Il contatore è un caso particolare di accumulatore in cui si somma 1. Spesso ne servono due insieme, per esempio somma e conteggio per una media.</p>
-<div class="trap"><b>Errori tipici.</b> Azzerare il contatore dentro il ciclo, così conta solo l'ultimo dato. Contare anche il terminatore.</div>
+<div class="trap"><b>Errori tipici.</b> Azzerare il contatore dentro il ciclo, così conta solo l'ultimo dato. Mettere <code>c++</code> fuori dall'<code>if</code>: si contano tutti i dati, non quelli con la proprietà.</div>
 </div>
 </template>
 <template id="S-massimo">
@@ -10437,7 +10437,7 @@ impossibile aprire manca.txt</pre></figure>
 </template>
 <template id="S-dueindici">
 <div class="read">
-<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di copiare alcuni elementi senza lasciare buchi, di compattare un array eliminandone alcuni, di confrontare una stringa dai due estremi, di separare elementi in due array.</div>
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di copiare alcuni elementi senza lasciare buchi, di compattare un array eliminandone alcuni, di confrontare un array dai due estremi (è simmetrico?), di separare elementi in due array.</div>
 <table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
 <tr><td>un indice i che legge e un indice j che scrive (oppure due indici che si vengono incontro)</td><td><code>i = 0</code>, <code>j = 0</code> (oppure <code>i = 0</code>, <code>j = n - 1</code>)</td><td>i avanza sempre; j avanza solo quando si scrive</td><td>j è il numero di elementi scritti</td></tr></table>
 <figure class="code"><figcaption><span>Copia selettiva dei valori ≥ s</span><span>schemi/dueindici.c</span></figcaption><pre><code><span class="k_">int</span> main()
@@ -10458,7 +10458,7 @@ impossibile aprire manca.txt</pre></figure>
    <span class="l_">printf</span>(<span class="s_">&quot;\n&quot;</span>);
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure>
-<p>Nella versione "che si vengono incontro" (palindromi, inversione nello stesso array) i parte da sinistra, j da destra, e il ciclo continua finché <code>i &lt; j</code>.</p>
+<p>Nella versione "che si vengono incontro" (array simmetrico, inversione nello stesso array) i parte da sinistra, j da destra, e il ciclo continua finché <code>i &lt; j</code>.</p>
 <div class="trap"><b>Errori tipici.</b> Usare lo stesso indice per leggere e per scrivere: nel secondo array restano buchi. Dimenticare che alla fine la lunghezza utile è j, non n.</div>
 </div>
 </template>
@@ -10602,7 +10602,7 @@ impossibile aprire manca.txt</pre></figure>
 </template>
 <template id="S-ricorsione">
 <div class="read">
-<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede una funzione ricorsiva, oppure il problema si definisce in termini di sé stesso su un dato più piccolo: n − 1, n / 10, il resto dell'array, il resto della lista.</div>
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede una funzione ricorsiva, oppure il problema si definisce in termini di sé stesso su un dato più piccolo: n − 1, n / 10, il resto dell'array.</div>
 <table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
 <tr><td>i parametri della chiamata: descrivono il sottoproblema</td><td>il caso base: il problema più piccolo, risolto senza chiamate</td><td>una chiamata sul problema ridotto, poi completare la sua risposta</td><td>ogni catena di chiamate arriva al caso base, perché il problema si riduce a ogni chiamata</td></tr></table>
 <figure class="code"><figcaption><span>Somma di un array: primi n − 1 elementi più l&#x27;ultimo</span><span>schemi/ricorsione.c</span></figcaption><pre><code><span class="k_">int</span> SommaArr(<span class="k_">int</span> V[], <span class="k_">int</span> n)
