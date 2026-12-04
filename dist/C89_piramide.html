@@ -6,47 +6,109 @@
 <title>C89 a piramide</title>
 <style>
 /* VOICE: un manuale di laboratorio, calmo e preciso
-   IDEA: la memoria della macchina vista dal vivo, un passo alla volta
-   PICTURE: lo stepper (codice a sinistra, memoria a destra) e la piramide delle lezioni
-   COLOUR and TYPE: notte profonda, verde fosforo per i valori, ambra per la riga corrente; Inter + JetBrains Mono
-   LAYOUT: una lezione per volta, colonna di lettura stretta, strumenti larghi */
+   IDEA: un percorso a tappe, come una linea della metro: dove sei, cosa hai fatto, qual e' la prossima fermata
+   PICTURE: la linea del percorso con la tappa attuale che pulsa; lo stepper (codice a sinistra, memoria a destra)
+   COLOUR and TYPE: blu notte, testo bianco pieno, giallo per "sei qui", verde per "fatto"; solo font di sistema
+   LAYOUT: una lezione in tre tappe, barra laterale sticky, colonna di lettura stretta, strumenti larghi */
 :root{
-  --bg:#0c0e12; --p1:#13161d; --p2:#191d26; --ln:#262c39; --tx:#dde1e8; --t2:#a2aabb; --t3:#6e778b;
-  --acc:#f0b45c; --ok:#6fd0a0; --bad:#ec7b72; --blu:#86aef0; --vio:#bda2ef;
-  --sans:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+  --bg:#141821; --bg0:#0f131b; --p1:#1c2230; --p2:#252c3c; --ln:#3a4358; --tx:#fff; --t2:#d5d9e1; --t3:#c0c7d4;
+  --acc:#ffcc33; --ok:#3ddc84; --bad:#ff8b82; --blu:#9cc0ff; --vio:#cdb6ff;
+  --topH:56px; --stripH:0px;
+  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:calc(var(--topH) + var(--stripH) + 14px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.62 var(--sans);overflow-x:clip}
 a{color:var(--blu)}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:#0c0e12ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
-.top b{font-size:15px;letter-spacing:.01em}
+.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px max(4vw,16px);background:#141821ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.top .lg{font:700 17px var(--sans);color:var(--tx);background:none;border:0;padding:6px 0;cursor:pointer;margin-right:6px}
+.nv{display:flex;gap:4px;flex-wrap:wrap}
+.nv button{font:600 14px var(--sans);color:var(--t2);background:none;border:0;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;transition:background .15s,color .15s}
+.nv button:hover{background:var(--p1);color:var(--tx)}
+.nv button.on{background:var(--p2);color:var(--tx)}
 .top .sp{flex:1}
-.top button,.btn{font:600 14px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
-.top button:hover,.btn:hover{border-color:var(--acc)}
-.bar{width:140px;height:6px;background:var(--ln);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
-.ptx{font-size:13px;color:var(--t2)}
+.prog{display:flex;align-items:center;gap:10px}
+.btn{font:600 14px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#141821;font-weight:700;padding:11px 20px}
+.btn.pri:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;border-color:transparent;color:var(--t2)}
+.btn.ghost:hover{color:var(--tx);border-color:var(--ln)}
+.bar{width:120px;height:6px;background:var(--p2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .9s ease-out}
+.ptx{font-size:13px;color:var(--t2);white-space:nowrap}
 .view{display:none}.view.on{display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 80px}
 .read{max-width:760px}
-/* mappa */
-.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:8px 0 10px;text-wrap:balance}
-.hero p{color:var(--t2);max-width:720px;margin:0 0 6px}
-.pyr{display:flex;flex-direction:column;gap:14px;margin:28px 0}
-.lvl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:stretch}
-.lvl .ln{font-size:13px;color:var(--t2);padding-top:10px}
-.lvl .ln strong{display:block;color:var(--acc);font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px;border-radius:12px;background:var(--p1);border:1px solid var(--ln)}
-.card{flex:1 1 190px;max-width:260px;text-align:left;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;color:var(--tx);cursor:pointer;font:inherit}
-.card:hover{border-color:var(--acc)}
-.card .k{font:600 12px var(--mono);color:var(--t3)}
-.card .t{display:block;font-weight:650;font-size:15px;line-height:1.3;margin:2px 0}
-.card .r{font-size:12px;color:var(--t3)}
-.card.done{border-color:#2f6b52}.card.done .k::after{content:" ✓";color:var(--ok)}
-.card.next{box-shadow:0 0 0 2px var(--acc) inset}
-@media(max-width:700px){.lvl{grid-template-columns:1fr}.lvl .ln{padding:0}}
+.fade{animation:in .55s ease-out both}
+.fade:nth-child(2){animation-delay:.1s}.fade:nth-child(3){animation-delay:.2s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* home: percorso */
+.home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.next{background:linear-gradient(135deg,#2c2610,var(--p1) 62%);border:1px solid #6a5a1c;border-radius:16px;padding:22px}
+.next small{color:var(--acc);font-weight:700;letter-spacing:.04em}
+.next h1{font-size:clamp(26px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;text-wrap:balance}
+.next p{color:var(--t2);margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.intro{color:var(--t2);margin:0 0 14px;max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tile{display:block;text-decoration:none;color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);background:var(--p2);border-color:var(--acc)}
+.tile b{display:block;font-size:16px}
+.tile span{font-size:13.5px;color:var(--t2);line-height:1.35;display:block}
+.line{position:relative}
+.lvh{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--t2);font-weight:700;margin:18px 0 2px 34px}
+.lvh:first-child{margin-top:0}
+.st{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px 8px 34px;color:var(--tx);text-decoration:none;border-radius:8px;transition:background .15s}
+.st:hover{background:var(--p1)}
+.st::before{content:"";position:absolute;left:5px;top:13px;width:16px;height:16px;border-radius:50%;background:var(--p2);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ln);z-index:1}
+.st::after{content:"";position:absolute;left:11px;top:29px;bottom:-13px;width:4px;background:var(--p2)}
+.st.ok::after{background:var(--ok)}
+.line .st:last-child::after{display:none}
+.st.ok::before{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.st.now::before{background:var(--acc);box-shadow:0 0 0 2px var(--acc);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2px var(--acc),0 0 0 2px #ffcc3388}70%{box-shadow:0 0 0 2px var(--acc),0 0 0 14px #ffcc3300}100%{box-shadow:0 0 0 2px var(--acc),0 0 0 2px #ffcc3300}}
+.st b{font-weight:600}
+.st.now b{color:var(--acc)}
+.st span{font-size:13px;color:var(--t2);white-space:nowrap}
+.st.now span{color:var(--acc);font-weight:700}
+@media(max-width:860px){.home{grid-template-columns:1fr}}
+@media(max-width:560px){.trio{grid-template-columns:1fr}.st b{white-space:normal}}
 /* lezione */
+
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.tsb{position:sticky;top:calc(var(--topH) + 14px);max-height:calc(100vh - var(--topH) - 28px);overflow-y:auto;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:14px 12px}
+.tsb h4{margin:0;font-size:16px;line-height:1.25}
+.tsb small{color:var(--t2);font-size:13px}
+.tps{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.tp{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;font-size:14.5px;color:var(--t2);text-decoration:none;cursor:pointer;transition:background .15s}
+.tp:hover{background:var(--p2);color:var(--tx)}
+.tp::before{content:"○";width:16px;text-align:center}
+.tp.done{color:var(--tx)}.tp.done::before{content:"✓";color:var(--ok);font-weight:700}
+.tp.now{background:var(--p2);color:var(--tx);font-weight:700}.tp.now::before{content:"●";color:var(--acc);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.55}}
+.secs{list-style:none;margin:2px 0 6px 18px;padding:0 0 0 12px;border-left:2px solid var(--ln)}
+.secs a{display:block;padding:5px 8px;font-size:13.5px;line-height:1.3;color:var(--t2);text-decoration:none;border-radius:6px;border-left:3px solid transparent;margin-left:-14px;padding-left:12px}
+.secs a:hover{color:var(--tx)}
+.secs a.on{color:var(--acc);border-left-color:var(--acc);background:#ffcc3312;font-weight:600}
+.tmain{min-width:0}
+.tmain>section{animation:fadein .5s ease-out both}
+@keyframes fadein{from{opacity:0}}
+.tmain>section>h2:first-child{margin-top:4px}
+.tnav{margin-top:30px;padding-top:18px;border-top:1px solid var(--ln);justify-content:flex-end}
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+details.gr{margin:16px 0;border:1px solid var(--ln);border-radius:14px;padding:0 16px 6px}
+details.gr>summary{font:700 14px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--acc);padding:14px 0;min-height:48px;list-style:none;display:flex;align-items:center;gap:10px}
+details.gr>summary::-webkit-details-marker{display:none}
+details.gr>summary::before{content:"▸";transition:transform .2s}
+details.gr[open]>summary::before{transform:rotate(90deg)}
+details.gr[open]>summary{border-bottom:1px solid var(--ln);margin-bottom:6px}
+@media(max-width:760px){
+  .lay{grid-template-columns:1fr;gap:14px}
+  .tsb{top:var(--topH);z-index:5;max-height:none;overflow:visible;margin:0 calc(-1 * max(4vw,16px));border-radius:0;border-width:1px 0;padding:6px max(4vw,16px)}
+  .tsb h4,.tsb small,.secs{display:none}
+  .tps{flex-direction:row;margin:0;gap:4px;overflow-x:auto}
+  .tp{flex:1 1 0;justify-content:center;white-space:nowrap;padding:8px 6px;min-height:40px}
+}
 .lh .meta{font-size:13px;color:var(--t2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{display:inline-block;font:600 12px var(--sans);padding:3px 9px;border-radius:20px;background:var(--p2);border:1px solid var(--ln);color:var(--t2);cursor:pointer}
 .chip:hover{border-color:var(--acc);color:var(--tx)}
@@ -69,7 +131,7 @@ figure.code{margin:14px 0;background:#090b0e;border:1px solid var(--ln);border-r
 figure.code figcaption{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--t2);background:var(--p1);padding:6px 12px;border-bottom:1px solid var(--ln)}
 pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 var(--mono);color:#cfd6e2;tab-size:3}
 pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
-.k_{color:#e7a0d6}.l_{color:#86c9ea}.m_{color:#f0b45c}.c_{color:#6c7a92;font-style:italic}.p_{color:#a6d77f}.s_{color:#eac27e}.n_{color:#f59f7c}
+.k_{color:#e7a0d6}.l_{color:#86c9ea}.m_{color:#f0b45c}.c_{color:#9fb0c8;font-style:italic}.p_{color:#a6d77f}.s_{color:#eac27e}.n_{color:#f59f7c}
 table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
 th,td{border:1px solid var(--ln);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--p2);font-size:13px;color:var(--t2)}
@@ -97,7 +159,7 @@ function initBits(w){let v=+(w.dataset.v||0);
 @media(max-width:820px){.trace .tb{grid-template-columns:1fr}}
 .trace .src{font:13px/1.6 var(--mono);padding:8px 0;background:#090b0e;overflow-x:auto;border-right:1px solid var(--ln)}
 .trace .src div{white-space:pre;padding:0 12px 0 6px;border-left:3px solid transparent}
-.trace .src div i{display:inline-block;width:22px;color:#465066;font-style:normal;text-align:right;margin-right:10px;user-select:none}
+.trace .src div i{display:inline-block;width:22px;color:#8d98ad;font-style:normal;text-align:right;margin-right:10px;user-select:none}
 .trace .src div.cur{background:#f0b45c22;border-left-color:var(--acc)}
 .trace .src div.prev{background:#ffffff08}
 .trace .mem{padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
@@ -108,10 +170,10 @@ function initBits(w){let v=+(w.dataset.v||0);
 .vr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:7px 10px;align-items:center}
 .vn{font:600 13px var(--mono);color:#cbb7f2}
 .vv{font:13px var(--mono);color:var(--ok);display:flex;flex-wrap:wrap;gap:3px;align-items:center}
-.vv .g{color:#5b6476}
+.vv .g{color:#aab3c4}
 .cells{display:flex;flex-wrap:wrap;gap:2px}
 .cell{display:flex;flex-direction:column;align-items:center;min-width:30px;border:1px solid #2f3646;border-radius:4px;background:#0f1218;padding:1px 4px}
-.cell small{font-size:9.5px;color:#5b6476}
+.cell small{font-size:9.5px;color:#aab3c4}
 .ptr{color:var(--blu)}
 .chg{animation:fl 1s ease}
 @keyframes fl{0%{background:#f0b45c55}100%{background:transparent}}
@@ -140,14 +202,24 @@ function initBits(w){let v=+(w.dataset.v||0);
 .quiz .opts{display:flex;flex-direction:column;gap:6px}
 .quiz button{text-align:left;font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;min-height:42px;cursor:pointer}
 .quiz button code{font-size:13px}
-.quiz button.r{border-color:var(--ok);background:#13261d}.quiz button.w{border-color:var(--bad);background:#2a1716}
+.quiz button.r{border-color:var(--ok);background:#143324}.quiz button.w{border-color:var(--bad);background:#2a1716}
 .quiz .qe{display:none;margin-top:8px;font-size:15px;color:var(--t2)}.quiz.ans .qe{display:block}
 .ex{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin:16px 0;background:var(--p1)}
 .ex .et{font-weight:700;font-size:15px}.ex .et span{color:var(--acc);margin-right:6px}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:14.5px;min-height:32px}
-.schl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0}
-.schl .card{max-width:none}
+#sch .why{border-left:4px solid var(--acc);background:var(--p1);color:var(--tx);font-size:16px;padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0 6px}
+#sch .why b{color:var(--acc)}
+#sch h3.lz{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);margin:26px 0 8px}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:11px 14px;margin:6px 0;transition:transform .15s,background .15s,border-color .15s}
+.sr:hover{transform:translateY(-2px);background:var(--p2);border-color:var(--acc)}
+.sr .n{display:block;font-weight:650;font-size:16px}
+.sr .d{display:block;color:var(--t2);font-size:14.5px}
+.sr .c{color:var(--t2);font-size:13px;white-space:nowrap}
+@media(max-width:600px){.sr{flex-direction:column;align-items:flex-start;gap:4px}}
+details.how{margin:6px 0 4px}
+details.how>summary{color:var(--blu);font-size:14px}
+details.how p{color:var(--t2);font-size:15.5px;margin:6px 0}
 .exl{display:flex;flex-direction:column;gap:6px;margin:10px 0}
 .exl .chip{font-weight:500;font-size:14px;padding:5px 12px;border-radius:8px}
 .schref{font-size:14.5px;color:var(--t2)}
@@ -162,7 +234,7 @@ summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:14.5px;min-heig
 .bw .bit small{font:11px var(--mono);color:var(--t3)}
 .bw .bit.msb small{color:var(--vio)}
 .bw .rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
-.bw .rd div{background:#0c0e12;border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+.bw .rd div{background:var(--bg0);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
 .bw .rd span{display:block;font-size:12px;color:var(--t3)}
 .bw .rd strong{font:700 20px var(--mono);color:var(--ok)}
 .bw .rd div.sg strong{color:var(--vio)}
@@ -175,7 +247,7 @@ summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:14.5px;min-heig
 h3.step{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-top:1px solid var(--ln);padding-top:16px;margin-top:30px}
 .ex.final{border-color:#6a5a33;background:linear-gradient(180deg,#1a1810,#13161d)}
 .ex .uses{font-size:13.5px;color:var(--blu);margin:4px 0}
-.prova{background:#0c0e12;border:1px dashed #2f3a4f;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+.prova{background:var(--bg0);border:1px dashed #4a5670;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
 .prova>b{display:block;font-size:12px;color:var(--t3);letter-spacing:.04em}
 .prova div{margin:2px 0}
 pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e8b4ae;font-size:12.5px;white-space:pre-wrap;margin:10px 0}
@@ -185,8 +257,9 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 .pf select{font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:42px;width:100%}
 .pf .btn{align-self:flex-end;min-height:42px}
 .pcnt{font-size:14px;color:var(--t2);margin:10px 0}
-.pli{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--p1);margin:6px 0}
-.pli .t{flex:1 1 220px;font-weight:650;font-size:16px;color:var(--tx);text-decoration:none;line-height:1.35}
+.pli{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--p1);margin:4px 0;transition:transform .15s,border-color .15s}
+.pli:hover{transform:translateY(-2px);border-color:var(--acc)}
+.pli .t{flex:1 1 220px;font-weight:650;font-size:15.5px;color:var(--tx);text-decoration:none;line-height:1.35}
 .pli .t:hover{color:var(--acc)}
 .pli .gs{font:600 12px var(--mono);color:var(--acc);white-space:nowrap}
 .pli .ch{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
@@ -202,28 +275,20 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 .hint details.sol{margin:0}
 .hint details.sol>summary{display:none}
 .hbtn{border-color:#6a5a33;color:var(--acc)}
-@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top b{flex:1 1 100%}.top .sp{display:none}.bar{width:60px;flex:1 1 60px}.top button{padding:8px 10px}.nav2 .btn{flex:1 1 100%}}
+@media(max-width:600px){.top{padding-block:6px;gap:2px 10px}.top .sp{display:none}.top .lg{order:1;flex:1 1 auto;text-align:left}.prog{order:2}.nv{order:3;flex:1 1 100%}.bar{width:64px}.nav2 .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="top">
-  <b>C89 · Fondamenti di Informatica</b><span class="sp"></span>
-  <span class="ptx" id="ptx"></span><div class="bar"><i id="pbar"></i></div>
-  <button id="toMap">Mappa</button>
-  <button data-go="schemi">Schemi</button>
-  <button data-go="palestra">Palestra</button>
+  <button class="lg" id="toMap" data-go="mappa" type="button">C89 a piramide</button>
+  <nav class="nv"><button data-go="mappa" data-v="map" type="button">Percorso</button><button data-go="schemi" data-v="sch" type="button">Schemi</button><button data-go="palestra" data-v="pal" type="button">Palestra</button></nav>
+  <span class="sp"></span>
+  <span class="prog"><span class="ptx" id="ptx"></span><div class="bar"><i id="pbar"></i></div></span>
 </div>
 
-<section class="view" id="v-map"><div class="wrap">
-  <div class="hero">
-    <h1>Il C costruito a piramide</h1>
-    <p>Ogni lezione usa soltanto ciò che hanno costruito quelle sotto di lei. Si parte dalla base e si sale: la lezione evidenziata è la prossima consigliata.</p>
-    <p>In ogni lezione trovi un'idea chiave, un esempio da eseguire passo per passo (codice a sinistra, memoria a destra, valori reali registrati dal debugger), una verifica veloce ed esercizi graduati con soluzione.</p>
-    <p style="margin-top:16px"><button class="btn" id="go" style="border-color:#6a5a33;color:#f0b45c">Inizia</button> <button class="btn" data-go="schemi">Schemi di soluzione</button> <button class="btn" data-go="palestra">Palestra di esercizi</button></p>
-  </div>
-  <div class="pyr" id="pyr"></div>
-</div></section>
+<section class="view" id="v-map"><div class="wrap"><div class="home" id="home"></div></div></section>
 
 <section class="view" id="v-les"><div class="wrap" id="les"></div></section>
 
@@ -3378,8 +3443,14 @@ k = <span class="n_">0</span>;
 <template id="L-algoritmi"><section data-tappa="capire">
 <div class="read">
 <div class="key"><b>IDEA CHIAVE</b>Molti algoritmi sostituiscono il problema con uno più piccolo che ha la stessa risposta, finché la risposta diventa ovvia. Euclide è l'esempio perfetto: MCD(m, n) = MCD(n, m % n).</div>
-
-<h2>Gli altri, in breve</h2>
+</section>
+<section data-tappa="vedere">
+<h2>Euclide: ridurre senza cambiare la risposta</h2>
+<p>Se d divide sia m sia n, divide anche il resto <code>m % n</code>. Quindi la coppia (m, n) si può sostituire con (n, m % n) senza cambiare il MCD, e i numeri diminuiscono a ogni giro. Quando il resto è 0, n divide m e il MCD è n.</p>
+</div>
+<div class="trace" data-t="t06_euclide" data-title="MCD(144, 54)"><script type="application/json">{"6":"Finché il resto non è 0 la coppia si può ridurre.","8":"Si calcola il resto prima di perdere m.","10":"La nuova coppia è (n, resto): stesso MCD, numeri più piccoli."}</script></div>
+<div class="read">
+<h2>Gli altri, in breve</h2><!--tappa:2-->
 <table>
 <tr><th>Algoritmo</th><th>Stato</th><th>Un giro</th></tr>
 <tr><td>Divisione per sottrazioni</td><td>R = quanto resta, Q = quante sottrazioni</td><td>finché <code>R &gt;= N</code>: <code>R = R - N; Q++</code></td></tr>
@@ -3390,13 +3461,6 @@ k = <span class="n_">0</span>;
 </table>
 <p>Le cifre si staccano con la divisione per la base: in base b l'ultima cifra di n è <code>n % b</code> e il numero formato dalle altre è <code>n / b</code>, come in base 10 con 10 al posto di b. Il procedimento inverso costruisce un numero cifra per cifra, dalla più significativa: se v è il numero formato dalle cifre già lette, aggiungere la cifra c a destra dà <code>v * 10 + c</code>, perché ogni cifra già presente sale di una posizione.</p>
 <p class="schref">Scheda dello schema: <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>.</p>
-</section>
-<section data-tappa="vedere">
-<h2>Euclide: ridurre senza cambiare la risposta</h2>
-<p>Se d divide sia m sia n, divide anche il resto <code>m % n</code>. Quindi la coppia (m, n) si può sostituire con (n, m % n) senza cambiare il MCD, e i numeri diminuiscono a ogni giro. Quando il resto è 0, n divide m e il MCD è n.</p>
-</div>
-<div class="trace" data-t="t06_euclide" data-title="MCD(144, 54)"><script type="application/json">{"6":"Finché il resto non è 0 la coppia si può ridurre.","8":"Si calcola il resto prima di perdere m.","10":"La nuova coppia è (n, resto): stesso MCD, numeri più piccoli."}</script></div>
-<div class="read">
 
 <div class="sum"><b>In sintesi.</b> Prima decidi lo stato, poi il passaggio. Euclide insegna a ridurre il problema mantenendo la risposta: è la stessa idea che ritroverai nella ricorsione.</div>
 </div>
@@ -13720,8 +13784,9 @@ righe lette: 6, somma dei quadrati: 80</pre></figure>
 <figure class="code"><figcaption><span>Terminale (testo.txt contiene due righe: ciao, mondo)</span></figcaption><pre>$ ./fgetc
 caratteri: 11, righe: 2</pre></figure>
 <p>I caratteri sono 4 + 1 + 5 + 1 = 11: le lettere più due a capo. Per scrivere un carattere si usa <code>fputc(c, f)</code>.</p>
-
-<h2>5. Riga per riga: fgets</h2>
+</section>
+<section data-tappa="vedere">
+<h2>5. Riga per riga: fgets</h2><!--tappa:2-->
 <p><code>fgets(s, n, f)</code> legge una riga intera e la mette nella stringa <code>s</code>. Si ferma dopo il primo <code>'\n'</code>, che <strong>viene conservato</strong> nella stringa, oppure dopo n − 1 caratteri, e in ogni caso aggiunge <code>'\0'</code>. Restituisce <code>NULL</code> quando il file è finito. Per righe lunghe al più 100 caratteri serve quindi un array di 102: 100 caratteri, l'a capo e il terminatore. Una riga più lunga verrebbe letta in più pezzi, uno per chiamata.</p>
 <figure class="code"><figcaption><span>Numerare le righe di un file</span><span>ex/20_fgets.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#include &lt;string.h&gt;</span>
@@ -13757,7 +13822,7 @@ caratteri: 11, righe: 2</pre></figure>
 <p>Senza le due righe che tolgono l'a capo, la stampa andrebbe a capo dopo ogni parola e le lunghezze sarebbero 5 e 6. Il controllo <code>len &gt; 0</code> non è superfluo: protegge l'accesso <code>riga[len - 1]</code>. Se l'ultima riga del file non termina con un a capo, fgets la legge lo stesso, senza <code>'\n'</code>. <code>fputs(s, f)</code> fa l'opposto: scrive la stringa così com'è, senza aggiungere a capo.</p>
 <div class="pq"><b>PERCHÉ NON fscanf CON %s</b><code>%s</code> si ferma al primo spazio: legge parole, non righe. Per elaborare un file riga per riga, conservando gli spazi, serve fgets.</div>
 
-<h2>6. File binari: fwrite e fread</h2>
+<h2>6. File binari: fwrite e fread</h2><!--tappa:2-->
 <p>In un file di testo ogni numero è scritto in cifre, e questo ha tre conseguenze. Per scriverlo e rileggerlo bisogna convertirlo da e verso la rappresentazione interna. Numeri diversi occupano un numero diverso di caratteri, quindi non si sa dove inizi il decimo numero senza leggere i nove precedenti. Un <code>float</code> scritto con due decimali perde le cifre successive. Un <strong>file binario</strong> evita tutto questo: contiene i byte della variabile <strong>così come sono in memoria</strong>. Un <code>int</code> occupa sempre <code>sizeof(int)</code> byte (4 su quasi tutti i calcolatori attuali), una struct sempre <code>sizeof</code> della struct.</p>
 <div class="fig"><svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
 <text x="20" y="26" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">il numero 1000000 in un file di testo: 8 byte (sette cifre e l'a capo)</text>
@@ -13855,7 +13920,7 @@ Bruno 1002 24.00
 Carla 1003 29.25</pre></figure>
 <p><code>sizeof(Studente)</code> può essere un po' più grande della somma dei campi, perché il compilatore può lasciare byte vuoti tra un campo e l'altro. Non importa: basta scrivere e leggere sempre con lo stesso tipo.</p>
 
-<h2>7. Accesso diretto: fseek e ftell</h2>
+<h2>7. Accesso diretto: fseek e ftell</h2><!--tappa:2-->
 <p>Finora i file sono stati letti in sequenza, dall'inizio. In un file binario di struct tutte uguali, però, il record numero k (contando da 0) inizia esattamente al byte <code>k * sizeof(Studente)</code>: si può andarci direttamente spostando l'indicatore di posizione, senza leggere i precedenti.</p>
 <div class="fig"><svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
 <defs><marker id="b20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0b45c"/></marker></defs>
@@ -13923,7 +13988,7 @@ s.media = <span class="n_">30.0f</span>;
 <span class="l_">fwrite</span>(&amp;s, <span class="k_">sizeof</span>(Studente), <span class="n_">1</span>, f);</code></pre></figure>
 <p>Nei file aperti in lettura e scrittura il C impone una regola: tra una scrittura e una lettura successiva, e tra una lettura e una scrittura successiva, ci deve essere una chiamata a <code>fseek</code> o <code>rewind</code>. Qui la regola è rispettata dalla fseek che torna indietro; se dopo la fwrite si volesse leggere ancora, servirebbe un'altra fseek o una rewind.</p>
 
-<h2>8. argc e argv: i dati scritti dopo il nome del programma</h2>
+<h2>8. argc e argv: i dati scritti dopo il nome del programma</h2><!--tappa:2-->
 <p>Tutti i programmi visti finora usano nomi di file fissi, scritti nel codice. Per usare <code>contarighe</code> su un altro file bisognerebbe cambiare il sorgente e ricompilare. Gli strumenti che usi ogni giorno funzionano diversamente: quando scrivi <code>gcc -o prova prova.c</code>, gcc è un programma e <code>-o</code>, <code>prova</code>, <code>prova.c</code> sono informazioni che gli passi al momento del lancio. Anche i nostri programmi possono riceverle.</p>
 <h3>Che cosa succede quando si lancia un programma</h3>
 <p>Quando nel terminale scrivi una riga e premi Invio, il terminale la divide in parole, separandole agli spazi. La prima parola è il programma da eseguire; il sistema operativo lo avvia e gli consegna <strong>tutte</strong> le parole, compresa la prima. Le parole arrivano come parametri di <code>main</code>: <code>main</code> è una funzione come le altre (lezione 12), la chiama il sistema all'avvio, e per ricevere le parole va dichiarata con due parametri:</p>
@@ -14024,7 +14089,7 @@ $ ./contarighe manca.txt
 impossibile aprire manca.txt</pre></figure>
 <div class="pq"><b>PERCHÉ CONTROLLARE argc PRIMA DI USARE argv[1]</b>Se il programma è lanciato senza argomenti, argc vale 1 e <code>argv[1]</code> è <code>NULL</code>: passarlo a fopen avrebbe un comportamento indefinito. Il controllo su argc garantisce che le parole attese esistano, e il messaggio "uso: …" spiega a chi lancia il programma come va chiamato.</div>
 
-<h2>Riepilogo delle funzioni</h2>
+<h2>Riepilogo delle funzioni</h2><!--tappa:2-->
 <table><tr><th>Livello</th><th>Leggere / scrivere</th><th>Il ciclo di lettura si ferma quando</th></tr>
 <tr><td>formattato</td><td><code>fscanf(f, "%d", &amp;x)</code> / <code>fprintf(f, …)</code></td><td>il valore restituito è diverso dal numero di campi attesi</td></tr>
 <tr><td>carattere</td><td><code>c = fgetc(f)</code> / <code>fputc(c, f)</code></td><td><code>c == EOF</code> (c è int)</td></tr>
@@ -14032,8 +14097,7 @@ impossibile aprire manca.txt</pre></figure>
 <tr><td>blocchi binari</td><td><code>fread(&amp;x, sizeof(T), 1, f)</code> / <code>fwrite</code></td><td>restituisce meno blocchi di quelli richiesti</td></tr>
 <tr><td>posizione</td><td><code>fseek(f, off, SEEK_SET)</code>, <code>ftell(f)</code>, <code>rewind(f)</code></td><td>il record k inizia al byte <code>k * sizeof(T)</code></td></tr></table>
 <p>Anche la tastiera e lo schermo sono file per la libreria: si chiamano <code>stdin</code> e <code>stdout</code>, sono già aperti all'avvio, e <code>printf(…)</code> equivale a <code>fprintf(stdout, …)</code>. Per questo le funzioni dei file sono quelle che conosci con una f davanti.</p>
-</section>
-<section data-tappa="vedere">
+
 <h2>Verifica</h2>
 <div class="quiz"><p class="qq">Un programma apre <code>"risultati.txt"</code> con il modo <code>"w"</code>, ma il file non compare nella cartella del sorgente. Che cosa è più probabile?</p><div class="opts">
 <button>fopen con "w" non crea file nuovi</button><button data-ok>il file è stato creato nella cartella corrente, da cui il programma è stato lanciato</button><button>serve fclose per creare il file</button></div>
@@ -20250,30 +20314,48 @@ const SCHEMI=[{"id": "scambio", "nome": "Scambio con variabile ausiliaria", "cos
 const EX={"01.1.5": ["macchina", "Lo scambio"], "01.2.1": ["macchina", "Rotazione di tre variabili"], "01.2.2": ["macchina", "Lo scambio sbagliato"], "01.3.1": ["macchina", "Invertire quattro variabili"], "01.F.1": ["macchina", "Rotazione di quattro variabili, e perché serve l'ausiliaria"], "04.3.1": ["decisioni", "Tre numeri in ordine"], "05.0.5": ["cicli", "Un contatore"], "05.0.6": ["cicli", "Un accumulatore"], "05.1.3": ["cicli", "Quanti raddoppi"], "05.1.5": ["cicli", "Cosa stampa? Un for con accumulo"], "05.2.3": ["cicli", "Massima potenza sotto un limite"], "05.3.2": ["cicli", "La successione di Collatz"], "05.3.3": ["cicli", "Che cosa calcola?"], "05.F.1": ["cicli", "Radice quadrata intera senza moltiplicazioni"], "05.R.2": ["cicli", "Estinzione di un debito"], "06.0.1": ["metodo", "Il doppio, fino al terminatore"], "06.0.2": ["metodo", "Quanti dati"], "06.0.3": ["metodo", "Somma parziale"], "06.0.4": ["metodo", "Il maggiore di tre"], "06.0.5": ["metodo", "Su o non su"], "06.1.1": ["metodo", "Somma fino al terminatore"], "06.1.2": ["metodo", "Quanti sono pari"], "06.1.3": ["metodo", "Prodotto"], "06.1.4": ["metodo", "Massimo"], "06.1.5": ["metodo", "Quante salite"], "06.2.1": ["metodo", "Media reale"], "06.2.2": ["metodo", "Massimo e posizione"], "06.2.3": ["metodo", "Corsa più lunga"], "06.2.4": ["metodo", "Sequenza crescente"], "06.3.1": ["metodo", "Oro e argento"], "06.3.2": ["metodo", "Quante volte compare il massimo"], "06.3.3": ["metodo", "Picchi interni"], "06.F.1": ["metodo", "Minimi locali con posizione"], "06.R.1": ["metodo", "Esiti di un appello"], "06.R.2": ["metodo", "Temperature: media e sbalzo massimo"], "07.0.1": ["algoritmi", "Accorciare un numero"], "07.0.2": ["algoritmi", "Una cifra in base b"], "07.0.6": ["algoritmi", "Aggiungere una cifra a destra"], "07.1.1": ["algoritmi", "Cifre dalla meno significativa"], "07.1.2": ["algoritmi", "Divisione per sottrazioni"], "07.1.3": ["algoritmi", "Logaritmo intero"], "07.1.5": ["algoritmi", "Costruire un numero cifra per cifra"], "07.2.1": ["algoritmi", "Quante cifre"], "07.2.2": ["algoritmi", "Base b, al contrario"], "07.2.4": ["algoritmi", "Numero rovesciato"], "07.3.1": ["algoritmi", "Base b, nell'ordine giusto"], "07.3.2": ["algoritmi", "Horner: valore di un polinomio"], "07.3.3": ["algoritmi", "Run-Length Code"], "07.F.1": ["algoritmi", "Decompressione di caratteri"], "07.R.1": ["algoritmi", "Cifre pari e cifre dispari"], "07.R.3": ["algoritmi", "Un numero scritto cifra per cifra"], "08.0.5": ["array", "Il massimo di un array"], "08.0.6": ["array", "Quante celle valgono x"], "08.1.2": ["array", "Somma nelle posizioni pari"], "08.1.3": ["array", "Il massimo e la sua posizione"], "08.1.4": ["array", "Ricerca lineare"], "08.1.5": ["array", "Due array uguali"], "08.2.1": ["array", "Grattacieli all'alba"], "08.2.2": ["array", "Alba e tramonto"], "08.2.3": ["array", "Array simmetrico"], "08.2.4": ["array", "Quanti elementi di B stanno in A"], "08.3.1": ["array", "Oro e argento"], "08.3.2": ["array", "Tutti distinti?"], "08.3.3": ["array", "Il valore più frequente"], "08.F.1": ["array", "Valori unici e valori distinti"], "08.R.1": ["array", "Sopra la media"], "08.R.2": ["array", "Corsa crescente più lunga in un array"], "09.0.1": ["algarray", "Il punto di mezzo"], "09.0.2": ["algarray", "Un passo della ricerca binaria"], "09.0.3": ["algarray", "Spostare dal primo elemento"], "09.0.4": ["algarray", "Un passaggio di scambi adiacenti"], "09.0.6": ["algarray", "I primi due passi di una fusione"], "09.1.1": ["algarray", "Posizione del minimo da k in poi"], "09.1.2": ["algarray", "Scambia due elementi"], "09.1.3": ["algarray", "Fare posto in testa"], "09.1.4": ["algarray", "Copia selettiva"], "09.1.5": ["algarray", "Ricerca binaria"], "09.2.1": ["algarray", "Ordinamento per selezione"], "09.2.2": ["algarray", "Inserire in ordine in un array ordinato"], "09.2.3": ["algarray", "Separare pari e dispari"], "09.2.4": ["algarray", "Eliminare un valore senza secondo array"], "09.3.1": ["algarray", "Ordinamento per inserimento"], "09.3.2": ["algarray", "Fusione di due array ordinati"], "09.3.3": ["algarray", "Massimi locali"], "09.F.1": ["algarray", "Valori comuni a due elenchi"], "09.R.1": ["algarray", "Mediana"], "09.R.2": ["algarray", "Duplicati in ordine"], "10.0.1": ["stringhe", "Il terminatore"], "10.1.1": ["stringhe", "Lunghezza contata a mano"], "10.1.2": ["stringhe", "Quante volte un carattere"], "10.1.3": ["stringhe", "In maiuscolo"], "10.1.4": ["stringhe", "Copia raddoppiando"], "10.2.1": ["stringhe", "Palindroma"], "10.2.2": ["stringhe", "Invertire nello stesso array"], "10.2.3": ["stringhe", "Quanto coincidono all'inizio"], "10.2.4": ["stringhe", "Cognome, nome"], "10.3.1": ["stringhe", "Tutte le occorrenze di una parola"], "10.3.2": ["stringhe", "Parola anche non consecutiva"], "10.3.3": ["stringhe", "Quante parole palindrome"], "10.F.1": ["stringhe", "Tema d'esame: la più lunga sequenza comune"], "10.R.1": ["stringhe", "Corsa di parole in ordine"], "10.R.2": ["stringhe", "Periodo di una parola"], "10.R.3": ["stringhe", "La lettera più frequente"], "11.0.1": ["matrici", "Un elemento della matrice"], "11.0.2": ["matrici", "Leggere una matrice"], "11.0.3": ["matrici", "Stampare per righe"], "11.0.4": ["matrici", "Somma di una riga"], "11.0.5": ["matrici", "Somma di una colonna"], "11.0.6": ["matrici", "La diagonale"], "11.1.1": ["matrici", "Somma di tutti gli elementi"], "11.1.2": ["matrici", "Somma di ogni riga"], "11.1.3": ["matrici", "Somma di ogni colonna"], "11.1.4": ["matrici", "Le due diagonali"], "11.1.5": ["matrici", "La trasposta"], "11.2.1": ["matrici", "La riga di somma massima"], "11.2.2": ["matrici", "Simmetria"], "11.2.3": ["matrici", "Le righe che contengono x"], "11.2.4": ["matrici", "Quadrato magico"], "11.3.1": ["matrici", "x compare in ogni riga?"], "11.3.2": ["matrici", "Punti di sella"], "11.3.3": ["matrici", "Massimi che avanzano"], "11.F.1": ["matrici", "Una riga contenuta in un'altra"], "11.R.1": ["matrici", "Righe in ordine di somma"], "11.R.2": ["matrici", "MCD di righe e colonne"], "11.R.3": ["matrici", "Ricerca in righe ordinate"], "12.1.3": ["funzioni", "Potenza"], "12.1.4": ["funzioni", "Primo"], "12.1.5": ["funzioni", "Un contatore che ricorda"], "12.2.2": ["funzioni", "I primi fino a n"], "12.2.4": ["funzioni", "Somma di potenze"], "12.3.2": ["funzioni", "Goldbach"], "12.3.3": ["funzioni", "Cifre e potenze"], "12.F.1": ["funzioni", "Numeri di Armstrong"], "12.R.1": ["funzioni", "Palindromi in un intervallo"], "12.R.2": ["funzioni", "Primi e il più grande"], "13.1.3": ["puntatori", "Un puntatore che sceglie"], "13.1.4": ["puntatori", "Scambia"], "13.2.1": ["puntatori", "Ordinare due variabili"], "13.2.2": ["puntatori", "Ordinare tre variabili"], "13.2.4": ["puntatori", "Un puntatore al massimo"], "13.3.3": ["puntatori", "Invertire un array con due puntatori"], "13.R.1": ["puntatori", "Selezione con Scambia"], "13.R.2": ["puntatori", "Cambio di base"], "13.R.3": ["puntatori", "Primo e secondo massimo"], "14.1.2": ["parametri", "Somma degli elementi"], "14.1.3": ["parametri", "Lunghezza di una stringa"], "14.1.4": ["parametri", "Somma di una matrice"], "14.1.5": ["parametri", "Positivi e negativi"], "14.2.1": ["parametri", "Media e valori sopra la media"], "14.2.2": ["parametri", "Invertire una stringa"], "14.2.3": ["parametri", "Somme per riga"], "14.2.4": ["parametri", "Prima e ultima occorrenza"], "14.3.1": ["parametri", "Eliminare i doppioni consecutivi"], "14.3.2": ["parametri", "Anagrammi"], "14.3.3": ["parametri", "Punti di sella"], "14.F.1": ["parametri", "Tema d'esame: correttore ortografico"], "14.R.1": ["parametri", "Unione di due insiemi ordinati"], "14.R.2": ["parametri", "Compressione di una parola"], "14.R.3": ["parametri", "Righe uguali a meno dell'ordine"], "15.2.1": ["struct", "Ricerca"], "15.2.2": ["struct", "Inserimento in ordine"], "15.2.3": ["struct", "Cancellazione"], "15.2.4": ["struct", "Da procedura a funzione"], "15.3.1": ["struct", "Cancellare tutte le occorrenze"], "15.3.2": ["struct", "Intersezione"], "15.3.3": ["struct", "Codifica Run-Length di un array di bit"], "15.F.1": ["struct", "Esercitazione: analisi di una frase"], "15.F.2": ["struct", "Tema d'esame: compressione con riferimenti"], "15.R.1": ["struct", "Insieme ordinato e interrogazioni"], "15.R.2": ["struct", "Somma di frazioni"], "16.0.2": ["ricorsione", "Il fattoriale"], "16.0.3": ["ricorsione", "Stampare prima della chiamata"], "16.0.4": ["ricorsione", "Stampare dopo la chiamata"], "16.0.5": ["ricorsione", "Le mosse di Hanoi"], "16.1.1": ["ricorsione", "Somma da 1 a n"], "16.1.2": ["ricorsione", "Potenza"], "16.1.3": ["ricorsione", "Numero di cifre"], "16.1.4": ["ricorsione", "MCD per sottrazioni"], "16.1.5": ["ricorsione", "Somma di un array"], "16.2.1": ["ricorsione", "Somma delle cifre"], "16.2.2": ["ricorsione", "Potenza veloce e numero di chiamate"], "16.2.3": ["ricorsione", "Massimo di un array"], "16.2.4": ["ricorsione", "Occorrenze in un array"], "16.3.1": ["ricorsione", "Array ordinato"], "16.3.2": ["ricorsione", "Hanoi con il conto delle mosse"], "16.3.3": ["ricorsione", "Fibonacci: quanto costa la ricorsione ingenua"], "16.F.1": ["ricorsione", "Cifre crescenti in base b"], "16.R.1": ["ricorsione", "Quanto manca per essere palindroma"], "16.R.2": ["ricorsione", "Selezione ricorsiva"], "17.0.2": ["progric", "L'ultimo elemento, per riduzione"], "17.0.3": ["progric", "Leggere dentro la ricorsione"], "17.0.5": ["progric", "Un parametro in più"], "17.0.6": ["progric", "Una stringa, senza n"], "17.1.1": ["progric", "Somma: primo elemento più resto"], "17.1.2": ["progric", "Presente o no"], "17.1.3": ["progric", "Stampa nell'ordine"], "17.1.4": ["progric", "Stampa al contrario"], "17.1.5": ["progric", "Elementi uguali alla propria posizione"], "17.2.1": ["progric", "Inverti una sequenza letta"], "17.2.2": ["progric", "Posizione della prima occorrenza"], "17.2.3": ["progric", "Stampa a specchio"], "17.2.4": ["progric", "Array palindromo"], "17.3.1": ["progric", "Coppie di cifre uguali"], "17.3.2": ["progric", "Somme dei suffissi, all'indietro"], "17.3.3": ["progric", "Positivi subito dopo un negativo"], "17.F.1": ["progric", "InvertiCond"], "17.F.2": ["progric", "Almeno N minuscole consecutive"], "17.R.1": ["progric", "Valore di una stringa in base b"], "17.R.2": ["progric", "Quante righe crescenti"], "18.2.3": ["dinamica", "Copia dei pari nella misura esatta"], "18.3.1": ["dinamica", "Un array che cresce"], "18.3.2": ["dinamica", "Studenti sopra la media"], "18.F.1": ["dinamica", "Fusione senza ripetizioni nella misura esatta"], "18.R.1": ["dinamica", "Valori distinti e moda"], "18.R.2": ["dinamica", "Matrice di dimensioni lette"], "19.0.3": ["liste", "Stampa: scorrere la lista"], "19.0.5": ["liste", "Inserimento in testa"], "19.0.6": ["liste", "Cancellare il primo nodo"], "19.1.1": ["liste", "Costruire e stampare"], "19.1.2": ["liste", "Lunghezza"], "19.1.3": ["liste", "Somma"], "19.1.4": ["liste", "Ricerca"], "19.1.5": ["liste", "Inserimento in fondo"], "19.2.1": ["liste", "Inserimento in ordine"], "19.2.2": ["liste", "Cancellare il primo nodo e un valore"], "19.2.3": ["liste", "Cancellare tutte le occorrenze"], "19.2.4": ["liste", "Deallocazione"], "19.3.1": ["liste", "Scansioni ricorsive"], "19.3.2": ["liste", "Inserimenti ricorsivi con il riaggancio"], "19.3.3": ["liste", "Cancellazione e deallocazione ricorsive"], "19.F.1": ["liste", "Eliminare i nodi maggiori del successivo"], "19.R.1": ["liste", "Il massimo di una lista e la sua eliminazione"], "19.R.2": ["liste", "Fusione di due liste ordinate"], "20.0.3": ["file", "Quanti numeri contiene il file"], "20.1.1": ["file", "Scrivere numeri in un file"], "20.1.2": ["file", "Somma dei numeri di un file"], "20.1.3": ["file", "Quante volte compare un carattere"], "20.1.4": ["file", "Le righe che iniziano con un carattere"], "20.1.5": ["file", "Interi in un file binario"], "20.2.1": ["file", "Copiare i numeri pari in un altro file"], "20.2.2": ["file", "Il carattere e il file dalla riga di comando"], "20.2.4": ["file", "La riga più lunga"], "20.3.1": ["file", "Da file di testo a file di struct"], "20.3.2": ["file", "Aggiornare un articolo sul posto"], "20.3.3": ["file", "Fondere due file ordinati"], "20.F.1": ["file", "Tema d'esame: classificazione degli imballi"], "20.R.1": ["file", "Voti da un file"], "20.R.2": ["file", "Le righe palindrome"], "P.012": ["palestra", "Triangolo di numeri"], "P.013": ["palestra", "Quando la somma supera S"], "P.014": ["palestra", "Il termine n di Fibonacci"], "P.015": ["palestra", "Numero perfetto"], "P.016": ["palestra", "Somma dei positivi e dei negativi"], "P.017": ["palestra", "Il punto più basso del conto"], "P.018": ["palestra", "Il più vicino a zero"], "P.019": ["palestra", "Su e giù"], "P.020": ["palestra", "Cifre in posizione dispari"], "P.021": ["palestra", "La cifra più grande"], "P.022": ["palestra", "Somma dei cubi delle cifre"], "P.023": ["palestra", "Numero palindromo"], "P.024": ["palestra", "Cancella una cifra"], "P.025": ["palestra", "Prodotto scalare"], "P.026": ["palestra", "Quante volte e l'ultima"], "P.027": ["palestra", "Il numero mancante"], "P.028": ["palestra", "Coppia con somma data"], "P.029": ["palestra", "Scambio delle due metà"], "P.030": ["palestra", "Primo elemento non minore di x"], "P.031": ["palestra", "Indovina il numero"], "P.032": ["palestra", "Classifica per punteggio"], "P.033": ["palestra", "La coppia più vicina"], "P.035": ["palestra", "Uguali a meno delle maiuscole"], "P.036": ["palestra", "Estensione di un file"], "P.037": ["palestra", "Una sigla da più parole"], "P.038": ["palestra", "Inserire una parola in un'altra"], "P.040": ["palestra", "Somma del bordo"], "P.041": ["palestra", "Matrice triangolare superiore"], "P.042": ["palestra", "Ruotare di 90 gradi"], "P.043": ["palestra", "La cifra più frequente di ogni riga"], "P.044": ["palestra", "Leggere a spirale"], "P.046": ["palestra", "Il numero con più divisori"], "P.048": ["palestra", "Radice digitale"], "P.049": ["palestra", "Numeri amici"], "P.051": ["palestra", "Minimo e massimo di tre valori"], "P.052": ["palestra", "Prelievi allo sportello"], "P.053": ["palestra", "Scambio senza ausiliaria"], "P.054": ["palestra", "Distanza tra due parole"], "P.055": ["palestra", "Punti delle migliaia"], "P.056": ["palestra", "Tris: chi ha vinto"], "P.057": ["palestra", "Somma di numeri grandi"], "P.058": ["palestra", "Il segmento di somma massima"], "P.060": ["palestra", "Agenda senza sovrapposizioni"], "P.062": ["palestra", "Eliminare i valori ripetuti"], "P.064": ["palestra", "Pari e dispari, una chiama l'altra"], "P.065": ["palestra", "Il coefficiente binomiale"], "P.066": ["palestra", "Un sottoinsieme con somma data"], "P.067": ["palestra", "Cammini in una griglia"], "P.068": ["palestra", "Somma alternata"], "P.069": ["palestra", "Saltare le ripetizioni"], "P.070": ["palestra", "Una parola dentro un'altra"], "P.071": ["palestra", "Inversioni di un array"], "P.072": ["palestra", "Sequenze senza due uni vicini"], "P.077": ["palestra", "Inserire dopo un valore"], "P.078": ["palestra", "Un nodo ogni due"], "P.079": ["palestra", "Il k-esimo nodo dalla fine"], "P.080": ["palestra", "Scambiare i nodi a coppie"], "P.083": ["palestra", "Righe numerate"], "P.085": ["palestra", "Somma di ogni riga"], "P.086": ["palestra", "Il file letto all'indietro"], "P.087": ["palestra", "Numeri e parole nello stesso file"], "P.088": ["palestra", "La prima riga diversa"], "P.089": ["palestra", "Il giro dell'eliminazione"], "P.090": ["palestra", "Ruotare una lista letta da un file"], "P.091": ["palestra", "Quante decifrazioni"], "P.092": ["palestra", "Le permutazioni di una parola"], "P.093": ["palestra", "Una generazione della vita"], "P.094": ["palestra", "Le isole"], "P.095": ["palestra", "Una matrice sparsa in forma compatta"], "P.096": ["palestra", "Somma di polinomi come liste"], "P.097": ["palestra", "L'indice delle righe di un file"], "P.098": ["palestra", "Classifica di una gara"], "P.100": ["palestra", "Un sudoku quattro per quattro"], "P.101": ["palestra", "Le regine"]};
 const PALESTRA=[{"id": "P.001", "titolo": "Totale dello scontrino", "g": "0", "lez": ["programma"], "schemi": []}, {"id": "P.002", "titolo": "Che ora sarà", "g": "1", "lez": ["programma"], "schemi": []}, {"id": "P.003", "titolo": "Euro e centesimi", "g": "2", "lez": ["programma", "bit"], "schemi": []}, {"id": "P.004", "titolo": "Quattro bit in un numero", "g": "0", "lez": ["programma", "bit"], "schemi": []}, {"id": "P.005", "titolo": "Lo stesso byte, senza segno", "g": "1", "lez": ["bit", "decisioni"], "schemi": []}, {"id": "P.006", "titolo": "Le otto cifre binarie", "g": "2", "lez": ["bit", "cicli"], "schemi": []}, {"id": "P.007", "titolo": "Una cifra esadecimale", "g": "1", "lez": ["bit", "decisioni"], "schemi": []}, {"id": "P.008", "titolo": "Che triangolo è", "g": "2", "lez": ["decisioni"], "schemi": []}, {"id": "P.009", "titolo": "Vocale o consonante", "g": "1", "lez": ["decisioni"], "schemi": []}, {"id": "P.010", "titolo": "Intersezione di due intervalli", "g": "2", "lez": ["decisioni"], "schemi": []}, {"id": "P.011", "titolo": "Cifre uguali o diverse", "g": "2", "lez": ["programma", "decisioni"], "schemi": []}, {"id": "P.012", "titolo": "Triangolo di numeri", "g": "3", "lez": ["cicli"], "schemi": ["contatore"]}, {"id": "P.013", "titolo": "Quando la somma supera S", "g": "1", "lez": ["cicli"], "schemi": ["accumulatore"]}, {"id": "P.014", "titolo": "Il termine n di Fibonacci", "g": "2", "lez": ["cicli"], "schemi": ["scambio"]}, {"id": "P.015", "titolo": "Numero perfetto", "g": "2", "lez": ["decisioni", "cicli"], "schemi": ["accumulatore"]}, {"id": "P.016", "titolo": "Somma dei positivi e dei negativi", "g": "1", "lez": ["metodo"], "schemi": ["terminatore", "accumulatore"]}, {"id": "P.017", "titolo": "Il punto più basso del conto", "g": "2", "lez": ["metodo"], "schemi": ["terminatore", "massimo"]}, {"id": "P.018", "titolo": "Il più vicino a zero", "g": "2", "lez": ["decisioni", "metodo"], "schemi": ["massimo"]}, {"id": "P.019", "titolo": "Su e giù", "g": "3", "lez": ["decisioni", "metodo"], "schemi": ["terminatore", "precedente"]}, {"id": "P.020", "titolo": "Cifre in posizione dispari", "g": "2", "lez": ["algoritmi"], "schemi": ["cifre"]}, {"id": "P.021", "titolo": "La cifra più grande", "g": "2", "lez": ["metodo", "algoritmi"], "schemi": ["cifre", "massimo"]}, {"id": "P.022", "titolo": "Somma dei cubi delle cifre", "g": "2", "lez": ["decisioni", "algoritmi"], "schemi": ["cifre", "accumulatore"]}, {"id": "P.023", "titolo": "Numero palindromo", "g": "2", "lez": ["decisioni", "algoritmi"], "schemi": ["cifre"]}, {"id": "P.024", "titolo": "Cancella una cifra", "g": "3", "lez": ["metodo", "algoritmi"], "schemi": ["cifre", "massimo"]}, {"id": "P.025", "titolo": "Prodotto scalare", "g": "1", "lez": ["array"], "schemi": ["accumulatore"]}, {"id": "P.026", "titolo": "Quante volte e l'ultima", "g": "1", "lez": ["cicli", "array"], "schemi": ["contatore", "ricerca"]}, {"id": "P.027", "titolo": "Il numero mancante", "g": "2", "lez": ["array"], "schemi": ["ricerca"]}, {"id": "P.028", "titolo": "Coppia con somma data", "g": "3", "lez": ["array"], "schemi": ["flag"]}, {"id": "P.029", "titolo": "Scambio delle due metà", "g": "1", "lez": ["array", "algarray"], "schemi": ["scambio"]}, {"id": "P.030", "titolo": "Primo elemento non minore di x", "g": "2", "lez": ["algarray"], "schemi": ["binaria"]}, {"id": "P.031", "titolo": "Indovina il numero", "g": "2", "lez": ["cicli", "algarray"], "schemi": ["binaria"]}, {"id": "P.032", "titolo": "Classifica per punteggio", "g": "2", "lez": ["array", "algarray"], "schemi": ["selezione"]}, {"id": "P.033", "titolo": "La coppia più vicina", "g": "3", "lez": ["metodo", "algarray"], "schemi": ["selezione", "precedente"]}, {"id": "P.034", "titolo": "Prima e ultima lettera", "g": "0", "lez": ["stringhe"], "schemi": []}, {"id": "P.035", "titolo": "Uguali a meno delle maiuscole", "g": "1", "lez": ["decisioni", "stringhe"], "schemi": ["terminatore"]}, {"id": "P.036", "titolo": "Estensione di un file", "g": "2", "lez": ["stringhe"], "schemi": ["ricerca"]}, {"id": "P.037", "titolo": "Una sigla da più parole", "g": "2", "lez": ["metodo", "stringhe"], "schemi": ["terminatore"]}, {"id": "P.038", "titolo": "Inserire una parola in un'altra", "g": "3", "lez": ["algarray", "stringhe"], "schemi": ["inserimento"]}, {"id": "P.039", "titolo": "Gli angoli della matrice", "g": "0", "lez": ["matrici"], "schemi": []}, {"id": "P.040", "titolo": "Somma del bordo", "g": "1", "lez": ["decisioni", "matrici"], "schemi": ["matrice"]}, {"id": "P.041", "titolo": "Matrice triangolare superiore", "g": "2", "lez": ["matrici"], "schemi": ["flag", "matrice"]}, {"id": "P.042", "titolo": "Ruotare di 90 gradi", "g": "2", "lez": ["matrici"], "schemi": ["matrice"]}, {"id": "P.043", "titolo": "La cifra più frequente di ogni riga", "g": "2", "lez": ["array", "matrici"], "schemi": ["matrice", "contatore"]}, {"id": "P.044", "titolo": "Leggere a spirale", "g": "3", "lez": ["matrici"], "schemi": ["matrice"]}, {"id": "P.045", "titolo": "Il segno del prodotto", "g": "0", "lez": ["funzioni"], "schemi": []}, {"id": "P.046", "titolo": "Il numero con più divisori", "g": "2", "lez": ["metodo", "funzioni"], "schemi": ["massimo", "contatore"]}, {"id": "P.047", "titolo": "Il minimo comune multiplo", "g": "1", "lez": ["algoritmi", "funzioni"], "schemi": []}, {"id": "P.048", "titolo": "Radice digitale", "g": "2", "lez": ["algoritmi", "funzioni"], "schemi": ["cifre"]}, {"id": "P.049", "titolo": "Numeri amici", "g": "3", "lez": ["cicli", "funzioni"], "schemi": ["accumulatore", "contatore"]}, {"id": "P.050", "titolo": "Limitare un valore", "g": "1", "lez": ["puntatori"], "schemi": []}, {"id": "P.051", "titolo": "Minimo e massimo di tre valori", "g": "1", "lez": ["metodo", "puntatori"], "schemi": ["massimo"]}, {"id": "P.052", "titolo": "Prelievi allo sportello", "g": "2", "lez": ["metodo", "puntatori"], "schemi": ["terminatore", "contatore"]}, {"id": "P.053", "titolo": "Scambio senza ausiliaria", "g": "2", "lez": ["puntatori"], "schemi": ["scambio"]}, {"id": "P.054", "titolo": "Distanza tra due parole", "g": "1", "lez": ["cicli", "stringhe", "parametri"], "schemi": ["contatore"]}, {"id": "P.055", "titolo": "Punti delle migliaia", "g": "2", "lez": ["algoritmi", "stringhe", "parametri"], "schemi": ["cifre"]}, {"id": "P.056", "titolo": "Tris: chi ha vinto", "g": "2", "lez": ["matrici", "parametri"], "schemi": ["matrice", "flag"]}, {"id": "P.057", "titolo": "Somma di numeri grandi", "g": "3", "lez": ["algoritmi", "stringhe", "parametri"], "schemi": ["cifre"]}, {"id": "P.058", "titolo": "Il segmento di somma massima", "g": "3", "lez": ["metodo", "array", "parametri"], "schemi": ["accumulatore", "massimo"]}, {"id": "P.059", "titolo": "Quale carta batte l'altra", "g": "1", "lez": ["decisioni", "struct"], "schemi": []}, {"id": "P.060", "titolo": "Agenda senza sovrapposizioni", "g": "2", "lez": ["decisioni", "struct"], "schemi": ["flag"]}, {"id": "P.061", "titolo": "Notazione polacca inversa", "g": "2", "lez": ["stringhe", "struct"], "schemi": []}, {"id": "P.062", "titolo": "Eliminare i valori ripetuti", "g": "3", "lez": ["array", "struct"], "schemi": ["dueindici", "ricerca"]}, {"id": "P.063", "titolo": "Parentesi bilanciate", "g": "3", "lez": ["stringhe", "struct"], "schemi": []}, {"id": "P.064", "titolo": "Pari e dispari, una chiama l'altra", "g": "1", "lez": ["funzioni", "ricorsione"], "schemi": ["ricorsione"]}, {"id": "P.065", "titolo": "Il coefficiente binomiale", "g": "2", "lez": ["ricorsione"], "schemi": ["ricorsione"]}, {"id": "P.066", "titolo": "Un sottoinsieme con somma data", "g": "3", "lez": ["array", "ricorsione"], "schemi": ["ricorsione"]}, {"id": "P.067", "titolo": "Cammini in una griglia", "g": "3", "lez": ["matrici", "ricorsione"], "schemi": ["ricorsione"]}, {"id": "P.068", "titolo": "Somma alternata", "g": "1", "lez": ["array", "progric"], "schemi": ["ricorsione"]}, {"id": "P.069", "titolo": "Saltare le ripetizioni", "g": "2", "lez": ["stringhe", "progric"], "schemi": ["ricorsione", "accumulo"]}, {"id": "P.070", "titolo": "Una parola dentro un'altra", "g": "2", "lez": ["stringhe", "progric"], "schemi": ["ricorsione"]}, {"id": "P.071", "titolo": "Inversioni di un array", "g": "2", "lez": ["array", "progric"], "schemi": ["ricorsione"]}, {"id": "P.072", "titolo": "Sequenze senza due uni vicini", "g": "3", "lez": ["stringhe", "progric"], "schemi": ["ricorsione", "accumulo"]}, {"id": "P.073", "titolo": "Una stringa ripetuta", "g": "1", "lez": ["stringhe", "dinamica"], "schemi": []}, {"id": "P.074", "titolo": "La derivata di un polinomio", "g": "2", "lez": ["array", "dinamica"], "schemi": []}, {"id": "P.075", "titolo": "Un vettore che possiede il suo blocco", "g": "2", "lez": ["struct", "dinamica"], "schemi": []}, {"id": "P.076", "titolo": "Matrice triangolare compatta", "g": "2", "lez": ["matrici", "dinamica"], "schemi": []}, {"id": "P.077", "titolo": "Inserire dopo un valore", "g": "1", "lez": ["liste"], "schemi": ["scorrilista", "modlista"]}, {"id": "P.078", "titolo": "Un nodo ogni due", "g": "2", "lez": ["liste"], "schemi": ["modlista", "scorrilista"]}, {"id": "P.079", "titolo": "Il k-esimo nodo dalla fine", "g": "2", "lez": ["liste"], "schemi": ["scorrilista"]}, {"id": "P.080", "titolo": "Scambiare i nodi a coppie", "g": "3", "lez": ["liste"], "schemi": ["ricorsione", "modlista"]}, {"id": "P.081", "titolo": "Una coda con il puntatore all'ultimo", "g": "3", "lez": ["struct", "liste"], "schemi": []}, {"id": "P.082", "titolo": "Una riga in fondo al file", "g": "0", "lez": ["file"], "schemi": []}, {"id": "P.083", "titolo": "Righe numerate", "g": "1", "lez": ["file"], "schemi": ["eof", "contatore"]}, {"id": "P.084", "titolo": "Quante volte è stato eseguito", "g": "1", "lez": ["file"], "schemi": []}, {"id": "P.085", "titolo": "Somma di ogni riga", "g": "2", "lez": ["file"], "schemi": ["eof", "accumulatore"]}, {"id": "P.086", "titolo": "Il file letto all'indietro", "g": "2", "lez": ["file"], "schemi": ["terminatore"]}, {"id": "P.087", "titolo": "Numeri e parole nello stesso file", "g": "3", "lez": ["file"], "schemi": ["eof", "accumulatore", "contatore"]}, {"id": "P.088", "titolo": "La prima riga diversa", "g": "3", "lez": ["stringhe", "file"], "schemi": ["eof"]}, {"id": "P.089", "titolo": "Il giro dell'eliminazione", "g": "F", "lez": ["stringhe", "struct", "liste", "file"], "schemi": ["eof", "scorrilista", "modlista"]}, {"id": "P.090", "titolo": "Ruotare una lista letta da un file", "g": "F", "lez": ["struct", "liste", "file"], "schemi": ["scorrilista", "modlista"]}, {"id": "P.091", "titolo": "Quante decifrazioni", "g": "F", "lez": ["stringhe", "ricorsione", "progric"], "schemi": ["ricorsione"]}, {"id": "P.092", "titolo": "Le permutazioni di una parola", "g": "3", "lez": ["stringhe", "ricorsione", "progric"], "schemi": ["ricorsione", "accumulo"]}, {"id": "P.093", "titolo": "Una generazione della vita", "g": "F", "lez": ["matrici", "funzioni", "parametri"], "schemi": ["matrice"]}, {"id": "P.094", "titolo": "Le isole", "g": "F", "lez": ["matrici", "parametri", "ricorsione"], "schemi": ["ricorsione", "matrice"]}, {"id": "P.095", "titolo": "Una matrice sparsa in forma compatta", "g": "F", "lez": ["matrici", "parametri", "struct", "dinamica"], "schemi": ["matrice"]}, {"id": "P.096", "titolo": "Somma di polinomi come liste", "g": "F", "lez": ["algarray", "struct", "liste"], "schemi": ["fusione", "scorrilista"]}, {"id": "P.097", "titolo": "L'indice delle righe di un file", "g": "F", "lez": ["array", "stringhe", "file"], "schemi": ["eof"]}, {"id": "P.098", "titolo": "Classifica di una gara", "g": "F", "lez": ["algarray", "stringhe", "struct", "dinamica", "file"], "schemi": ["eof", "selezione"]}, {"id": "P.099", "titolo": "Le parole al contrario con un array di puntatori", "g": "F", "lez": ["stringhe", "puntatori", "parametri", "file"], "schemi": []}, {"id": "P.100", "titolo": "Un sudoku quattro per quattro", "g": "F", "lez": ["array", "matrici", "funzioni", "parametri"], "schemi": ["flag", "matrice"]}, {"id": "P.101", "titolo": "Le regine", "g": "F", "lez": ["array", "funzioni", "ricorsione"], "schemi": ["ricorsione", "flag"]}];
 {
-const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const M={};
+const S={get(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}return v===null&&k in M?M[k]:v},set(k,v){M[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const done=id=>S.get('c89v2:'+id)==='1';
 const byId=Object.create(null);META.forEach(m=>byId[m.id]=m);
 const LV=["","Fondamenta: la macchina e le prime istruzioni","Ripetere: cicli e metodo","Collezioni: array, stringhe, matrici","Organizzare: funzioni, puntatori, struct","Strutture: ricorsione e memoria dinamica","Persistenza e verifica"];
+const TAPPE=['capire','vedere','allenarsi'],TN={capire:'Capire',vedere:'Vedere',allenarsi:'Allenarsi'};
 function nextId(){return (META.find(m=>!done(m.id)&&m.req.every(done))||META.find(m=>!done(m.id))||{}).id}
-function prog(){const d=META.filter(m=>done(m.id)).length;document.getElementById('ptx').textContent=d+'/'+META.length;document.getElementById('pbar').style.width=(100*d/META.length)+'%'}
-function card(m,nx){return '<button class="card'+(done(m.id)?' done':'')+(m.id===nx?' next':'')+'" data-go="'+m.id+'"><span class="k">'+m.n+' · '+m.min+' min</span><span class="t">'+m.t+'</span><span class="r">'+(m.req.length?'richiede '+m.req.map(r=>byId[r].n).join(', '):'nessun prerequisito')+'</span></button>'}
-function map(){const nx=nextId();let h='';
-  const go=document.getElementById('go');if(go&&nx){go.dataset.go=nx;go.textContent=(META.some(m=>done(m.id))?'Continua con ':'Inizia da ')+byId[nx].n+' · '+byId[nx].t+' →'}for(let l=6;l>=1;l--){const ms=META.filter(m=>m.lv===l);if(!ms.length)continue;
-  h+='<div class="lvl"><div class="ln"><strong>Livello '+l+'</strong>'+LV[l]+'</div><div class="row" style="margin-inline:'+(l-1)*3.2+'%">'+ms.map(m=>card(m,nx)).join('')+'</div></div>'}
-  document.getElementById('pyr').innerHTML=h}
+/* dopo aver finito la lezione id: la prossima non fatta (prima quelle con i prerequisiti soddisfatti) */
+function nextAfter(id){const i=META.findIndex(m=>m.id===id),L=META.slice(i+1).concat(META.slice(0,i)).filter(m=>!done(m.id));
+  return (L.find(m=>m.req.every(done))||L[0]||{}).id}
+function firstTappa(id){const x=document.getElementById('L-'+id).content.querySelector('section[data-tappa]');return x?x.dataset.tappa:'capire'}
+function prog(){const d=META.filter(m=>done(m.id)).length;document.getElementById('ptx').textContent=d+' di '+META.length+' lezioni';document.getElementById('pbar').style.width=(100*d/META.length)+'%'}
+function topH(){document.documentElement.style.setProperty('--topH',document.querySelector('.top').offsetHeight+'px')}
+function chrome(v){document.querySelectorAll('.nv button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));topH()}
+function map(){const nx=nextId(),any=META.some(m=>done(m.id));let h;
+  if(nx){const m=byId[nx];h='<div class="next fade"><small>'+(any?'PROSSIMA TAPPA':'PRIMA TAPPA')+' · LEZIONE '+m.n+'</small><h1>'+m.t+'</h1><p>'+m.goal+'</p>'+
+    '<button class="btn pri" id="go" data-go="'+nx+'">Continua da qui →</button> <span class="ptx">circa '+m.min+' minuti</span></div>'}
+  else h='<div class="next fade"><small>PERCORSO COMPLETATO</small><h1>Hai finito tutte le lezioni</h1><p>Mettiti alla prova con la simulazione d\'esame, oppure allenati ancora con la palestra.</p>'+
+    '<button class="btn pri" id="go" data-go="esame">Continua da qui: l\'esame →</button></div>';
+  h='<div>'+h+'<div class="trio">'+
+    '<a class="tile fade" href="#schemi" data-go="schemi"><b>Schemi</b><span>I '+SCHEMI.length+' trucchi che tornano in ogni esercizio</span></a>'+
+    '<a class="tile fade" href="#palestra" data-go="palestra"><b>Palestra</b><span>'+PALESTRA.length+' esercizi liberi con indizi</span></a>'+
+    '<a class="tile fade" href="#esame" data-go="esame"><b>Esame</b><span>Simulazioni nello stile dello scritto</span></a></div></div>';
+  let l='<div class="line">';
+  for(let v=1;v<=6;v++){const ms=META.filter(m=>m.lv===v);if(!ms.length)continue;
+    l+='<div class="lvh">Livello '+v+' · '+LV[v]+'</div>'+ms.map(m=>'<a class="st'+(done(m.id)?' ok':m.id===nx?' now':'')+'" href="#'+m.id+'" data-go="'+m.id+'"><b>'+m.n+' · '+m.t+'</b><span>'+(done(m.id)?'fatta':m.id===nx?'sei qui':m.min+' min')+'</span></a>').join('')}
+  document.getElementById('home').innerHTML=h+l+'</div>'}
 const schById=Object.create(null);SCHEMI.forEach(s=>schById[s.id]=s);
 function exLabel(e){const p=e.split('.');if(p.length<3)return e;return (+p[0]||p[0])+'.'+(p[1]==='F'?'F'+(p[2]==='1'?'':p[2]):p[1]==='R'?'R'+p[2]:p[1]+'.'+p[2])}
 function showSchemi(){
-  const h='<div class="read lh"><h1>Schemi di soluzione</h1><p class="goal">Uno schema è una soluzione che ritorna in molti esercizi. Ogni scheda dice come riconoscerlo nel testo, che stato serve, come si inizia, che cosa fa un passo e come si chiude; in fondo elenca gli esercizi che lo usano.</p></div>'+
-   '<div class="schl">'+SCHEMI.map(s=>{const m=byId[s.lez];return '<button class="card" data-go="schema-'+s.id+'"><span class="k">lezione '+m.n+' · '+s.usatoDa.length+' esercizi</span><span class="t">'+esc(s.nome)+'</span><span class="r">'+esc(m.t)+'</span></button>'}).join('')+'</div>';
-  document.getElementById('sch').innerHTML=h;document.getElementById('v-sch').classList.add('on');window.scrollTo(0,0);prog()}
+  const g=META.map(m=>[m,SCHEMI.filter(x=>x.lez===m.id)]).filter(x=>x[1].length);
+  const h='<div class="read lh"><h1>Schemi di soluzione</h1><p class="goal">Uno schema è una soluzione che ritorna in molti esercizi: una scheda per ciascuno.</p></div>'+
+   '<div class="read why"><b>A cosa servono.</b> Molti esercizi d\'esame si risolvono con pochi «trucchi» che tornano sempre: contare, sommare, trovare il massimo. Ogni scheda ne spiega uno in poche righe. Quando un esercizio ti blocca, cerca qui lo schema giusto.</div>'+
+   g.map(([m,l])=>'<h3 class="lz">Lezione '+m.n+' · '+esc(m.t)+'</h3>'+l.map(s=>'<a class="sr" href="#schema-'+s.id+'" data-go="schema-'+s.id+'"><span><span class="n">'+esc(s.nome)+'</span><span class="d">'+esc(s.cosa)+'</span></span><span class="c">'+s.usatoDa.length+(s.usatoDa.length===1?' esercizio':' esercizi')+'</span></a>').join('')).join('');
+  document.getElementById('sch').innerHTML=h;document.getElementById('v-sch').classList.add('on');chrome('sch');window.scrollTo(0,0);prog()}
 function showSchema(sid){
   const s=schById[sid],m=byId[s.lez];
   const ex=s.usatoDa.map(e=>{const x=EX[e],to=x[0]==='palestra'?e:x[0]+'/ex-'+e;return '<a class="chip" href="#'+to+'" data-go="'+to+'">'+exLabel(e)+' · '+esc(x[1])+'</a>'}).join('');
   document.getElementById('sch').innerHTML='<div class="read lh"><div class="meta"><span class="chip" data-go="schemi">← tutti gli schemi</span><span>introdotto nella lezione</span><span class="chip" data-go="'+m.id+'">'+m.n+' '+esc(m.t)+'</span></div><h1>'+esc(s.nome)+'</h1></div>'+
    '<div class="body">'+document.getElementById('S-'+sid).innerHTML+'</div><div class="read"><h2>Esercizi che lo usano</h2>'+(ex?'<div class="exl">'+ex+'</div>':'<p>Nessun esercizio lo dichiara ancora.</p>')+'</div>';
-  document.getElementById('v-sch').classList.add('on');window.scrollTo(0,0);prog()}
+  document.getElementById('v-sch').classList.add('on');chrome('sch');window.scrollTo(0,0);prog()}
 /* palestra */
 const palById=Object.create(null);PALESTRA.forEach(e=>palById[e.id]=e);
 const mem={};
@@ -20296,13 +20378,13 @@ function pLista(){
 function showPal(){
   const lez=META.filter(m=>PALESTRA.some(e=>e.lez.indexOf(m.id)>=0)),sch=SCHEMI.filter(s=>PALESTRA.some(e=>e.schemi.indexOf(s.id)>=0));
   const sel=(id,lab,ops,v)=>'<label>'+lab+'<select id="'+id+'"><option value="">tutti</option>'+ops.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>';
-  document.getElementById('pal').innerHTML='<div class="read lh"><h1>Palestra</h1><p class="goal">Esercizi nuovi, in ordine sparso e senza blocchi: parti da dove vuoi. Filtra per lezione, per schema o per difficoltà. Ogni esercizio ha due indizi e la soluzione: aprili solo quando serve, uno alla volta. Ogni esercizio chiede un programma completo, in un solo file. Quando il testo dice che tipi, funzioni o main sono «già scritti», il codice non è riportato: rifallo come nelle lezioni (è codice già visto) e aggiungi le righe <code>#include</code> in cima; la funzione richiesta va scritta prima del codice che la usa.</p></div>'+
+  document.getElementById('pal').innerHTML='<div class="read lh"><h1>Palestra</h1><p class="goal">Esercizi nuovi, in ordine sparso e senza blocchi: parti da dove vuoi. Filtra per lezione, per schema o per difficoltà.</p><details class="how"><summary>Come funziona</summary><p>Ogni esercizio ha due indizi e la soluzione: aprili solo quando serve, uno alla volta. Ogni esercizio chiede un programma completo, in un solo file. Quando il testo dice che tipi, funzioni o main sono «già scritti», il codice non è riportato: rifallo come nelle lezioni (è codice già visto) e aggiungi le righe <code>#include</code> in cima; la funzione richiesta va scritta prima del codice che la usa.</p></details></div>'+
    '<div class="pf">'+sel('f-lez','Lezione',lez.map(m=>[m.id,m.n+' · '+m.t]),F.lez)+sel('f-sch','Schema',sch.map(s=>[s.id,s.nome]),F.sch)+
    sel('f-g','Difficoltà',['0','1','2','3','F'].map(g=>[g,GL[g]]),F.g)+sel('f-st','Stato',[['dafare','da fare'],['fatti','fatti']],F.st)+'<button class="btn" id="f-reset" type="button">Azzera filtri</button></div>'+
    '<div class="pcnt" id="pl-cnt" aria-live="polite"></div><div id="pl-list"></div>';
   [['f-lez','lez'],['f-sch','sch'],['f-g','g'],['f-st','st']].forEach(([id,k])=>document.getElementById(id).onchange=function(){F[k]=this.value;pLista()});
   document.getElementById('f-reset').onclick=()=>{[['f-lez','lez'],['f-sch','sch'],['f-g','g'],['f-st','st']].forEach(([id,k])=>{F[k]='';document.getElementById(id).value=''});pLista()};
-  pLista();document.getElementById('v-pal').classList.add('on');window.scrollTo(0,0);prog()}
+  pLista();document.getElementById('v-pal').classList.add('on');chrome('pal');window.scrollTo(0,0);prog()}
 function showP(id){
   const e=palById[id],box=document.createElement('div');
   box.innerHTML=document.getElementById('P-'+id).innerHTML;
@@ -20324,7 +20406,7 @@ function showP(id){
   function done(){const b=document.getElementById('pdone'),f=pFatto(id);b.classList.toggle('done-b',f);b.textContent=f?'Fatto ✓':'Segna come fatto'}
   document.getElementById('pdone').onclick=()=>{pset('c89p:fatto:'+id,pFatto(id)?'0':'1');done()};
   hints();done();
-  document.getElementById('v-pex').classList.add('on');window.scrollTo(0,0);prog()}
+  document.getElementById('v-pex').classList.add('on');chrome('pal');window.scrollTo(0,0);prog()}
 function show(h){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   if(h==='schemi'){showSchemi();return}
@@ -20332,26 +20414,56 @@ function show(h){
   if(palById[h]){showP(h);return}
   if(h&&h.indexOf('schema-')===0&&schById[h.slice(7)]){showSchema(h.slice(7));return}
   const sl=(h||'').indexOf('/'),id=sl<0?h:h.slice(0,sl),anc=sl<0?'':h.slice(sl+1);
-  if(!id||!byId[id]){map();document.getElementById('v-map').classList.add('on');prog();window.scrollTo(0,0);return}
-  const m=byId[id],tpl=document.getElementById('L-'+id),i=META.indexOf(m);
-  const pv=META[i-1],nx=META[i+1];
+  if(!id||!byId[id]){map();document.getElementById('v-map').classList.add('on');chrome('map');prog();window.scrollTo(0,0);return}
+  lezione(id,anc)}
+let spy=null;
+function lezione(id,anc){
+  const m=byId[id],tpl=document.getElementById('L-'+id),i=META.indexOf(m),pv=META[i-1],nx=META[i+1];
+  const box=document.createElement('div');box.innerHTML=tpl.innerHTML;
+  const secs={};box.querySelectorAll(':scope>section[data-tappa]').forEach(x=>secs[x.dataset.tappa]=x);
+  const pres=TAPPE.filter(t=>secs[t]);
+  let cur=null;
+  if(TAPPE.indexOf(anc)>=0)cur=anc;
+  else if(anc){const e=box.querySelector('[id="'+anc.replace(/["\\]/g,'')+'"]'),x=e&&e.closest('section[data-tappa]');if(x)cur=x.dataset.tappa}
+  if(!cur||pres.indexOf(cur)<0){const sv=done(id)?null:S.get('c89v2:tappa:'+id);cur=pres.indexOf(sv)>=0?sv:pres[0]}
+  S.set('c89v2:tappa:'+id,cur);
+  const ci=pres.indexOf(cur),last=ci===pres.length-1;
+  const tps=pres.map((t,k)=>'<a class="tp '+(t===cur?'now':(done(id)||k<ci)?'done':'')+'" href="#'+id+'/'+t+'" data-go="'+id+'/'+t+'">'+(k+1)+' · '+TN[t]+'</a>'+(t===cur?'<ul class="secs"></ul>':'')).join('');
   document.getElementById('les').innerHTML='<div class="read lh"><div class="meta"><span>Livello '+m.lv+' · lezione '+m.n+' · circa '+m.min+' minuti</span>'+
    (m.req.length?'<span>richiede:</span>'+m.req.map(r=>'<span class="chip" data-go="'+r+'">'+byId[r].n+' '+byId[r].t+'</span>').join(''):'')+
-   '</div><h1>'+m.t+'</h1><p class="goal">'+m.goal+'</p></div><div class="body">'+tpl.innerHTML+'</div>'+
-   '<div class="nav2">'+(pv?'<button class="btn" data-go="'+pv.id+'">← '+pv.n+' '+pv.t+'</button>':'<span></span>')+
-   '<button class="btn '+(done(id)?'done-b':'')+'" id="mk">'+(done(id)?'Completata ✓':'Segna come completata')+'</button>'+
-   (nx?'<button class="btn" data-go="'+nx.id+'">'+nx.n+' '+nx.t+' →</button>':'<span></span>')+'</div>';
-  document.getElementById('v-les').classList.add('on');
-  document.getElementById('mk').onclick=function(){S.set('c89v2:'+id,done(id)?'0':'1');this.classList.toggle('done-b',done(id));this.textContent=done(id)?'Completata ✓':'Segna come completata';prog()};
+   '</div><h1>'+m.t+'</h1><p class="goal">'+m.goal+'</p></div>'+
+   '<div class="lay"><aside class="tsb" aria-label="Tappe della lezione"><h4>'+m.n+' · '+m.t+'</h4><small>circa '+m.min+' minuti</small><nav class="tps">'+tps+'</nav></aside>'+
+   '<div class="tmain"><div class="body" id="tb"></div><div class="nav2 tnav" id="tnav"></div>'+
+   '<div class="lnav">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+pv.n+' '+pv.t+'</button>':'<span></span>')+(nx?'<button class="btn ghost" data-go="'+nx.id+'">'+nx.n+' '+nx.t+' →</button>':'<span></span>')+'</div></div></div>';
+  document.getElementById('tb').appendChild(secs[cur]);
+  const tn=document.getElementById('tnav');
+  if(ci>0)tn.insertAdjacentHTML('beforeend','<button class="btn ghost" data-go="'+id+'/'+pres[ci-1]+'">← '+TN[pres[ci-1]]+'</button>');
+  if(!last)tn.insertAdjacentHTML('beforeend','<button class="btn pri" data-go="'+id+'/'+pres[ci+1]+'">Avanti: '+TN[pres[ci+1]]+' →</button>');
+  else{tn.insertAdjacentHTML('beforeend',(done(id)?'<button class="btn ghost" id="undo">Segna come non completata</button>':'')+'<button class="btn pri fin" id="fin">Lezione completata · vai alla prossima →</button>');
+    document.getElementById('fin').onclick=()=>{S.set('c89v2:'+id,'1');prog();const t=nextAfter(id);location.hash=t?t+'/'+firstTappa(t):'mappa'};
+    const u=document.getElementById('undo');if(u)u.onclick=()=>{S.set('c89v2:'+id,'0');prog();lezione(id,cur)}}
+  document.getElementById('v-les').classList.add('on');chrome('map');
   document.querySelectorAll('#les .trace').forEach(initTrace);
   document.querySelectorAll('#les .quiz').forEach(initQuiz);
   document.querySelectorAll('#les .bw').forEach(initBits);
+  /* sezioni della tappa corrente nella barra laterale */
+  const tg=[...document.querySelectorAll('#tb h2, #tb details.gr>summary')],ul=document.querySelector('.secs');
+  tg.forEach((x,k)=>{if(!x.id)x.id='sz-'+k});
+  ul.innerHTML=tg.map(x=>'<li><a href="#" data-sec="'+x.id+'">'+esc(x.textContent.trim())+'</a></li>').join('');
+  ul.onclick=e=>{const a=e.target.closest('[data-sec]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.sec);const d=t.closest('details');if(d)d.open=true;t.scrollIntoView()};
+  spy=()=>{const lim=(+getComputedStyle(document.documentElement).getPropertyValue('--topH').replace('px','')||56)+80;let on=tg.length?tg[0].id:null;
+    tg.forEach(x=>{if(x.getBoundingClientRect().top<=lim)on=x.id});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&tg.length)on=tg[tg.length-1].id;
+    ul.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===on))};
   const t=anc&&document.getElementById(anc);
-  if(t)t.scrollIntoView();else window.scrollTo(0,0);prog();
-}
+  if(t){for(let d=t.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;t.scrollIntoView()}else window.scrollTo(0,0);
+  setStrip();spy();prog()}
+function setStrip(){const ts=document.querySelector('.tsb'),mob=window.matchMedia('(max-width:760px)').matches;
+  document.documentElement.style.setProperty('--stripH',ts&&mob?ts.offsetHeight+'px':'0px')}
+window.addEventListener('scroll',()=>{if(spy&&document.getElementById('v-les').classList.contains('on'))spy()},{passive:true});
+window.addEventListener('resize',()=>{topH();setStrip()});
 function route(){show(location.hash.slice(1))}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
-document.getElementById('toMap').onclick=()=>{location.hash='mappa'};
 window.addEventListener('hashchange',route);
 /* quiz */
 function initQuiz(q){q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.classList.contains('ans'))return;q.classList.add('ans');
@@ -20411,7 +20523,7 @@ function initTrace(el){
       return '<div class="node"><span class="nl">'+n+'</span>'+fs.map(x=>'<span>'+esc(x[0])+' '+fmt(x[1])+'</span>').join('')+'</div>'}).join('')+'</div></div>'}
     mem.innerHTML=h;
     out.textContent=s.o;
-    const nt=notes[s.l];tn.innerHTML=k===t.steps.length-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#7d7560">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
+    const nt=notes[s.l];tn.innerHTML=k===t.steps.length-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#d8cfb2">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
     rg.value=k;cnt.textContent=(k+1)+' / '+t.steps.length;
   }
   el.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;k=a===0?0:a===9?t.steps.length-1:Math.max(0,Math.min(t.steps.length-1,k+a));render()});

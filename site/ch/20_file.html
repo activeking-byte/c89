@@ -99,7 +99,7 @@ righe lette: 6, somma dei quadrati: 80</pre></figure>
 caratteri: 11, righe: 2</pre></figure>
 <p>I caratteri sono 4 + 1 + 5 + 1 = 11: le lettere più due a capo. Per scrivere un carattere si usa <code>fputc(c, f)</code>.</p>
 
-<h2>5. Riga per riga: fgets</h2>
+<h2>5. Riga per riga: fgets</h2><!--tappa:2-->
 <p><code>fgets(s, n, f)</code> legge una riga intera e la mette nella stringa <code>s</code>. Si ferma dopo il primo <code>'\n'</code>, che <strong>viene conservato</strong> nella stringa, oppure dopo n − 1 caratteri, e in ogni caso aggiunge <code>'\0'</code>. Restituisce <code>NULL</code> quando il file è finito. Per righe lunghe al più 100 caratteri serve quindi un array di 102: 100 caratteri, l'a capo e il terminatore. Una riga più lunga verrebbe letta in più pezzi, uno per chiamata.</p>
 <!--code:ex/20_fgets.c#main|Numerare le righe di un file-->
 <figure class="code"><figcaption><span>Terminale (stesso testo.txt)</span></figcaption><pre>$ ./fgets
@@ -108,7 +108,7 @@ caratteri: 11, righe: 2</pre></figure>
 <p>Senza le due righe che tolgono l'a capo, la stampa andrebbe a capo dopo ogni parola e le lunghezze sarebbero 5 e 6. Il controllo <code>len &gt; 0</code> non è superfluo: protegge l'accesso <code>riga[len - 1]</code>. Se l'ultima riga del file non termina con un a capo, fgets la legge lo stesso, senza <code>'\n'</code>. <code>fputs(s, f)</code> fa l'opposto: scrive la stringa così com'è, senza aggiungere a capo.</p>
 <div class="pq"><b>PERCHÉ NON fscanf CON %s</b><code>%s</code> si ferma al primo spazio: legge parole, non righe. Per elaborare un file riga per riga, conservando gli spazi, serve fgets.</div>
 
-<h2>6. File binari: fwrite e fread</h2>
+<h2>6. File binari: fwrite e fread</h2><!--tappa:2-->
 <p>In un file di testo ogni numero è scritto in cifre, e questo ha tre conseguenze. Per scriverlo e rileggerlo bisogna convertirlo da e verso la rappresentazione interna. Numeri diversi occupano un numero diverso di caratteri, quindi non si sa dove inizi il decimo numero senza leggere i nove precedenti. Un <code>float</code> scritto con due decimali perde le cifre successive. Un <strong>file binario</strong> evita tutto questo: contiene i byte della variabile <strong>così come sono in memoria</strong>. Un <code>int</code> occupa sempre <code>sizeof(int)</code> byte (4 su quasi tutti i calcolatori attuali), una struct sempre <code>sizeof</code> della struct.</p>
 <div class="fig"><svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
 <text x="20" y="26" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">il numero 1000000 in un file di testo: 8 byte (sette cifre e l'a capo)</text>
@@ -143,7 +143,7 @@ Bruno 1002 24.00
 Carla 1003 29.25</pre></figure>
 <p><code>sizeof(Studente)</code> può essere un po' più grande della somma dei campi, perché il compilatore può lasciare byte vuoti tra un campo e l'altro. Non importa: basta scrivere e leggere sempre con lo stesso tipo.</p>
 
-<h2>7. Accesso diretto: fseek e ftell</h2>
+<h2>7. Accesso diretto: fseek e ftell</h2><!--tappa:2-->
 <p>Finora i file sono stati letti in sequenza, dall'inizio. In un file binario di struct tutte uguali, però, il record numero k (contando da 0) inizia esattamente al byte <code>k * sizeof(Studente)</code>: si può andarci direttamente spostando l'indicatore di posizione, senza leggere i precedenti.</p>
 <div class="fig"><svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
 <defs><marker id="b20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0b45c"/></marker></defs>
@@ -175,7 +175,7 @@ fseek(f, -(long) sizeof(Studente), SEEK_CUR);
 fwrite(&amp;s, sizeof(Studente), 1, f);</pre>
 <p>Nei file aperti in lettura e scrittura il C impone una regola: tra una scrittura e una lettura successiva, e tra una lettura e una scrittura successiva, ci deve essere una chiamata a <code>fseek</code> o <code>rewind</code>. Qui la regola è rispettata dalla fseek che torna indietro; se dopo la fwrite si volesse leggere ancora, servirebbe un'altra fseek o una rewind.</p>
 
-<h2>8. argc e argv: i dati scritti dopo il nome del programma</h2>
+<h2>8. argc e argv: i dati scritti dopo il nome del programma</h2><!--tappa:2-->
 <p>Tutti i programmi visti finora usano nomi di file fissi, scritti nel codice. Per usare <code>contarighe</code> su un altro file bisognerebbe cambiare il sorgente e ricompilare. Gli strumenti che usi ogni giorno funzionano diversamente: quando scrivi <code>gcc -o prova prova.c</code>, gcc è un programma e <code>-o</code>, <code>prova</code>, <code>prova.c</code> sono informazioni che gli passi al momento del lancio. Anche i nostri programmi possono riceverle.</p>
 <h3>Che cosa succede quando si lancia un programma</h3>
 <p>Quando nel terminale scrivi una riga e premi Invio, il terminale la divide in parole, separandole agli spazi. La prima parola è il programma da eseguire; il sistema operativo lo avvia e gli consegna <strong>tutte</strong> le parole, compresa la prima. Le parole arrivano come parametri di <code>main</code>: <code>main</code> è una funzione come le altre (lezione 12), la chiama il sistema all'avvio, e per ricevere le parole va dichiarata con due parametri:</p>
@@ -241,7 +241,7 @@ $ ./contarighe manca.txt
 impossibile aprire manca.txt</pre></figure>
 <div class="pq"><b>PERCHÉ CONTROLLARE argc PRIMA DI USARE argv[1]</b>Se il programma è lanciato senza argomenti, argc vale 1 e <code>argv[1]</code> è <code>NULL</code>: passarlo a fopen avrebbe un comportamento indefinito. Il controllo su argc garantisce che le parole attese esistano, e il messaggio "uso: …" spiega a chi lancia il programma come va chiamato.</div>
 
-<h2>Riepilogo delle funzioni</h2>
+<h2>Riepilogo delle funzioni</h2><!--tappa:2-->
 <table><tr><th>Livello</th><th>Leggere / scrivere</th><th>Il ciclo di lettura si ferma quando</th></tr>
 <tr><td>formattato</td><td><code>fscanf(f, "%d", &amp;x)</code> / <code>fprintf(f, …)</code></td><td>il valore restituito è diverso dal numero di campi attesi</td></tr>
 <tr><td>carattere</td><td><code>c = fgetc(f)</code> / <code>fputc(c, f)</code></td><td><code>c == EOF</code> (c è int)</td></tr>
