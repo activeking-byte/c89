@@ -5,7 +5,8 @@ Uso: python3 -I tools/novice/check_deps.py [--root RADICE]   (esce 1 se ci sono 
 API: problemi(root) -> list[str], una riga per problema, che inizia con l'id dell'esercizio.
 Regole: (a) ogni id in `usa` esiste e ha `ordine` minore; (b) ogni schema esiste e la sua lezione di
 introduzione e' <= la lezione dell'esercizio (palestra: la massima in `lez`); (c) il codice mostrato
-come soluzione (il frammento, come lo vede lo studente) non ha rifiuti da gate.check_code; (d) id duplicati.
+come soluzione (il frammento, come lo vede lo studente) non ha rifiuti da gate.check_code; (d) id duplicati;
+(e) il codice di ogni scheda degli schemi (site/schemi) non ha rifiuti fino alla lezione dello schema.
 Serve tools/novice/build (make novice-views) per la regola (c).
 """
 import argparse
@@ -90,6 +91,29 @@ def problemi(root):
             rifiutati, _ = gate.check_code(root, lez[ultima], src)
             for f in sorted(rifiutati, key=rifiutati.get):
                 out.append("%s: %s usa %s non spiegato fino a %s" % (e["id"], rif, f, lez[ultima]))
+    out += _codice_schemi(root, lez)
+    return out
+
+
+def _codice_schemi(root, lez):
+    """Regola (e): righe 'schema ID: ...' per i frammenti delle schede."""
+    try:
+        import schemi
+    except ImportError:
+        return []
+    if not hasattr(schemi, "codice"):
+        return []
+    cat, out = schemi.load(root), []
+    for sid, rifs in sorted(schemi.codice(root).items()):
+        stem = cat[sid]["lez"]
+        for rif in rifs:
+            src = _snippet(root, rif)
+            if src is None:
+                out.append("schema %s: frammento %s inesistente" % (sid, rif))
+                continue
+            rifiutati, _ = gate.check_code(root, stem, src)
+            for f in sorted(rifiutati, key=rifiutati.get):
+                out.append("schema %s: %s usa %s non spiegato fino a %s" % (sid, rif, f, stem))
     return out
 
 
