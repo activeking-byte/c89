@@ -5,5 +5,5 @@
 <tr><td>c = quanti dei dati esaminati finora hanno la proprietà</td><td><code>c = 0</code>: nessun dato esaminato</td><td>se il dato ha la proprietà, <code>c = c + 1</code></td><td>c è la risposta</td></tr></table>
 <!--code:schemi/contatore.c#main|Quanti dei dati letti sono pari-->
 <p>Il contatore è un caso particolare di accumulatore in cui si somma 1. Spesso ne servono due insieme, per esempio somma e conteggio per una media.</p>
-<div class="trap"><b>Errori tipici.</b> Azzerare il contatore dentro il ciclo, così conta solo l'ultimo dato. Contare anche il terminatore.</div>
+<div class="trap"><b>Errori tipici.</b> Azzerare il contatore dentro il ciclo, così conta solo l'ultimo dato. Mettere <code>c++</code> fuori dall'<code>if</code>: si contano tutti i dati, non quelli con la proprietà.</div>
 </div>
