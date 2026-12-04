@@ -36,7 +36,7 @@
 <details><summary>Soluzione</summary><p>Una funzione di tipo <code>void</code> non restituisce nulla: stampa da sé, e per questo non ha <code>return</code> con un valore. Si chiama come istruzione a sé, <code>StampaSegno(n);</code>, e non dentro un'espressione, perché non c'è un valore da usare. Con 0 non vale nessuno dei due confronti stretti e resta il ramo finale.</p><!--code:ex/12_0_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il parametro è una copia</div>
+<div class="ex" data-id="12.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il parametro è una copia</div>
 <p>Prima di eseguire il programma qui sotto, prevedi che cosa stampa con l'input <code>5</code>: la funzione somma 1 a <code>x</code>, ma il main stampa <code>a</code>. Poi compilalo e controlla anche gli altri casi.</p>
 <!--code:ex/12_0_4.c#dato|Il programma-->
 <div class="prova"><b>Prova con</b>
@@ -58,7 +58,7 @@
 <details><summary>Soluzione</summary><p>Ogni chiamata alla funzione vale il valore che restituisce, quindi si può usare dove servirebbe un intero, come qui dentro una somma, e si può chiamare più volte con argomenti diversi. Le due chiamate sono indipendenti: ognuna ha il suo record di attivazione, con il proprio <code>x</code>. Il main può essere scritto dopo la funzione senza altro, perché il compilatore l'ha già vista.</p><!--code:ex/12_0_5.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una variabile static</div>
+<div class="ex" data-id="12.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una variabile static</div>
 <p>Il programma qui sotto legge un intero k (almeno 1), chiama la funzione <code>Conta</code> per k volte e stampa il valore restituito dall'ultima chiamata. Prevedi che cosa stampa con l'input <code>4</code>, poi controlla gli altri casi.</p>
 <!--code:ex/12_0_6.c#dato|Il programma-->
 <div class="prova"><b>Prova con</b>

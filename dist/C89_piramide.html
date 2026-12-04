@@ -279,7 +279,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" id="ex-01.0.1" data-id="01.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un valore in una scatola</div>
+<div class="ex" id="ex-01.0.1" data-id="01.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un valore in una scatola</div>
 <p>Partendo da <code>a = 0</code>, esegui l'istruzione <code>a = 7;</code> e scrivi il valore di a. Poi di' che cosa c'era nella scatola prima dell'istruzione e che fine ha fatto.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 0</code> → <code>a = 7</code></div>
@@ -289,7 +289,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>L'assegnamento scrive il numero 7 nella scatola a. Il valore precedente viene cancellato e non si può più recuperare: in tutti e tre i casi di prova lo stato finale è lo stesso, qualunque cosa ci fosse prima. Anche nel secondo caso, in cui a valeva già 7, l'istruzione riscrive 7 sopra 7 e lo stato non cambia.</p></details>
 </div>
 
-<div class="ex" id="ex-01.0.2" data-id="01.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>L'ultimo valore scritto</div>
+<div class="ex" id="ex-01.0.2" data-id="01.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>L'ultimo valore scritto</div>
 <p>Partendo da <code>a = 1</code>, esegui <code>a = 3; a = 8; a = 5;</code> e scrivi il valore finale di a. Compila una tabella con una riga per ogni istruzione.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 1</code> → <code>a = 5</code></div>
@@ -299,7 +299,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>Le istruzioni si eseguono una dopo l'altra, nell'ordine in cui sono scritte, e ognuna cancella il valore lasciato dalla precedente. Lo stato di a è:</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>1</td></tr><tr><td><code>a = 3;</code></td><td>3</td></tr><tr><td><code>a = 8;</code></td><td>8</td></tr><tr><td><code>a = 5;</code></td><td>5</td></tr></table><p>Conta soltanto l'ultimo assegnamento: i primi due non lasciano traccia nello stato finale.</p></details>
 </div>
 
-<div class="ex" id="ex-01.0.3" data-id="01.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Copiare da un'altra variabile</div>
+<div class="ex" id="ex-01.0.3" data-id="01.0.3" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Copiare da un'altra variabile</div>
 <p>Partendo da <code>a = 2, b = 9</code>, esegui <code>a = b;</code> e scrivi i valori di a e di b. Per esempio, partendo da <code>a = 1, b = 4</code> si ottiene <code>a = 4, b = 4</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 2, b = 9</code> → <code>a = 9, b = 9</code></div>
@@ -309,7 +309,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>A destra del segno <code>=</code> c'è la scatola b: l'istruzione ne legge il valore, 9, e lo scrive nella scatola a. La scatola b viene soltanto letta, quindi conserva il suo valore. Alla fine le due scatole contengono lo stesso numero ma restano due scatole distinte.</p></details>
 </div>
 
-<div class="ex" id="ex-01.0.4" data-id="01.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una variabile a destra e a sinistra</div>
+<div class="ex" id="ex-01.0.4" data-id="01.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una variabile a destra e a sinistra</div>
 <p>Partendo da <code>a = 4</code>, esegui <code>a = a + 1;</code> e scrivi il valore di a. Ripeti con gli stati di partenza <code>a = 0</code> e <code>a = -1</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 4</code> → <code>a = 5</code></div>
@@ -319,7 +319,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>La macchina calcola prima il lato destro: <code>a + 1</code> usa il valore che a ha in quel momento, per esempio 4 + 1 = 5. Solo dopo scrive il risultato nella scatola a, cancellando il vecchio 4. A destra il nome a significa &laquo;il valore di a adesso&raquo;, a sinistra significa &laquo;la scatola a&raquo;. Il terzo caso mostra che il risultato può essere 0 senza che l'istruzione sia speciale.</p></details>
 </div>
 
-<div class="ex" id="ex-01.0.5" data-id="01.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un calcolo con due variabili</div>
+<div class="ex" id="ex-01.0.5" data-id="01.0.5" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un calcolo con due variabili</div>
 <p>Partendo da <code>a = 2, b = 3, c = 0</code>, esegui <code>c = a + b;</code> e scrivi lo stato finale delle tre variabili. Quali variabili sono cambiate e quali no?</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 2, b = 3, c = 0</code> → <code>a = 2, b = 3, c = 5</code></div>
@@ -329,7 +329,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>Il lato destro legge i valori di a e di b senza modificarli e ne calcola la somma, 5. Il risultato viene scritto nella sola scatola che sta a sinistra, c. Una scatola cambia solo se compare a sinistra di un assegnamento: a e b compaiono soltanto a destra, quindi restano come erano. Il valore iniziale di c, qualunque fosse, è andato perso.</p></details>
 </div>
 
-<div class="ex" id="ex-01.0.6" data-id="01.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due istruzioni una dopo l'altra</div>
+<div class="ex" id="ex-01.0.6" data-id="01.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due istruzioni una dopo l'altra</div>
 <p>Partendo da <code>a = 3</code>, esegui <code>a = a * 2; a = a + 1;</code> e compila la tabella dello stato dopo ogni istruzione. Poi ripeti con <code>a = 0</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 3</code> → <code>a = 7</code></div>
@@ -341,7 +341,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
-<div class="ex" id="ex-01.1.1" data-id="01.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>L'assegnamento copia</div>
+<div class="ex" id="ex-01.1.1" data-id="01.1.1" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>L'assegnamento copia</div>
 <p>Partendo dallo stato <code>a = 4, b = 1</code>, esegui <code>b = a; a = 9;</code> e scrivi i valori finali di a e b. Poi spiega perché il secondo assegnamento non cambia b.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 0, b = 0</code> → <code>a = 9, b = 0</code></div>
@@ -351,7 +351,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>Lo stato finale è <code>a = 9, b = 4</code>. Il primo assegnamento legge il valore che a contiene in quel momento, 4, e ne scrive una copia nella scatola b; il valore precedente di b, 1, è perso. Il secondo scrive 9 nella scatola a e non tocca b: le due scatole sono indipendenti, e b non "ricorda" di aver ricevuto il valore da a. Il valore iniziale di b non influisce sul risultato, come mostrano i casi di prova.</p></details>
 </div>
 
-<div class="ex" id="ex-01.1.2" data-id="01.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>La stessa variabile a destra e a sinistra</div>
+<div class="ex" id="ex-01.1.2" data-id="01.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>La stessa variabile a destra e a sinistra</div>
 <p>Partendo da <code>x = 3</code>, esegui <code>x = x * 2; x = x + 1;</code> e scrivi il valore di x dopo ciascuno dei due assegnamenti.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>x = 0</code> → <code>x = 1</code></div>
@@ -361,7 +361,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>Dopo il primo assegnamento x vale 6, dopo il secondo 7. In <code>x = x * 2</code> la x di destra indica il valore attuale (3): la macchina calcola 3 · 2 = 6 e solo allora scrive 6 nella scatola x. Il secondo assegnamento parte quindi da 6, non da 3. In generale la sequenza trasforma x nel numero 2x + 1.</p></details>
 </div>
 
-<div class="ex" id="ex-01.1.3" data-id="01.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>La tabella degli stati</div>
+<div class="ex" id="ex-01.1.3" data-id="01.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>La tabella degli stati</div>
 <p>Partendo da <code>a = 2, b = 5</code>, esegui <code>a = a + b; b = a - 1; a = a * b;</code> e compila una tabella con una riga per ogni istruzione e una colonna per ogni variabile, che mostri lo stato dopo l'istruzione.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a = 0, b = 0</code> → <code>a = 0, b = -1</code></div>
@@ -377,7 +377,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <p>Nella seconda riga b vale 6 e non 1, perché a è già diventata 7: chi usasse il valore iniziale di a commetterebbe l'errore più comune nel tracciamento.</p></details>
 </div>
 
-<div class="ex" id="ex-01.1.4" data-id="01.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Valori indeterminati</div>
+<div class="ex" id="ex-01.1.4" data-id="01.1.4" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Valori indeterminati</div>
 <p>Si esegue <code>int a, b, c; a = 4; c = a + b; b = 2; a = c - b;</code>. Per ciascuna delle tre variabili, alla fine, di' se il suo valore è determinato e, se sì, quale. Indica l'istruzione in cui nasce il problema.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>int x; x = 5; x = x + 1;</code> → <code>x = 6</code></div>
@@ -387,7 +387,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>Alla fine b = 2 è determinato, mentre a e c sono indeterminati. Il problema nasce in <code>c = a + b;</code>: in quel momento b non ha ancora ricevuto un valore e contiene ciò che si trovava in quella memoria, quindi la somma è imprevedibile. L'assegnamento successivo <code>b = 2</code> non ripara nulla, perché c è già stata calcolata, e <code>a = c - b</code> propaga il valore imprevedibile ad a. L'ordine delle istruzioni conta: lo stesso <code>b = 2</code> scritto prima della somma avrebbe reso tutto determinato.</p></details>
 </div>
 
-<div class="ex" id="ex-01.1.5" data-id="01.1.5" data-g="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.5</span>Lo scambio</div>
+<div class="ex" id="ex-01.1.5" data-id="01.1.5" data-g="1" data-carta="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.5</span>Lo scambio</div>
 <p>Scrivi tre assegnamenti che scambiano i valori di p e q usando una variabile ausiliaria t, e tracciali partendo da <code>p = 8, q = 3</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>p = 1, q = 2</code> → <code>p = 2, q = 1</code></div>
@@ -399,7 +399,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 <h3 class="step">Gradino 2 · combinare</h3>
 
-<div class="ex" id="ex-01.2.1" data-id="01.2.1" data-g="2" data-usa="01.1.5" data-schemi="scambio"><div class="et"><span>2.1</span>Rotazione di tre variabili</div>
+<div class="ex" id="ex-01.2.1" data-id="01.2.1" data-g="2" data-carta="1" data-usa="01.1.5" data-schemi="scambio"><div class="et"><span>2.1</span>Rotazione di tre variabili</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Scrivi una sequenza di assegnamenti, con una sola variabile ausiliaria t, che porta i valori di a, b, c "a sinistra di un posto": a riceve il valore di b, b quello di c, c quello di a. Per esempio, da <code>a = 1, b = 2, c = 3</code> si deve arrivare a <code>a = 2, b = 3, c = 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -410,7 +410,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>La sequenza è <code>t = a; a = b; b = c; c = t;</code>. È lo schema dello scambio di 1.5 allungato: si salva il primo valore che verrà distrutto (quello di a), poi ogni variabile riceve il valore della successiva, che in quel momento non è ancora stato sovrascritto, e l'ultima riceve il valore salvato. L'ordine dei due assegnamenti centrali non si può invertire: scrivendo prima <code>b = c</code> e poi <code>a = b</code>, a riceverebbe il nuovo b, cioè c.</p></details>
 </div>
 
-<div class="ex" id="ex-01.2.2" data-id="01.2.2" data-g="2" data-usa="01.1.3,01.1.5" data-schemi="scambio"><div class="et"><span>2.2</span>Lo scambio sbagliato</div>
+<div class="ex" id="ex-01.2.2" data-id="01.2.2" data-g="2" data-carta="1" data-usa="01.1.3,01.1.5" data-schemi="scambio"><div class="et"><span>2.2</span>Lo scambio sbagliato</div>
 <p class="uses">Parte da: 1.3, 1.5</p>
 <p>Uno studente scrive <code>t = a; a = b; b = a;</code> per scambiare a e b. Traccia la sequenza con una tabella degli stati partendo da <code>a = 3, b = 8</code>, spiega dove sta l'errore e correggi la sequenza. I casi di prova riportano gli stati finali prodotti dalla sequenza sbagliata.</p>
 <div class="prova"><b>Prova con</b>
@@ -427,7 +427,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <p>Alla fine a e b valgono entrambe 8. Il valore 3 era stato salvato correttamente in t, ma l'ultimo assegnamento legge a, che dalla seconda riga contiene già il nuovo valore. La correzione è <code>b = t;</code>, come in 1.5. Il secondo caso di prova mostra perché verificare solo con valori uguali non basta: la sequenza sbagliata sembra funzionare.</p></details>
 </div>
 
-<div class="ex" id="ex-01.2.3" data-id="01.2.3" data-g="2" data-usa="01.1.2" data-schemi=""><div class="et"><span>2.3</span>Potenza ottava</div>
+<div class="ex" id="ex-01.2.3" data-id="01.2.3" data-g="2" data-carta="1" data-usa="01.1.2" data-schemi=""><div class="et"><span>2.3</span>Potenza ottava</div>
 <p class="uses">Parte da: 1.2</p>
 <p>Usando solo la variabile x, scrivi tre assegnamenti che, partendo da un valore qualsiasi di x, lasciano in x la sua potenza ottava. Traccia la sequenza partendo da <code>x = 3</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -439,7 +439,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>La sequenza è <code>x = x * x; x = x * x; x = x * x;</code>. Per la regola di 1.2 ogni assegnamento usa il valore corrente di x, quindi eleva al quadrato il risultato del precedente: dopo il primo x contiene x², dopo il secondo (x²)² = x⁴, dopo il terzo (x⁴)² = x⁸. Partendo da 3 gli stati sono 9, 81, 6561. Bastano tre moltiplicazioni invece delle sette di <code>x * x * x * x * x * x * x * x</code>.</p></details>
 </div>
 
-<div class="ex" id="ex-01.2.4" data-id="01.2.4" data-g="2" data-usa="01.1.3,01.1.5" data-schemi=""><div class="et"><span>2.4</span>Scambio senza ausiliaria</div>
+<div class="ex" id="ex-01.2.4" data-id="01.2.4" data-g="2" data-carta="1" data-usa="01.1.3,01.1.5" data-schemi=""><div class="et"><span>2.4</span>Scambio senza ausiliaria</div>
 <p class="uses">Parte da: 1.3, 1.5</p>
 <p>Partendo da <code>x = 5, y = 2</code>, esegui <code>x = x + y; y = x - y; x = x - y;</code> con una tabella degli stati. Che cosa fa la sequenza? Dimostra che lo fa per qualunque coppia di valori iniziali, purché le somme non superino i limiti degli <code>int</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -452,7 +452,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 <h3 class="step">Gradino 3 · ragionare</h3>
 
-<div class="ex" id="ex-01.3.1" data-id="01.3.1" data-g="3" data-usa="01.1.5,01.2.1" data-schemi="scambio"><div class="et"><span>3.1</span>Invertire quattro variabili</div>
+<div class="ex" id="ex-01.3.1" data-id="01.3.1" data-g="3" data-carta="1" data-usa="01.1.5,01.2.1" data-schemi="scambio"><div class="et"><span>3.1</span>Invertire quattro variabili</div>
 <p class="uses">Parte da: 1.5, 2.1</p>
 <p>Con una sola variabile ausiliaria t, scrivi la sequenza più corta possibile che inverte l'ordine dei valori di a, b, c, d: a riceve il valore di d, b quello di c, c quello di b, d quello di a. Per esempio, da <code>a = 1, b = 2, c = 3, d = 4</code> si arriva a <code>a = 4, b = 3, c = 2, d = 1</code>. Quanti assegnamenti servono?</p>
 <div class="prova"><b>Prova con</b>
@@ -464,7 +464,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <details><summary>Soluzione</summary><p>Seguendo i valori si vede che a e d si scambiano tra loro, e così b e c: non c'è un giro unico come in 2.1, ma due scambi indipendenti. Ciascuno si fa con lo schema di 1.5, riusando la stessa t: <code>t = a; a = d; d = t; t = b; b = c; c = t;</code>, sei assegnamenti. Non se ne possono usare meno: in ogni scambio entrambe le variabili cambiano, quindi ricevono un assegnamento ciascuna, e il primo dei due distrugge un valore che deve prima essere salvato in t con un assegnamento in più; i due scambi non condividono variabili, quindi costano tre assegnamenti l'uno.</p></details>
 </div>
 
-<div class="ex" id="ex-01.3.2" data-id="01.3.2" data-g="3" data-usa="01.1.2,01.2.3" data-schemi=""><div class="et"><span>3.2</span>Potenza settima con quattro moltiplicazioni</div>
+<div class="ex" id="ex-01.3.2" data-id="01.3.2" data-g="3" data-carta="1" data-usa="01.1.2,01.2.3" data-schemi=""><div class="et"><span>3.2</span>Potenza settima con quattro moltiplicazioni</div>
 <p class="uses">Parte da: 1.2, 2.3</p>
 <p>Senza modificare a, scrivi al più quattro assegnamenti, ciascuno con una sola moltiplicazione, che lasciano in y il valore di a<sup>7</sup>. Traccia la sequenza partendo da <code>a = 3</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -478,7 +478,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" id="ex-01.F.1" data-id="01.F.1" data-g="F" data-usa="01.1.3,01.1.5,01.2.1,01.3.1" data-schemi="scambio"><div class="et"><span>F</span>Rotazione di quattro variabili, e perché serve l'ausiliaria</div>
+<div class="ex final" id="ex-01.F.1" data-id="01.F.1" data-g="F" data-carta="1" data-usa="01.1.3,01.1.5,01.2.1,01.3.1" data-schemi="scambio"><div class="et"><span>F</span>Rotazione di quattro variabili, e perché serve l'ausiliaria</div>
 <p class="uses">Si costruisce con: 1.3, 1.5, 2.1, 3.1</p>
 <p>Prima parte. Con una sola variabile ausiliaria t, scrivi una sequenza che porta i valori di a, b, c, d "a destra di un posto": b riceve il valore di a, c quello di b, d quello di c, a quello di d. Compila la tabella degli stati partendo da <code>a = 1, b = 2, c = 3, d = 4</code>; alla fine deve valere <code>a = 4, b = 1, c = 2, d = 3</code>.</p>
 <p>Seconda parte. Si considerino solo assegnamenti di copia, della forma <code>x = y;</code> tra due variabili (niente somme come in 2.4). Dimostra che, se i quattro valori iniziali sono tutti diversi, nessuna sequenza di copie che usa soltanto a, b, c, d può produrre la rotazione.</p>
@@ -1043,7 +1043,7 @@ media: 8.000000</pre>
 <p class="ladder">Il gradino 0 prende un comando per volta: controllare il compilatore, compilare, eseguire, ricompilare, leggere un messaggio. Da "far girare un programma" a "trovare da soli gli errori di un programma che sembra funzionare".</p>
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" id="ex-02b.0.1" data-id="02b.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il compilatore c'è?</div>
+<div class="ex" id="ex-02b.0.1" data-id="02b.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il compilatore c'è?</div>
 <p>Apri il terminale e scrivi <code>gcc --version</code>. Se il compilatore è installato, il comando stampa il suo nome e la sua versione; se non lo è, stampa un messaggio come <code>command not found</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>gcc --version</code> → <code>il nome e la versione del compilatore, su una o più righe</code></div>
@@ -1052,7 +1052,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Il numero di versione dipende dal computer, quindi non è un valore da confrontare: conta solo che il comando risponda con il nome del compilatore. Se risponde <code>command not found</code>, il compilatore non è installato o non è nel percorso dei comandi: vedi il paragrafo &laquo;Dove trovare un compilatore&raquo;. Su macOS la risposta può contenere il nome <code>Apple clang</code>, che accetta le stesse opzioni.</p></details>
 </div>
 
-<div class="ex" id="ex-02b.0.2" data-id="02b.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Compilare</div>
+<div class="ex" id="ex-02b.0.2" data-id="02b.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Compilare</div>
 <p>Nella cartella in cui hai salvato <code>ciao.c</code> esegui <code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code>. Controlla che il comando non stampi nulla e che nella cartella compaia il nuovo file <code>ciao</code> (<code>ciao.exe</code> su Windows). Per vedere i file della cartella scrivi <code>ls</code> (<code>dir</code> su Windows).</p>
 <div class="prova"><b>Prova con</b>
 <div><code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code> → <code>nessun messaggio</code></div>
@@ -1061,7 +1061,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Un compilatore silenzioso significa che la traduzione è riuscita, senza errori e senza avvisi. Il file dopo <code>-o</code> è il nome dell'eseguibile che il compilatore crea; l'ultimo nome, <code>ciao.c</code>, è il file di testo da tradurre. I due file sono distinti: il primo non esisteva prima del comando.</p></details>
 </div>
 
-<div class="ex" id="ex-02b.0.3" data-id="02b.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Eseguire</div>
+<div class="ex" id="ex-02b.0.3" data-id="02b.0.3" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Eseguire</div>
 <p>Lancia l'eseguibile <code>ciao</code> con <code>./ciao</code> (<code>ciao.exe</code> su Windows). Il programma non legge nulla dalla tastiera.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>./ciao</code> → <code>Ciao, C89!</code></div>
@@ -1069,7 +1069,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Si lancia l'eseguibile, non il file <code>.c</code>: il testo del programma da solo non si può eseguire. Il prefisso <code>./</code> dice al terminale di cercare il comando nella cartella corrente. L'uscita è esattamente il testo della <code>printf</code>, e l'<code>\n</code> finale fa andare a capo il cursore.</p></details>
 </div>
 
-<div class="ex" id="ex-02b.0.4" data-id="02b.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Modificare senza ricompilare</div>
+<div class="ex" id="ex-02b.0.4" data-id="02b.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Modificare senza ricompilare</div>
 <p>Supponi di aver già compilato <code>ciao.c</code> nell'eseguibile <code>ciao</code>. Nel file <code>ciao.c</code> cambia il testo della <code>printf</code> in <code>Salve</code> (lascia <code>\n</code> in fondo), salva il file e lancia di nuovo <code>./ciao</code> senza ricompilare. Che cosa stampa? Poi ricompila, rilancia, e confronta.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>./ciao (dopo la modifica, senza ricompilare)</code> → <code>Ciao, C89!</code></div>
@@ -1078,7 +1078,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Il file <code>.c</code> e l'eseguibile sono due file separati: l'eseguibile contiene la traduzione fatta al momento della compilazione, e modificare il testo non la cambia. Solo ricompilando si produce un nuovo eseguibile che contiene <code>Salve</code>. Se un programma modificato si comporta come prima, la prima cosa da controllare è di avere ricompilato.</p></details>
 </div>
 
-<div class="ex" id="ex-02b.0.5" data-id="02b.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>In quale riga cercare l'errore</div>
+<div class="ex" id="ex-02b.0.5" data-id="02b.0.5" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.5</span>In quale riga cercare l'errore</div>
 <p>Hai tolto il <code>;</code> in fondo alla <code>printf</code> di <code>ciao.c</code>, che ha il <code>#include</code> alla riga 1, <code>int main()</code> alla 2, la graffa alla 3, la <code>printf</code> alla 4 e <code>return 0;</code> alla 5. Il compilatore stampa <code>ciao.c:5:4: error: expected ';' before 'return'</code>. In quale riga del file devi guardare per correggere l'errore?</p>
 <div class="prova"><b>Prova con</b>
 <div><code>ciao.c:5:4: error: expected ';' before 'return'</code> → <code>riga 4</code></div>
@@ -1086,7 +1086,7 @@ media: 8.000000</pre>
 </div>
 <details><summary>Soluzione</summary><p>Il messaggio ha la forma <code>file:riga:colonna: tipo: descrizione</code>, ma la riga indicata è quella in cui il compilatore se ne accorge, non quella in cui l'errore è stato scritto. Qui si accorge alla riga 5, perché la parola <code>return</code> non può continuare l'istruzione precedente; il <code>;</code> manca alla fine della riga 4. Lo stesso vale per <code>errore.c</code>: la riga 5 è segnalata, il <code>;</code> manca alla 4. La regola pratica è guardare la riga segnalata e quella prima.</p></details></div>
 
-<div class="ex" id="ex-02b.0.6" data-id="02b.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Errore o avviso</div>
+<div class="ex" id="ex-02b.0.6" data-id="02b.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Errore o avviso</div>
 <p>Dei due file <code>errore.c</code> e <code>avvisi.c</code> della lezione, uno produce un messaggio <code>error</code> e l'altro un messaggio <code>warning</code>. Prova a compilarli e controlla in quale dei due casi il file eseguibile viene creato.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>gcc … errore.c</code> → <code>error: l'eseguibile non viene creato</code></div>
@@ -1096,20 +1096,20 @@ media: 8.000000</pre>
 </div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex" id="ex-02b.1.1" data-id="02b.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Il primo programma</div><p>Scrivi <code>ciao.c</code> come sopra, compilalo con le tre opzioni ed eseguilo.</p>
+<div class="ex" id="ex-02b.1.1" data-id="02b.1.1" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Il primo programma</div><p>Scrivi <code>ciao.c</code> come sopra, compilalo con le tre opzioni ed eseguilo.</p>
 <div class="prova"><b>Prova con</b><div>nessun input → <code>Ciao, C89!</code></div></div>
 <details><summary>Soluzione</summary><p>Se il comando <code>gcc</code> non viene trovato, il compilatore non è installato o non è nel percorso dei comandi: rivedi il paragrafo "Dove trovare un compilatore". Se l'output è diverso, controlla la stringa: <code>\n</code> va a capo e non viene stampato.</p></details></div>
-<div class="ex" id="ex-02b.1.2" data-id="02b.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Provocare un errore</div><p>In <code>ciao.c</code> togli il <code>;</code> dopo la <code>printf</code> e ricompila. A quale riga è segnalato l'errore? Rimettilo, poi scrivi <code>print</code> al posto di <code>printf</code>: che cosa cambia nel messaggio?</p>
+<div class="ex" id="ex-02b.1.2" data-id="02b.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Provocare un errore</div><p>In <code>ciao.c</code> togli il <code>;</code> dopo la <code>printf</code> e ricompila. A quale riga è segnalato l'errore? Rimettilo, poi scrivi <code>print</code> al posto di <code>printf</code>: che cosa cambia nel messaggio?</p>
 <details><summary>Soluzione</summary><p>Senza <code>;</code> gcc scrive <code>expected ';' before 'return'</code>: si accorge dell'errore solo quando incontra il <code>return</code>, cioè la prima parola che non può continuare l'istruzione precedente. A seconda della versione indica la fine della riga della <code>printf</code> o la riga del <code>return</code>. Con <code>print</code> il compilatore avvisa che la funzione non è dichiarata e poi il <em>linker</em> fallisce perché non trova nessuna funzione con quel nome: è un errore di nome, non di sintassi.</p></details></div>
-<div class="ex" id="ex-02b.1.3" data-id="02b.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Leggere un avviso</div><p>Compila <code>avvisi.c</code> e correggilo finché il compilatore non dà più avvisi. Il programma deve leggere un intero e stamparne il doppio.</p>
+<div class="ex" id="ex-02b.1.3" data-id="02b.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Leggere un avviso</div><p>Compila <code>avvisi.c</code> e correggilo finché il compilatore non dà più avvisi. Il programma deve leggere un intero e stamparne il doppio.</p>
 <div class="prova"><b>Prova con</b><div><code>21</code> → <code>doppio: 42</code></div><div><code>-4</code> → <code>doppio: -8</code></div></div>
 <details><summary>Soluzione</summary><p>Due correzioni: <code>scanf("%d", &amp;n);</code> e <code>printf("doppio: %d\n", n * 2);</code>. Senza la <code>&amp;</code>, scanf scrive all'indirizzo indicato dal valore casuale di n: il programma può bloccarsi o, peggio, sembrare funzionare. Con <code>%f</code> la printf interpreta i bit di un intero come se fossero un reale e stampa un numero senza senso.</p></details></div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex" id="ex-02b.2.1" data-id="02b.2.1" data-g="2" data-usa="02b.1.1" data-schemi=""><div class="et"><span>2.1</span>Input da file</div><p class="uses">Parte da: 1.1</p><p>Crea, nella cartella del programma, il file <code>dati.txt</code> con il contenuto <code>8 8 9</code>. Compila la versione di <code>bug.c</code> senza avvisi (con <code>&amp;c</code> e <code>%f</code>) e lanciala con <code>./bug &lt; dati.txt</code>. Poi cambia il file in <code>6 6 6</code> e rilancia senza toccare il programma.</p>
+<div class="ex" id="ex-02b.2.1" data-id="02b.2.1" data-g="2" data-carta="1" data-usa="02b.1.1" data-schemi=""><div class="et"><span>2.1</span>Input da file</div><p class="uses">Parte da: 1.1</p><p>Crea, nella cartella del programma, il file <code>dati.txt</code> con il contenuto <code>8 8 9</code>. Compila la versione di <code>bug.c</code> senza avvisi (con <code>&amp;c</code> e <code>%f</code>) e lanciala con <code>./bug &lt; dati.txt</code>. Poi cambia il file in <code>6 6 6</code> e rilancia senza toccare il programma.</p>
 <div class="prova"><b>Prova con</b><div><code>8 8 9</code> → <code>media: 8.000000</code> (sbagliato: lo correggerai nel problema finale)</div><div><code>6 6 6</code> → <code>media: 6.000000</code></div></div>
 <details><summary>Soluzione</summary><p>Il secondo caso dà il risultato giusto per caso: 18 è divisibile per 3, quindi la divisione intera non perde nulla. Un solo test che passa non dimostra niente; servono casi scelti per mettere in difficoltà il programma, come una somma non divisibile per 3.</p></details></div>
-<div class="ex" id="ex-02b.2.2" data-id="02b.2.2" data-g="2" data-usa="02b.2.1" data-schemi=""><div class="et"><span>2.2</span>La printf di controllo</div><p class="uses">Parte da: 2.1</p><p>Aggiungi la riga di debug mostrata sopra e rilancia con <code>8 8 9</code>. Prima di eseguire, scrivi su carta quanto ti aspetti che valgano <code>somma</code> e <code>somma/3</code>; poi confronta.</p>
+<div class="ex" id="ex-02b.2.2" data-id="02b.2.2" data-g="2" data-carta="1" data-usa="02b.2.1" data-schemi=""><div class="et"><span>2.2</span>La printf di controllo</div><p class="uses">Parte da: 2.1</p><p>Aggiungi la riga di debug mostrata sopra e rilancia con <code>8 8 9</code>. Prima di eseguire, scrivi su carta quanto ti aspetti che valgano <code>somma</code> e <code>somma/3</code>; poi confronta.</p>
 <div class="prova"><b>Prova con</b><div><code>8 8 9</code> → <code>[debug] somma=25 somma/3=8</code> e poi <code>media: 8.000000</code></div></div>
 <details><summary>Soluzione</summary><p>Ci si aspetta somma = 25 e una media di 8,33…: la riga di debug mostra che il valore si perde già nell'espressione <code>somma / 3</code>, prima dell'assegnamento a <code>media</code>.</p></details></div>
 
@@ -1210,7 +1210,7 @@ media: 8.000000</pre>
 
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" id="ex-03.0.1" data-id="03.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Le potenze di 2</div>
+<div class="ex" id="ex-03.0.1" data-id="03.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Le potenze di 2</div>
 <p>Compila la tabella delle potenze di 2, da 2<sup>0</sup> a 2<sup>8</sup>, partendo da 2<sup>0</sup> = 1 e raddoppiando a ogni passo. Per esempio, 2<sup>3</sup> = 8.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2<sup>5</sup></code> → <code>32</code></div>
@@ -1220,7 +1220,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Ogni potenza è il doppio della precedente, perché 2<sup>k+1</sup> = 2 · 2<sup>k</sup>. </p><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>2<sup>k</sup></td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td></tr></table><p>Sono i pesi delle posizioni in base 2, e 2<sup>8</sup> = 256 è il numero di configurazioni di 8 bit.</p></details>
 </div>
 
-<div class="ex" id="ex-03.0.2" data-id="03.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un solo bit a 1</div>
+<div class="ex" id="ex-03.0.2" data-id="03.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un solo bit a 1</div>
 <p>Scrivi il valore decimale dei numeri a 4 bit che hanno un solo bit uguale a 1: <code>0001</code>, <code>0010</code>, <code>0100</code>, <code>1000</code>. Per esempio, in <code>0100</code> l'1 sta nella posizione che pesa 4, quindi il numero vale 4.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>0001</code> → <code>1</code></div>
@@ -1231,7 +1231,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Le posizioni, da destra a sinistra, pesano 1, 2, 4, 8. Un numero con un solo bit a 1 vale il peso di quella posizione: <code>0001</code> = 1, <code>0010</code> = 2, <code>0100</code> = 4, <code>1000</code> = 8. Con tutti i bit a 0 il numero vale 0.</p></details>
 </div>
 
-<div class="ex" id="ex-03.0.3" data-id="03.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Contare in binario</div>
+<div class="ex" id="ex-03.0.3" data-id="03.0.3" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Contare in binario</div>
 <p>Scrivi in binario, su 4 bit, i numeri da 0 a 8, contando come sul contachilometri: quando una posizione ha usato i suoi due simboli, torna a 0 e si aggiunge 1 a sinistra. Per esempio, dopo <code>0011</code> viene <code>0100</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>5</code> → <code>0101</code></div>
@@ -1241,7 +1241,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>0 = <code>0000</code>, 1 = <code>0001</code>, 2 = <code>0010</code>, 3 = <code>0011</code>, 4 = <code>0100</code>, 5 = <code>0101</code>, 6 = <code>0110</code>, 7 = <code>0111</code>, 8 = <code>1000</code>. Da 3 a 4 le due posizioni più a destra erano piene (1 e 1): tornano a 0 e il riporto accende la posizione che pesa 4. Da 7 a 8 il riporto attraversa tre posizioni.</p></details>
 </div>
 
-<div class="ex" id="ex-03.0.4" data-id="03.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Raddoppiare spostando i bit</div>
+<div class="ex" id="ex-03.0.4" data-id="03.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Raddoppiare spostando i bit</div>
 <p>Scrivi in binario il doppio dei numeri <code>101</code>, <code>1</code> e <code>0</code>, senza passare dal decimale: aggiungi uno <code>0</code> a destra. Per esempio, il doppio di <code>11</code> (che vale 3) è <code>110</code> (che vale 6).</p>
 <div class="prova"><b>Prova con</b>
 <div><code>101</code> → <code>1010</code></div>
@@ -1251,7 +1251,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>In base 2 ogni posizione pesa il doppio di quella alla sua destra, quindi spostare tutte le cifre di un posto a sinistra raddoppia il numero, proprio come aggiungere uno zero in decimale moltiplica per 10. <code>101</code> vale 5 e <code>1010</code> vale 10. Il doppio di 0 è 0, anche se scritto con uno zero in più: <code>00</code>.</p></details>
 </div>
 
-<div class="ex" id="ex-03.0.5" data-id="03.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Una cifra esadecimale</div>
+<div class="ex" id="ex-03.0.5" data-id="03.0.5" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Una cifra esadecimale</div>
 <p>Scrivi su 4 bit le cifre esadecimali <code>5</code>, <code>A</code>, <code>F</code> e <code>0</code>. Per esempio, <code>3</code> è <code>0011</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>5</code> → <code>0101</code></div>
@@ -1262,7 +1262,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Una cifra esadecimale corrisponde esattamente a 4 bit. <code>5</code> = 4 + 1 = <code>0101</code>. <code>A</code> vale 10 = 8 + 2 = <code>1010</code>. <code>F</code> vale 15 = 8 + 4 + 2 + 1 = <code>1111</code>, il massimo con 4 bit. <code>0</code> è <code>0000</code>.</p></details>
 </div>
 
-<div class="ex" id="ex-03.0.6" data-id="03.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il codice di un carattere</div>
+<div class="ex" id="ex-03.0.6" data-id="03.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il codice di un carattere</div>
 <p>Sapendo che <code>'0'</code> ha codice 48, <code>'A'</code> ha codice 65 e <code>'a'</code> ha codice 97, e che cifre e lettere hanno codici consecutivi, scrivi il codice di <code>'7'</code>, <code>'C'</code> e <code>'b'</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>'0'</code> → <code>48</code></div>
@@ -1275,7 +1275,7 @@ media: 8.000000</pre>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
-<div class="ex" id="ex-03.1.1" data-id="03.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Da binario a decimale</div>
+<div class="ex" id="ex-03.1.1" data-id="03.1.1" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Da binario a decimale</div>
 <p>Converti in decimale i numeri naturali scritti in binario <code>1011</code>, <code>110010</code> e <code>10101010</code>. Per esempio, <code>1101</code> vale 8 + 4 + 1 = 13.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>1</code> → <code>1</code></div>
@@ -1285,7 +1285,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Partendo da destra le posizioni valgono 1, 2, 4, 8, 16, 32, 64, 128, e il numero è la somma dei pesi delle posizioni che contengono 1. <code>1011</code> = 8 + 2 + 1 = 11. <code>110010</code> = 32 + 16 + 2 = 50. <code>10101010</code> = 128 + 32 + 8 + 2 = 170. Il terzo caso di prova è il massimo su 8 bit: 128 + 64 + … + 1 = 255 = 2<sup>8</sup> − 1.</p></details>
 </div>
 
-<div class="ex" id="ex-03.1.2" data-id="03.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Da decimale a binario</div>
+<div class="ex" id="ex-03.1.2" data-id="03.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Da decimale a binario</div>
 <p>Con il metodo delle divisioni successive per 2, scrivi su 8 bit i naturali 45, 100 e 200. Per esempio, 13 dà i resti 1, 0, 1, 1, che letti al contrario formano <code>1101</code>, su 8 bit <code>00001101</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>0</code> → <code>00000000</code></div>
@@ -1298,7 +1298,7 @@ media: 8.000000</pre>
 <p>45 = <code>00101101</code>. Allo stesso modo 100 dà i resti 0, 0, 1, 0, 0, 1, 1, cioè <code>01100100</code>, e 200 dà 0, 0, 0, 1, 0, 0, 1, 1, cioè <code>11001000</code>. Si osservi che 200 = 2 · 100: il suo codice è quello di 100 spostato di un posto a sinistra. Per controllo, 32 + 8 + 4 + 1 = 45, 64 + 32 + 4 = 100, 128 + 64 + 8 = 200.</p></details>
 </div>
 
-<div class="ex" id="ex-03.1.3" data-id="03.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Binario ed esadecimale</div>
+<div class="ex" id="ex-03.1.3" data-id="03.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Binario ed esadecimale</div>
 <p>Scrivi in esadecimale <code>10011100</code> e <code>11110000</code>; scrivi in binario su 8 bit gli esadecimali <code>2D</code> e <code>A7</code>. Ricorda che le cifre esadecimali da 10 a 15 sono A, B, C, D, E, F.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>00000000</code> → <code>00</code></div>
@@ -1308,7 +1308,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Poiché 16 = 2<sup>4</sup>, ogni cifra esadecimale corrisponde a un gruppo di 4 bit, e si traduce un gruppo alla volta partendo da destra. <code>1001 1100</code>: 1001 = 9, 1100 = 12 = C, quindi <code>9C</code>. <code>1111 0000</code> = <code>F0</code>. Nel verso opposto, 2 = <code>0010</code> e D = 13 = <code>1101</code>, quindi <code>2D</code> = <code>00101101</code> (è il 45 di 1.2); A = 10 = <code>1010</code> e 7 = <code>0111</code>, quindi <code>A7</code> = <code>10100111</code>.</p></details>
 </div>
 
-<div class="ex" id="ex-03.1.4" data-id="03.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Leggere il complemento a 2</div>
+<div class="ex" id="ex-03.1.4" data-id="03.1.4" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Leggere il complemento a 2</div>
 <p>Le seguenti configurazioni di 8 bit rappresentano interi in complemento a 2. Scrivi il valore di <code>11110000</code>, <code>10000001</code>, <code>00010010</code>, <code>11001110</code>. Per esempio, <code>11011011</code> vale −128 + 64 + 16 + 8 + 2 + 1 = −37.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>11111111</code> → <code>-1</code></div>
@@ -1318,7 +1318,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Se il primo bit è 0 il numero si legge come un naturale. Se è 1, il primo bit pesa −128 e gli altri il loro peso normale, che equivale a leggere la configurazione come naturale e sottrarre 256. <code>11110000</code> = −128 + 64 + 32 + 16 = −16 (oppure 240 − 256). <code>10000001</code> = −128 + 1 = −127. <code>00010010</code> = 16 + 2 = 18, positivo. <code>11001110</code> = −128 + 64 + 8 + 4 + 2 = −50 (oppure 206 − 256).</p></details>
 </div>
 
-<div class="ex" id="ex-03.1.5" data-id="03.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>I codici dei caratteri</div>
+<div class="ex" id="ex-03.1.5" data-id="03.1.5" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>I codici dei caratteri</div>
 <p>Sapendo che in ASCII <code>'0'</code> vale 48, <code>'A'</code> vale 65 e <code>'a'</code> vale 97, e che cifre, maiuscole e minuscole hanno codici consecutivi, scrivi i codici di <code>'7'</code>, <code>'G'</code> e <code>'z'</code>, e il carattere di codice 100.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>'9'</code> → <code>57</code></div>
@@ -1330,7 +1330,7 @@ media: 8.000000</pre>
 
 <h3 class="step">Gradino 2 · combinare</h3>
 
-<div class="ex" id="ex-03.2.1" data-id="03.2.1" data-g="2" data-usa="03.1.2,03.1.4" data-schemi=""><div class="et"><span>2.1</span>Scrivere i negativi</div>
+<div class="ex" id="ex-03.2.1" data-id="03.2.1" data-g="2" data-carta="1" data-usa="03.1.2,03.1.4" data-schemi=""><div class="et"><span>2.1</span>Scrivere i negativi</div>
 <p class="uses">Parte da: 1.2, 1.4</p>
 <p>Scrivi in complemento a 2 su 8 bit i numeri −5, −64, −100 e −128, e verifica ciascun risultato rileggendolo come in 1.4. Per esempio, −37 si scrive <code>11011011</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -1341,7 +1341,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Per un negativo −x si scrive in binario il naturale 256 − x con il metodo di 1.2; in alternativa si scrive x, si invertono tutti i bit e si somma 1, ed è lo stesso numero perché l'inverso di x vale 255 − x. Per −5: 5 = <code>00000101</code>, inverso <code>11111010</code>, più 1: <code>11111011</code> (= 251 = 256 − 5). Per −64: 256 − 64 = 192 = <code>11000000</code>. Per −100: 256 − 100 = 156 = <code>10011100</code>. Per −128: 256 − 128 = 128 = <code>10000000</code>. Rileggendo con il peso −128 del primo bit: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5, −128 + 64 = −64, −128 + 16 + 8 + 4 = −100, −128.</p></details>
 </div>
 
-<div class="ex" id="ex-03.2.2" data-id="03.2.2" data-g="2" data-usa="03.1.1,03.1.2" data-schemi=""><div class="et"><span>2.2</span>Somma di naturali e riporto perso</div>
+<div class="ex" id="ex-03.2.2" data-id="03.2.2" data-g="2" data-carta="1" data-usa="03.1.1,03.1.2" data-schemi=""><div class="et"><span>2.2</span>Somma di naturali e riporto perso</div>
 <p class="uses">Parte da: 1.1, 1.2</p>
 <p>Su 8 bit senza segno, somma colonna per colonna 45 + 100 e 200 + 100, usando le codifiche trovate in 1.2. Per ciascuna somma scrivi gli 8 bit del risultato, il loro valore e se il risultato è corretto.</p>
 <div class="prova"><b>Prova con</b>
@@ -1352,7 +1352,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Si somma come in decimale, da destra: 1 + 1 fa 0 con riporto 1, e 1 + 1 + 1 fa 1 con riporto 1. <code>00101101 + 01100100</code> = <code>10010001</code> = 128 + 16 + 1 = 145, corretto perché 145 ≤ 255. <code>11001000 + 01100100</code> darebbe <code>1 00101100</code>, nove bit: il riporto finale non ha posto e si perde, e restano <code>00101100</code> = 44. Il risultato vero, 300, supera 255, e infatti 44 = 300 − 256. È l'overflow del contachilometri: senza segno si verifica esattamente quando c'è un riporto oltre l'ottavo bit.</p></details>
 </div>
 
-<div class="ex" id="ex-03.2.3" data-id="03.2.3" data-g="2" data-usa="03.1.1" data-schemi=""><div class="et"><span>2.3</span>Bit dopo la virgola</div>
+<div class="ex" id="ex-03.2.3" data-id="03.2.3" data-g="2" data-carta="1" data-usa="03.1.1" data-schemi=""><div class="et"><span>2.3</span>Bit dopo la virgola</div>
 <p class="uses">Parte da: 1.1</p>
 <p>Converti in decimale i numeri binari <code>0,101</code>, <code>101,11</code> e <code>0,0011</code>. Dopo la virgola le posizioni valgono 1/2, 1/4, 1/8, 1/16.</p>
 <div class="prova"><b>Prova con</b>
@@ -1363,7 +1363,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>È la lettura di 1.1 proseguita verso destra: ogni posizione vale la metà di quella alla sua sinistra. <code>0,101</code> = 1/2 + 1/8 = 0,625. <code>101,11</code> = 4 + 1 + 1/2 + 1/4 = 5,75. <code>0,0011</code> = 1/8 + 1/16 = 0,1875. Un controllo indipendente: <code>101,11</code> è <code>10111</code> = 23 con la virgola spostata di due posti, cioè 23 / 4 = 5,75.</p></details>
 </div>
 
-<div class="ex" id="ex-03.2.4" data-id="03.2.4" data-g="2" data-usa="03.1.2,03.1.5" data-schemi=""><div class="et"><span>2.4</span>Lettere e cifre in binario</div>
+<div class="ex" id="ex-03.2.4" data-id="03.2.4" data-g="2" data-carta="1" data-usa="03.1.2,03.1.5" data-schemi=""><div class="et"><span>2.4</span>Lettere e cifre in binario</div>
 <p class="uses">Parte da: 1.2, 1.5</p>
 <p>Scrivi su 8 bit i codici di <code>'M'</code>, <code>'m'</code> e <code>'7'</code>. Confronta i codici di <code>'M'</code> e <code>'m'</code>: quale bit cambia, e quanto pesa? Che cosa rappresentano gli ultimi 4 bit del codice di <code>'7'</code>?</p>
 <div class="prova"><b>Prova con</b>
@@ -1376,7 +1376,7 @@ media: 8.000000</pre>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
 
-<div class="ex" id="ex-03.3.1" data-id="03.3.1" data-g="3" data-usa="03.2.1,03.2.2" data-schemi=""><div class="et"><span>3.1</span>Riporto e overflow non sono la stessa cosa</div>
+<div class="ex" id="ex-03.3.1" data-id="03.3.1" data-g="3" data-carta="1" data-usa="03.2.1,03.2.2" data-schemi=""><div class="et"><span>3.1</span>Riporto e overflow non sono la stessa cosa</div>
 <p class="uses">Parte da: 2.1, 2.2</p>
 <p>Su 8 bit in complemento a 2, calcola colonna per colonna 100 + 50, (−100) + (−50) e (−100) + 50. Per ciascuna somma scrivi gli 8 bit del risultato, il valore che rappresentano, se c'è stato un riporto perso oltre l'ottavo bit e se c'è stato overflow, cioè se il risultato è sbagliato.</p>
 <div class="prova"><b>Prova con</b>
@@ -1392,7 +1392,7 @@ media: 8.000000</pre>
 <p>La regola corretta è quindi quella sui segni: c'è overflow se e solo se gli addendi hanno lo stesso segno e il risultato ha segno opposto. Il riporto perso, che per i naturali di 2.2 segnalava l'errore, in complemento a 2 non dice nulla: in <code>1 + (-1)</code> c'è riporto e il risultato è giusto, in <code>127 + 1</code> non c'è e il risultato è sbagliato.</p></details>
 </div>
 
-<div class="ex" id="ex-03.3.2" data-id="03.3.2" data-g="3" data-usa="03.2.3" data-schemi=""><div class="et"><span>3.2</span>Da frazione decimale a binario</div>
+<div class="ex" id="ex-03.3.2" data-id="03.3.2" data-g="3" data-carta="1" data-usa="03.2.3" data-schemi=""><div class="et"><span>3.2</span>Da frazione decimale a binario</div>
 <p class="uses">Parte da: 2.3</p>
 <p>Con il metodo delle moltiplicazioni successive per 2, converti in binario 0,8125, 6,375 e 0,1. Per 0,1 fermati quando ti accorgi che i bit si ripetono e spiega perché il procedimento non termina. Poi stabilisci, senza fare conversioni, quale tra 0,2, 0,375 e 0,6 si scrive in binario con un numero finito di bit.</p>
 <div class="prova"><b>Prova con</b>
@@ -1405,7 +1405,7 @@ media: 8.000000</pre>
 <p>Il procedimento termina quando una moltiplicazione dà parte frazionaria zero, e questo accade se e solo se la frazione, ridotta ai minimi termini, ha per denominatore una potenza di 2. 0,375 = 3/8 è finito (<code>0,011</code>); 0,2 = 1/5 e 0,6 = 3/5 hanno il fattore 5 al denominatore e sono periodici, quindi in un <code>float</code> vengono arrotondati.</p></details>
 </div>
 
-<div class="ex" id="ex-03.3.3" data-id="03.3.3" data-g="3" data-usa="03.1.4,03.2.1" data-schemi=""><div class="et"><span>3.3</span>L'intervallo non è simmetrico</div>
+<div class="ex" id="ex-03.3.3" data-id="03.3.3" data-g="3" data-carta="1" data-usa="03.1.4,03.2.1" data-schemi=""><div class="et"><span>3.3</span>L'intervallo non è simmetrico</div>
 <p class="uses">Parte da: 1.4, 2.1</p>
 <p>Con 4 bit in complemento a 2, scrivi il numero più grande e quello più piccolo rappresentabili. Applica "inverti e somma 1" alla configurazione del più piccolo e spiega il risultato. Infine generalizza: quali sono gli estremi con n bit, e perché l'intervallo non può essere simmetrico?</p>
 <div class="prova"><b>Prova con</b>
@@ -1418,7 +1418,7 @@ media: 8.000000</pre>
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" id="ex-03.F.1" data-id="03.F.1" data-g="F" data-usa="03.1.2,03.1.3,03.2.3,03.3.2" data-schemi=""><div class="et"><span>F</span>Un reale dentro un float</div>
+<div class="ex final" id="ex-03.F.1" data-id="03.F.1" data-g="F" data-carta="1" data-usa="03.1.2,03.1.3,03.2.3,03.3.2" data-schemi=""><div class="et"><span>F</span>Un reale dentro un float</div>
 <p class="uses">Si costruisce con: 1.2, 1.3, 2.3, 3.2</p>
 <p>Un <code>float</code> rappresenta un reale non nullo come ±1,<em>mantissa</em> × 2<sup><em>e</em></sup>, con 1 bit di segno (0 positivo, 1 negativo), 8 bit per l'esponente memorizzato come e + 127 e 23 bit per la mantissa, cioè per i bit dopo la virgola (l'1 iniziale è sottinteso). Scrivi i 32 bit del <code>float</code> che rappresenta −13,375 e riportali in esadecimale. Per esempio, −6,25 = −110,01<sub>2</sub> = −1,1001 × 2<sup>2</sup> dà segno 1, esponente <code>10000001</code>, mantissa <code>1001</code> seguita da zeri, cioè <code>C0C80000</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -7399,7 +7399,7 @@ k = <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-12.0.4" data-id="12.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il parametro è una copia</div>
+<div class="ex" id="ex-12.0.4" data-id="12.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il parametro è una copia</div>
 <p>Prima di eseguire il programma qui sotto, prevedi che cosa stampa con l'input <code>5</code>: la funzione somma 1 a <code>x</code>, ma il main stampa <code>a</code>. Poi compilalo e controlla anche gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/12_0_4.c</span></figcaption><pre><code><span class="k_">void</span> Incrementa(<span class="k_">int</span> x)
 {
@@ -7444,7 +7444,7 @@ k = <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-12.0.6" data-id="12.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una variabile static</div>
+<div class="ex" id="ex-12.0.6" data-id="12.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una variabile static</div>
 <p>Il programma qui sotto legge un intero k (almeno 1), chiama la funzione <code>Conta</code> per k volte e stampa il valore restituito dall'ultima chiamata. Prevedi che cosa stampa con l'input <code>4</code>, poi controlla gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/12_0_6.c</span></figcaption><pre><code><span class="k_">int</span> Conta(<span class="k_">void</span>)
 {
@@ -8017,7 +8017,7 @@ k = <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-13.0.2" data-id="13.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare il contenuto: *p = *q</div>
+<div class="ex" id="ex-13.0.2" data-id="13.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare il contenuto: *p = *q</div>
 <p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore. Poi controlla con gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/13_0_2.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
@@ -8039,7 +8039,7 @@ k = <span class="n_">0</span>;
 <details><summary>Soluzione</summary><p><code>p</code> punta ad a e <code>q</code> punta a b. L'istruzione <code>*p = *q;</code> copia il contenuto della scatola puntata da q nella scatola puntata da p: il valore di b va in a, mentre i due puntatori restano dove sono. Con 3 e 4 si stampa quindi <code>4 4</code>; con due valori già uguali non cambia nulla.</p></details>
 </div>
 
-<div class="ex" id="ex-13.0.3" data-id="13.0.3" data-g="0" data-usa="13.0.2" data-schemi=""><div class="et"><span>0.3</span>Copiare l'indirizzo: p = q</div>
+<div class="ex" id="ex-13.0.3" data-id="13.0.3" data-g="0" data-carta="1" data-usa="13.0.2" data-schemi=""><div class="et"><span>0.3</span>Copiare l'indirizzo: p = q</div>
 <p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole e le frecce, e confronta il risultato con quello di 0.2. Poi controlla con gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/13_0_3.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
@@ -8154,7 +8154,7 @@ k = <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-13.1.2" data-id="13.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Tracciare &amp; e *</div>
+<div class="ex" id="ex-13.1.2" data-id="13.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Tracciare &amp; e *</div>
 <p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi su carta che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore; aggiorna il disegno istruzione per istruzione. Poi controlla con gli altri casi.</p>
 <figure class="code"><figcaption><span></span><span>ex/13_1_2.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 
@@ -8468,7 +8468,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" id="ex-13.F.1" data-id="13.F.1" data-g="F" data-usa="13.1.2,13.1.5,13.2.4" data-schemi=""><div class="et"><span>F</span>Tema d'esame: array di puntatori</div>
+<div class="ex final" id="ex-13.F.1" data-id="13.F.1" data-g="F" data-carta="1" data-usa="13.1.2,13.1.5,13.2.4" data-schemi=""><div class="et"><span>F</span>Tema d'esame: array di puntatori</div>
 <p class="uses">Si costruisce con: 1.2, 1.5, 2.4</p>
 <p>Il programma seguente, tratto da un tema d'esame, usa un array <code>parr</code> di 5 puntatori a int, che puntano a elementi di <code>arr</code>. Nel testo originale il valore base era fissato a 20; qui viene letto, per poter provare più casi. Senza eseguirlo, stabilisci che cosa stampa con base = 20: disegna arr e parr, con una freccia da ogni elemento di parr verso l'elemento di arr a cui punta, e aggiorna i valori di arr a ogni ciclo. Poi spiega che cosa stampa per un valore qualsiasi di base.</p>
 <figure class="code"><figcaption><span></span><span>ex/13_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
@@ -10436,7 +10436,7 @@ Frazione Somma(Frazione f, Frazione g)
 
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" id="ex-16.0.1" data-id="16.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>La pila di Doppio</div>
+<div class="ex" id="ex-16.0.1" data-id="16.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>La pila di Doppio</div>
 <p>Il programma seguente legge n e stampa <code>Doppio(n)</code>; la funzione stampa una riga quando una chiamata comincia e una quando finisce. Prima di eseguirlo, prevedi che cosa stampa con <code>2</code>, disegnando la pila dei record: quante chiamate sono attive nello stesso momento, e in quale ordine finiscono? Poi controlla gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/16_0_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 
@@ -10980,7 +10980,7 @@ Frazione Somma(Frazione f, Frazione g)
 
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" id="ex-17.0.1" data-id="17.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Che cosa vede ogni chiamata</div>
+<div class="ex" id="ex-17.0.1" data-id="17.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Che cosa vede ogni chiamata</div>
 <p>Il programma seguente legge n (da 0 a 100) e n interi e chiama <code>Mostra(A, n)</code>, che stampa il primo elemento della parte che ha ricevuto e il numero di elementi, poi chiama se stessa su <code>V + 1</code> e <code>n - 1</code>. Prima di eseguirlo, prevedi che cosa stampa con <code>3 4 8 1</code> (n = 3 e poi i tre valori). Poi controlla gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/17_0_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 
@@ -11063,7 +11063,7 @@ Frazione Somma(Frazione f, Frazione g)
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-17.0.4" data-id="17.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Leggi, chiama, stampa</div>
+<div class="ex" id="ex-17.0.4" data-id="17.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Leggi, chiama, stampa</div>
 <p>Il programma seguente legge interi non negativi terminati da −1. La procedura <code>Inverti</code> legge un intero n e, se n è diverso da −1, chiama se stessa e solo dopo stampa n. Prima di eseguirlo, prevedi che cosa stampa con <code>3 5 -1</code>. Poi controlla gli altri casi.</p>
 <figure class="code"><figcaption><span>Il programma</span><span>ex/17_0_4.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 
@@ -11507,7 +11507,7 @@ Frazione Somma(Frazione f, Frazione g)
 
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" id="ex-18.0.1" data-id="18.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Pila o heap</div>
+<div class="ex" id="ex-18.0.1" data-id="18.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Pila o heap</div>
 <p>Una funzione contiene il frammento <code>int a; int *p; p = malloc(sizeof(int)); *p = 5; a = 7;</code>. Per ciascuno dei dati seguenti indica se si trova nella pila o nello heap.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a</code> → <code>pila</code></div>
@@ -11649,7 +11649,7 @@ Frazione Somma(Frazione f, Frazione g)
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-18.0.6" data-id="18.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Quando un blocco diventa spazzatura</div>
+<div class="ex" id="ex-18.0.6" data-id="18.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Quando un blocco diventa spazzatura</div>
 <p>Per ciascuno dei frammenti seguenti, in cui <code>p</code> e <code>q</code> sono di tipo <code>int *</code>, indica quanti blocchi alla fine non sono più raggiungibili da nessun puntatore e non sono stati liberati.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>p = malloc(sizeof(int)); p = malloc(sizeof(int)); free(p);</code> → <code>1 blocco di spazzatura</code></div>
@@ -11718,7 +11718,7 @@ Frazione Somma(Frazione f, Frazione g)
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-18.1.3" data-id="18.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Su carta: chi diventa spazzatura</div>
+<div class="ex" id="ex-18.1.3" data-id="18.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Su carta: chi diventa spazzatura</div>
 <p>Considera il frammento seguente; i blocchi creati alle righe 2, 3 e 7 si chiamano A, B e C.</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 q = malloc(sizeof(int));</code><br><code>4 *p = 1;</code><br><code>5 *q = 2;</code><br><code>6 p = q;</code><br><code>7 q = malloc(sizeof(int));</code><br><code>8 free(p);</code></p>
 <p>Disegna, dopo le righe 3, 6, 7 e 8, a quale blocco punta ciascun puntatore e quali blocchi sono ancora allocati. Indica in quale riga un blocco diventa spazzatura, quale blocco è ancora allocato alla fine e quale istruzione manca per non lasciare memoria occupata. I casi qui sotto sono frammenti più piccoli, con la risposta, per verificare di aver capito la definizione.</p>
@@ -11735,7 +11735,7 @@ Frazione Somma(Frazione f, Frazione g)
 <tr><td>8</td><td>B (liberato)</td><td>C</td><td>A (spazzatura), C</td></tr></table></details>
 </div>
 
-<div class="ex" id="ex-18.1.4" data-id="18.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Su carta: riferimenti fluttuanti</div>
+<div class="ex" id="ex-18.1.4" data-id="18.1.4" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Su carta: riferimenti fluttuanti</div>
 <p>Considera i due frammenti seguenti. Il primo:</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 *p = 7;</code><br><code>4 q = p;</code><br><code>5 free(p);</code><br><code>6 p = NULL;</code><br><code>7 printf("%d\n", *q);</code></p>
 <p>Il secondo è una funzione: <code>int *F(void) { int x = 5; return &amp;x; }</code>, chiamata con <code>r = F(); printf("%d\n", *r);</code>. Per ciascun frammento indica quale puntatore è fluttuante, da quale riga, e perché il programma ha un comportamento non prevedibile anche se può capitare che stampi il valore "giusto".</p>
@@ -11938,7 +11938,7 @@ Data *NuovaData(<span class="k_">int</span> g, <span class="k_">int</span> m, <s
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" id="ex-18.2.4" data-id="18.2.4" data-g="2" data-usa="18.1.3,18.1.4" data-schemi=""><div class="et"><span>2.4</span>Su carta: trova e correggi</div>
+<div class="ex" id="ex-18.2.4" data-id="18.2.4" data-g="2" data-carta="1" data-usa="18.1.3,18.1.4" data-schemi=""><div class="et"><span>2.4</span>Su carta: trova e correggi</div>
 <p class="uses">Parte da: 1.3, 1.4</p>
 <p>Il frammento seguente dovrebbe creare in q una copia del valore di p, incrementarla, stampare 11 e liberare tutta la memoria:</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 q = malloc(sizeof(int));</code><br><code>4 *p = 10;</code><br><code>5 q = p;</code><br><code>6 free(p);</code><br><code>7 *q = *q + 1;</code><br><code>8 printf("%d\n", *q);</code><br><code>9 free(q);</code></p>

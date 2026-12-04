@@ -13,7 +13,7 @@
 <details><summary>Soluzione</summary><p><code>&amp;x</code> è l'indirizzo della scatola x e <code>p</code> lo conserva. <code>*p</code> indica la scatola che sta a quell'indirizzo, cioè x stessa: leggerla o scriverla è come leggere o scrivere x. Per questo l'istruzione <code>*p = *p + 1;</code> legge x, aggiunge 1 e riscrive il risultato in x, e il <code>printf</code> di x vede il valore nuovo senza che il nome x compaia nell'incremento.</p><!--code:ex/13_0_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="13.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare il contenuto: *p = *q</div>
+<div class="ex" data-id="13.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare il contenuto: *p = *q</div>
 <p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore. Poi controlla con gli altri casi.</p>
 <!--code:ex/13_0_2.c#dato|Il programma-->
 <div class="prova"><b>Prova con</b>
@@ -24,7 +24,7 @@
 <details><summary>Soluzione</summary><p><code>p</code> punta ad a e <code>q</code> punta a b. L'istruzione <code>*p = *q;</code> copia il contenuto della scatola puntata da q nella scatola puntata da p: il valore di b va in a, mentre i due puntatori restano dove sono. Con 3 e 4 si stampa quindi <code>4 4</code>; con due valori già uguali non cambia nulla.</p></details>
 </div>
 
-<div class="ex" data-id="13.0.3" data-g="0" data-usa="13.0.2" data-schemi=""><div class="et"><span>0.3</span>Copiare l'indirizzo: p = q</div>
+<div class="ex" data-id="13.0.3" data-g="0" data-carta="1" data-usa="13.0.2" data-schemi=""><div class="et"><span>0.3</span>Copiare l'indirizzo: p = q</div>
 <p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole e le frecce, e confronta il risultato con quello di 0.2. Poi controlla con gli altri casi.</p>
 <!--code:ex/13_0_3.c#dato|Il programma-->
 <div class="prova"><b>Prova con</b>
@@ -77,7 +77,7 @@
 <details><summary>Soluzione</summary><p>scanf vuole l'indirizzo della variabile in cui scrivere, e p contiene già quell'indirizzo: si passa p, senza &amp;. In <code>*p = *p * 2</code> l'asterisco a destra legge la scatola puntata, cioè x, e quello a sinistra scrive nella stessa scatola. La printf finale usa il nome x e mostra che la variabile è stata davvero modificata.</p><!--code:ex/13_1_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="13.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Tracciare &amp; e *</div>
+<div class="ex" data-id="13.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Tracciare &amp; e *</div>
 <p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi su carta che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore; aggiorna il disegno istruzione per istruzione. Poi controlla con gli altri casi.</p>
 <!--code:ex/13_1_2.c#main-->
 <div class="prova"><b>Prova con</b>
@@ -198,7 +198,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="13.F.1" data-g="F" data-usa="13.1.2,13.1.5,13.2.4" data-schemi=""><div class="et"><span>F</span>Tema d'esame: array di puntatori</div>
+<div class="ex final" data-id="13.F.1" data-g="F" data-carta="1" data-usa="13.1.2,13.1.5,13.2.4" data-schemi=""><div class="et"><span>F</span>Tema d'esame: array di puntatori</div>
 <p class="uses">Si costruisce con: 1.2, 1.5, 2.4</p>
 <p>Il programma seguente, tratto da un tema d'esame, usa un array <code>parr</code> di 5 puntatori a int, che puntano a elementi di <code>arr</code>. Nel testo originale il valore base era fissato a 20; qui viene letto, per poter provare più casi. Senza eseguirlo, stabilisci che cosa stampa con base = 20: disegna arr e parr, con una freccia da ogni elemento di parr verso l'elemento di arr a cui punta, e aggiorna i valori di arr a ogni ciclo. Poi spiega che cosa stampa per un valore qualsiasi di base.</p>
 <!--code:ex/13_F_1.c#main-->

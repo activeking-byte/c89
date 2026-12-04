@@ -11,6 +11,8 @@ gate.find(root, id[, lezione]) -> esercizio; gate.run_cases(esercizio, sorgente)
 1. Rifiuta la soluzione se usa feature non spiegate nelle lezioni fino a LEZIONE inclusa.
 2. Compila con gcc -std=c89 -pedantic -Wall -Wextra -Werror.
 3. Esegue i casi "Prova con" dell'esercizio e confronta l'uscita carattere per carattere.
+Gli esercizi con data-carta="1" (su carta o al terminale) saltano 1 e 3: se la soluzione e' un .c lo compila, poi stampa
+"esercizio su carta: confronta con la soluzione" ed esce con 0.
 Esce con 0 solo se tutto passa.
 """
 import argparse, glob, json, os, subprocess, sys, tempfile
@@ -87,6 +89,8 @@ def main(argv):
     except KeyError as e:
         print(e.args[0], file=sys.stderr)
         return 1
+    if ex["carta"]:  # esercizio su carta: nessun costrutto da controllare, nessun caso da eseguire
+        return run_cases(ex, sol)
     lesson = lesson_of(root, ex)
     with open(sol, encoding="utf-8") as f:
         src = f.read()
@@ -105,6 +109,15 @@ def run_cases(ex, sol):
     """Compila (C89, nessun avviso) ed esegue i casi "Prova con" come code/palestra/test.sh: ogni caso in una
     cartella vuota, file di ingresso creati prima, uscita e file prodotti confrontati carattere per carattere."""
     casi = ex["casi"]
+    if ex["carta"]:
+        if sol.endswith(".c") and os.path.exists(sol):
+            c = subprocess.run(["gcc", "-std=c89", "-pedantic", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", sol],
+                               capture_output=True, text=True)
+            if c.returncode:
+                print("NON COMPILA:\n" + c.stderr)
+                return 3
+        print("esercizio su carta: confronta con la soluzione")
+        return 0
     with tempfile.TemporaryDirectory() as tmp:
         exe = os.path.join(tmp, "a.out")
         c = subprocess.run(["gcc", "-std=c89", "-pedantic", "-Wall", "-Wextra", "-Werror", "-o", exe, sol, "-lm"],

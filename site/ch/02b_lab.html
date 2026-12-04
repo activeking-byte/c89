@@ -52,7 +52,7 @@ media: 8.000000</pre>
 <p class="ladder">Il gradino 0 prende un comando per volta: controllare il compilatore, compilare, eseguire, ricompilare, leggere un messaggio. Da "far girare un programma" a "trovare da soli gli errori di un programma che sembra funzionare".</p>
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" data-id="02b.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il compilatore c'è?</div>
+<div class="ex" data-id="02b.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il compilatore c'è?</div>
 <p>Apri il terminale e scrivi <code>gcc --version</code>. Se il compilatore è installato, il comando stampa il suo nome e la sua versione; se non lo è, stampa un messaggio come <code>command not found</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>gcc --version</code> → <code>il nome e la versione del compilatore, su una o più righe</code></div>
@@ -61,7 +61,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Il numero di versione dipende dal computer, quindi non è un valore da confrontare: conta solo che il comando risponda con il nome del compilatore. Se risponde <code>command not found</code>, il compilatore non è installato o non è nel percorso dei comandi: vedi il paragrafo &laquo;Dove trovare un compilatore&raquo;. Su macOS la risposta può contenere il nome <code>Apple clang</code>, che accetta le stesse opzioni.</p></details>
 </div>
 
-<div class="ex" data-id="02b.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Compilare</div>
+<div class="ex" data-id="02b.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Compilare</div>
 <p>Nella cartella in cui hai salvato <code>ciao.c</code> esegui <code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code>. Controlla che il comando non stampi nulla e che nella cartella compaia il nuovo file <code>ciao</code> (<code>ciao.exe</code> su Windows). Per vedere i file della cartella scrivi <code>ls</code> (<code>dir</code> su Windows).</p>
 <div class="prova"><b>Prova con</b>
 <div><code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code> → <code>nessun messaggio</code></div>
@@ -70,7 +70,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Un compilatore silenzioso significa che la traduzione è riuscita, senza errori e senza avvisi. Il file dopo <code>-o</code> è il nome dell'eseguibile che il compilatore crea; l'ultimo nome, <code>ciao.c</code>, è il file di testo da tradurre. I due file sono distinti: il primo non esisteva prima del comando.</p></details>
 </div>
 
-<div class="ex" data-id="02b.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Eseguire</div>
+<div class="ex" data-id="02b.0.3" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Eseguire</div>
 <p>Lancia l'eseguibile <code>ciao</code> con <code>./ciao</code> (<code>ciao.exe</code> su Windows). Il programma non legge nulla dalla tastiera.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>./ciao</code> → <code>Ciao, C89!</code></div>
@@ -78,7 +78,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Si lancia l'eseguibile, non il file <code>.c</code>: il testo del programma da solo non si può eseguire. Il prefisso <code>./</code> dice al terminale di cercare il comando nella cartella corrente. L'uscita è esattamente il testo della <code>printf</code>, e l'<code>\n</code> finale fa andare a capo il cursore.</p></details>
 </div>
 
-<div class="ex" data-id="02b.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Modificare senza ricompilare</div>
+<div class="ex" data-id="02b.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Modificare senza ricompilare</div>
 <p>Supponi di aver già compilato <code>ciao.c</code> nell'eseguibile <code>ciao</code>. Nel file <code>ciao.c</code> cambia il testo della <code>printf</code> in <code>Salve</code> (lascia <code>\n</code> in fondo), salva il file e lancia di nuovo <code>./ciao</code> senza ricompilare. Che cosa stampa? Poi ricompila, rilancia, e confronta.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>./ciao (dopo la modifica, senza ricompilare)</code> → <code>Ciao, C89!</code></div>
@@ -87,7 +87,7 @@ media: 8.000000</pre>
 <details><summary>Soluzione</summary><p>Il file <code>.c</code> e l'eseguibile sono due file separati: l'eseguibile contiene la traduzione fatta al momento della compilazione, e modificare il testo non la cambia. Solo ricompilando si produce un nuovo eseguibile che contiene <code>Salve</code>. Se un programma modificato si comporta come prima, la prima cosa da controllare è di avere ricompilato.</p></details>
 </div>
 
-<div class="ex" data-id="02b.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>In quale riga cercare l'errore</div>
+<div class="ex" data-id="02b.0.5" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.5</span>In quale riga cercare l'errore</div>
 <p>Hai tolto il <code>;</code> in fondo alla <code>printf</code> di <code>ciao.c</code>, che ha il <code>#include</code> alla riga 1, <code>int main()</code> alla 2, la graffa alla 3, la <code>printf</code> alla 4 e <code>return 0;</code> alla 5. Il compilatore stampa <code>ciao.c:5:4: error: expected ';' before 'return'</code>. In quale riga del file devi guardare per correggere l'errore?</p>
 <div class="prova"><b>Prova con</b>
 <div><code>ciao.c:5:4: error: expected ';' before 'return'</code> → <code>riga 4</code></div>
@@ -95,7 +95,7 @@ media: 8.000000</pre>
 </div>
 <details><summary>Soluzione</summary><p>Il messaggio ha la forma <code>file:riga:colonna: tipo: descrizione</code>, ma la riga indicata è quella in cui il compilatore se ne accorge, non quella in cui l'errore è stato scritto. Qui si accorge alla riga 5, perché la parola <code>return</code> non può continuare l'istruzione precedente; il <code>;</code> manca alla fine della riga 4. Lo stesso vale per <code>errore.c</code>: la riga 5 è segnalata, il <code>;</code> manca alla 4. La regola pratica è guardare la riga segnalata e quella prima.</p></details></div>
 
-<div class="ex" data-id="02b.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Errore o avviso</div>
+<div class="ex" data-id="02b.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Errore o avviso</div>
 <p>Dei due file <code>errore.c</code> e <code>avvisi.c</code> della lezione, uno produce un messaggio <code>error</code> e l'altro un messaggio <code>warning</code>. Prova a compilarli e controlla in quale dei due casi il file eseguibile viene creato.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>gcc … errore.c</code> → <code>error: l'eseguibile non viene creato</code></div>
@@ -105,20 +105,20 @@ media: 8.000000</pre>
 </div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex" data-id="02b.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Il primo programma</div><p>Scrivi <code>ciao.c</code> come sopra, compilalo con le tre opzioni ed eseguilo.</p>
+<div class="ex" data-id="02b.1.1" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Il primo programma</div><p>Scrivi <code>ciao.c</code> come sopra, compilalo con le tre opzioni ed eseguilo.</p>
 <div class="prova"><b>Prova con</b><div>nessun input → <code>Ciao, C89!</code></div></div>
 <details><summary>Soluzione</summary><p>Se il comando <code>gcc</code> non viene trovato, il compilatore non è installato o non è nel percorso dei comandi: rivedi il paragrafo "Dove trovare un compilatore". Se l'output è diverso, controlla la stringa: <code>\n</code> va a capo e non viene stampato.</p></details></div>
-<div class="ex" data-id="02b.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Provocare un errore</div><p>In <code>ciao.c</code> togli il <code>;</code> dopo la <code>printf</code> e ricompila. A quale riga è segnalato l'errore? Rimettilo, poi scrivi <code>print</code> al posto di <code>printf</code>: che cosa cambia nel messaggio?</p>
+<div class="ex" data-id="02b.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Provocare un errore</div><p>In <code>ciao.c</code> togli il <code>;</code> dopo la <code>printf</code> e ricompila. A quale riga è segnalato l'errore? Rimettilo, poi scrivi <code>print</code> al posto di <code>printf</code>: che cosa cambia nel messaggio?</p>
 <details><summary>Soluzione</summary><p>Senza <code>;</code> gcc scrive <code>expected ';' before 'return'</code>: si accorge dell'errore solo quando incontra il <code>return</code>, cioè la prima parola che non può continuare l'istruzione precedente. A seconda della versione indica la fine della riga della <code>printf</code> o la riga del <code>return</code>. Con <code>print</code> il compilatore avvisa che la funzione non è dichiarata e poi il <em>linker</em> fallisce perché non trova nessuna funzione con quel nome: è un errore di nome, non di sintassi.</p></details></div>
-<div class="ex" data-id="02b.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Leggere un avviso</div><p>Compila <code>avvisi.c</code> e correggilo finché il compilatore non dà più avvisi. Il programma deve leggere un intero e stamparne il doppio.</p>
+<div class="ex" data-id="02b.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Leggere un avviso</div><p>Compila <code>avvisi.c</code> e correggilo finché il compilatore non dà più avvisi. Il programma deve leggere un intero e stamparne il doppio.</p>
 <div class="prova"><b>Prova con</b><div><code>21</code> → <code>doppio: 42</code></div><div><code>-4</code> → <code>doppio: -8</code></div></div>
 <details><summary>Soluzione</summary><p>Due correzioni: <code>scanf("%d", &amp;n);</code> e <code>printf("doppio: %d\n", n * 2);</code>. Senza la <code>&amp;</code>, scanf scrive all'indirizzo indicato dal valore casuale di n: il programma può bloccarsi o, peggio, sembrare funzionare. Con <code>%f</code> la printf interpreta i bit di un intero come se fossero un reale e stampa un numero senza senso.</p></details></div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex" data-id="02b.2.1" data-g="2" data-usa="02b.1.1" data-schemi=""><div class="et"><span>2.1</span>Input da file</div><p class="uses">Parte da: 1.1</p><p>Crea, nella cartella del programma, il file <code>dati.txt</code> con il contenuto <code>8 8 9</code>. Compila la versione di <code>bug.c</code> senza avvisi (con <code>&amp;c</code> e <code>%f</code>) e lanciala con <code>./bug &lt; dati.txt</code>. Poi cambia il file in <code>6 6 6</code> e rilancia senza toccare il programma.</p>
+<div class="ex" data-id="02b.2.1" data-g="2" data-carta="1" data-usa="02b.1.1" data-schemi=""><div class="et"><span>2.1</span>Input da file</div><p class="uses">Parte da: 1.1</p><p>Crea, nella cartella del programma, il file <code>dati.txt</code> con il contenuto <code>8 8 9</code>. Compila la versione di <code>bug.c</code> senza avvisi (con <code>&amp;c</code> e <code>%f</code>) e lanciala con <code>./bug &lt; dati.txt</code>. Poi cambia il file in <code>6 6 6</code> e rilancia senza toccare il programma.</p>
 <div class="prova"><b>Prova con</b><div><code>8 8 9</code> → <code>media: 8.000000</code> (sbagliato: lo correggerai nel problema finale)</div><div><code>6 6 6</code> → <code>media: 6.000000</code></div></div>
 <details><summary>Soluzione</summary><p>Il secondo caso dà il risultato giusto per caso: 18 è divisibile per 3, quindi la divisione intera non perde nulla. Un solo test che passa non dimostra niente; servono casi scelti per mettere in difficoltà il programma, come una somma non divisibile per 3.</p></details></div>
-<div class="ex" data-id="02b.2.2" data-g="2" data-usa="02b.2.1" data-schemi=""><div class="et"><span>2.2</span>La printf di controllo</div><p class="uses">Parte da: 2.1</p><p>Aggiungi la riga di debug mostrata sopra e rilancia con <code>8 8 9</code>. Prima di eseguire, scrivi su carta quanto ti aspetti che valgano <code>somma</code> e <code>somma/3</code>; poi confronta.</p>
+<div class="ex" data-id="02b.2.2" data-g="2" data-carta="1" data-usa="02b.2.1" data-schemi=""><div class="et"><span>2.2</span>La printf di controllo</div><p class="uses">Parte da: 2.1</p><p>Aggiungi la riga di debug mostrata sopra e rilancia con <code>8 8 9</code>. Prima di eseguire, scrivi su carta quanto ti aspetti che valgano <code>somma</code> e <code>somma/3</code>; poi confronta.</p>
 <div class="prova"><b>Prova con</b><div><code>8 8 9</code> → <code>[debug] somma=25 somma/3=8</code> e poi <code>media: 8.000000</code></div></div>
 <details><summary>Soluzione</summary><p>Ci si aspetta somma = 25 e una media di 8,33…: la riga di debug mostra che il valore si perde già nell'espressione <code>somma / 3</code>, prima dell'assegnamento a <code>media</code>.</p></details></div>
 

@@ -36,6 +36,13 @@ PAL = """<div class="ex" data-id="P.001" data-g="0" data-lez="02,08" data-schemi
 </div>
 </div>
 """
+EXCARTA = """<div class="ex" data-id="01.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scatola</div>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 0</code> → <code>a = 7</code></div>
+<div><code>a = 3</code> → <code>a = 7</code></div>
+</div>
+</div>
+"""
 S08 = r"""#include <stdio.h>
 int main(void) { int n, i, x, s = 0; scanf("%d", &n); for (i = 0; i < n; i++) { scanf("%d", &x); s += x; } printf("%d\n", s); return 0; }
 """
@@ -76,6 +83,7 @@ class GateTest(unittest.TestCase):
         scrivi(self.root, "site/ex/08_array.html", EX08)
         scrivi(self.root, "site/ch/20_file.html", CH % ("file", 20, EX20))
         scrivi(self.root, "site/palestra/001_copia.html", PAL)
+        scrivi(self.root, "site/ch/01_macchina.html", CH % ("macchina", 1, EXCARTA))
 
     def tearDown(self):
         self.td.cleanup()
@@ -122,6 +130,22 @@ class GateTest(unittest.TestCase):
         self.assertEqual(gate.run_cases(ex, self.sol("p.c", SPAL)), 0)
         rotta = SPAL.replace("fputc(c, b)", "fputc(c + 1, b)")
         self.assertEqual(gate.run_cases(ex, self.sol("q.c", rotta)), 1)
+
+    def test_esercizio_su_carta_non_esegue_i_casi(self):
+        ex = gate.find(self.root, "01.0.1")
+        self.assertTrue(ex["carta"])
+        # un programma che non produce "a = 7" non fa fallire: le righe "Prova con" non sono ingresso/uscita
+        self.assertEqual(gate.run_cases(ex, self.sol("c1.c", S08)), 0)
+        self.assertEqual(gate.run_cases(ex, self.sol("c1.txt", "a = 7\n")), 0)
+        self.assertEqual(gate.run_cases(ex, os.path.join(self.root, "non_esiste.txt")), 0)
+
+    def test_esercizio_su_carta_con_c_che_non_compila(self):
+        ex = gate.find(self.root, "01.0.1")
+        self.assertEqual(gate.run_cases(ex, self.sol("c2.c", "int main(void) { return x; }")), 3)
+
+    def test_esercizio_su_carta_dalla_riga_di_comando_senza_controllo_dei_costrutti(self):
+        # la lezione 01 non spiega scanf: su carta il controllo dei costrutti non si applica
+        self.assertEqual(gate.main(["--root", self.root, "01.0.1", self.sol("c3.c", S08)]), 0)
 
     def test_non_compila(self):
         ex = gate.find(self.root, "08.2.1")
