@@ -3,7 +3,7 @@
 <div class="key"><b>IDEA CHIAVE</b>Una lista sequenziale è una struct che tiene insieme un array e il numero <code>N</code> di elementi utili, sempre nelle prime N posizioni, senza buchi. Ogni operazione deve mantenere vera questa frase.</div>
 
 <h2>I tipi su misura</h2>
-<p><code>typedef</code> dà un nome a un tipo costruito; <code>enum</code> elenca valori simbolici (che sono interi 0, 1, 2…); <code>struct</code> raggruppa campi diversi che descrivono una cosa sola. Una struct si assegna con <code>=</code> (copia tutti i campi, array compresi) ma <strong>non</strong> si confronta con <code>==</code>.</p>
+<p><code>typedef</code> dà un nome a un tipo costruito; <code>enum</code> elenca valori simbolici (che sono interi 0, 1, 2…); <code>struct</code> raggruppa campi diversi che descrivono una cosa sola. Poiché i valori di un enum sono interi, a una variabile enum si può assegnare un intero (<code>c = 2;</code>) e la si può confrontare con le costanti del suo tipo (<code>c == VERDE</code>, se VERDE è la terza costante elencata). Una struct si assegna con <code>=</code> (copia tutti i campi, array compresi) ma <strong>non</strong> si confronta con <code>==</code>.</p>
 <!--code:c00_base.c#tipi|enum, struct annidate, assegnamento tra struct-->
 
 <h2>Struct e puntatori: la freccia <code>-&gt;</code></h2>

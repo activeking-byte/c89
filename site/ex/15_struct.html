@@ -1,5 +1,71 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino introduce un tipo alla volta: una struct con l'assegnamento, un enum, la freccia <code>-&gt;</code>, poi il tipo Lista con la sua stampa e l'inserimento in coda. Il secondo gradino aggiunge alla lista un'operazione per esercizio (ricerca, inserimento in ordine, cancellazione, versione funzione), riusando le precedenti; il terzo costruisce operazioni nuove sopra quelle già scritte. I due problemi finali sono l'analisi di una frase e un tema d'esame sulla compressione.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (i campi di una struct, la copia con l'assegnamento, un enum, la freccia, l'ultimo elemento di una lista, una procedura che la modifica), in programmi di poche righe. Il primo gradino introduce un tipo alla volta: una struct con l'assegnamento, un enum, la freccia <code>-&gt;</code>, poi il tipo Lista con la sua stampa e l'inserimento in coda. Il secondo gradino aggiunge alla lista un'operazione per esercizio (ricerca, inserimento in ordine, cancellazione, versione funzione), riusando le precedenti; il terzo costruisce operazioni nuove sopra quelle già scritte. I due problemi finali sono l'analisi di una frase e un tema d'esame sulla compressione.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="15.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>I campi di una struct</div>
+<p>Definisci con <code>typedef</code> il tipo <code>Punto</code>, una struct con i campi interi <code>x</code> e <code>y</code>. Scrivi un programma che legge le due coordinate di un punto, le scrive nei campi di una variabile di tipo Punto e stampa il punto nel formato <code>(x, y)</code>. Per esempio, con <code>3 4</code> si stampa <code>(3, 4)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>(3, 4)</code></div>
+<div><code>0 0</code> → <code>(0, 0)</code></div>
+<div><code>-1 5</code> → <code>(-1, 5)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni campo si raggiunge con il punto: <code>p.x</code> è una variabile intera come le altre, e come tale si può passare a scanf con <code>&amp;p.x</code> e a printf. La struct non si legge né si stampa in blocco: scanf e printf lavorano su un campo alla volta.</p><!--code:ex/15_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare una struct con =</div>
+<p>Definisci il tipo <code>Punto</code> come struct con i campi interi <code>x</code> e <code>y</code>. Scrivi un programma che legge le coordinate di un punto p, dichiara un secondo punto q, copia p in q con un solo assegnamento, poi pone a 0 il campo <code>x</code> di q e stampa i due punti nel formato <code>p=(x, y) q=(x, y)</code>. Per esempio, con <code>3 4</code> si stampa <code>p=(3, 4) q=(0, 4)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>p=(3, 4) q=(0, 4)</code></div>
+<div><code>0 0</code> → <code>p=(0, 0) q=(0, 0)</code></div>
+<div><code>-1 5</code> → <code>p=(-1, 5) q=(0, 5)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'assegnamento <code>q = p</code> copia tutti i campi in un colpo solo. Da quel momento q è una struct a sé: modificarne il campo x non tocca p, come succede tra due variabili int. Con p già uguale a (0, 0) la copia e la modifica non cambiano nulla.</p><!--code:ex/15_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Un enum</div>
+<p>Con <code>typedef enum { ROSSO, GIALLO, VERDE } Colore;</code>, scrivi un programma che legge un intero k tra 0 e 2, lo assegna a una variabile <code>c</code> di tipo Colore e stampa <code>via</code> se c vale VERDE, altrimenti <code>stop</code>. Per esempio, con <code>2</code> si stampa <code>via</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>via</code></div>
+<div><code>0</code> → <code>stop</code></div>
+<div><code>1</code> → <code>stop</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I valori di un enum sono interi numerati da 0, nell'ordine in cui sono elencati: ROSSO vale 0, GIALLO 1, VERDE 2. Per questo l'intero 2 e la costante VERDE sono lo stesso valore, e il confronto <code>c == VERDE</code> è vero. Il vantaggio dell'enum sta nella lettura del programma: <code>c == VERDE</code> dice più di <code>c == 2</code>.</p><!--code:ex/15_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>La freccia</div>
+<p>Definisci il tipo <code>Punto</code> come struct con i campi interi <code>x</code> e <code>y</code>. Scrivi un programma che dichiara un Punto p e un puntatore <code>pp</code> a Punto, lo fa puntare a p con <code>pp = &amp;p;</code>, legge le due coordinate scrivendole nei campi di p e stampa la loro somma calcolata attraverso il puntatore, con <code>pp-&gt;x + pp-&gt;y</code>. Per esempio, con <code>3 4</code> si stampa <code>7</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>7</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+<div><code>-2 2</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>pp-&gt;x</code> è l'abbreviazione di <code>(*pp).x</code>: si segue il puntatore, che porta alla struct p, e si entra nel campo x. Il valore letto in <code>p.x</code> e quello letto attraverso <code>pp-&gt;x</code> sono quindi la stessa variabile, e la somma lo mostra.</p><!--code:ex/15_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>L'ultimo elemento utile di una lista</div>
+<p>Il tipo <code>Lista</code> (con <code>MAXEL</code> uguale a 100, il numero di elementi utili <code>N</code> e l'array <code>Seq</code>) e il main sono già scritti: il main legge n (da 1 a 100) e n interi, li mette in <code>L.Seq</code> con <code>L.N = n</code> e stampa il valore restituito da <code>Ultimo(L)</code>. Scrivi la funzione <code>int Ultimo(Lista L)</code>, che restituisce l'ultimo elemento utile della lista. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>. Scrivi la funzione dopo il tipo e prima del main.</p>
+<!--code:ex/15_0_5.c#tipo|Il tipo fornito-->
+<!--code:ex/15_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 5 6</code> → <code>6</code></div>
+<div><code>1 9</code> → <code>9</code></div>
+<div><code>2 8 8</code> → <code>8</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Gli elementi utili sono quelli nelle posizioni da 0 a N − 1, quindi l'ultimo è <code>L.Seq[L.N - 1]</code>. L'ultima cella dell'array, <code>L.Seq[MAXEL - 1]</code>, con n = 3 non contiene un dato. La lista arriva per valore, come copia: la funzione la legge soltanto.</p><!--code:ex/15_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una procedura che modifica la lista</div>
+<p>Il tipo <code>Lista</code> (con <code>MAXEL</code> uguale a 100, il numero di elementi utili <code>N</code> e l'array <code>Seq</code>) e il main sono già scritti: il main legge n (da 0 a 100) e n interi, li mette nella lista, chiama <code>TogliUltimo(&amp;L)</code> e stampa <code>N=</code> seguito dal numero di elementi utili. Scrivi la procedura <code>void TogliUltimo(Lista *pL)</code>, che toglie l'ultimo elemento; se la lista è vuota non fa nulla. Per esempio, con <code>3 1 2 3</code> si stampa <code>N=2</code>. Scrivi la procedura dopo il tipo e prima del main.</p>
+<!--code:ex/15_0_6.c#tipo|Il tipo fornito-->
+<!--code:ex/15_0_6.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2 3</code> → <code>N=2</code></div>
+<div><code>0</code> → <code>N=0</code></div>
+<div><code>1 5</code> → <code>N=0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per togliere l'ultimo elemento basta ridurre N di 1: la cella resta nell'array con il suo vecchio valore, ma sta oltre N e non conta più. La procedura riceve l'indirizzo della lista, perché deve modificare l'originale, e raggiunge il campo con la freccia, <code>pL-&gt;N</code>. Con la lista vuota N vale 0 e diminuirlo darebbe −1: per questo il controllo <code>pL-&gt;N &gt; 0</code>.</p><!--code:ex/15_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="15.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Una data e la sua copia</div>

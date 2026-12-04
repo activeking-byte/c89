@@ -16,7 +16,7 @@
 <!--trace:t16_inverti|Inverti con input 1 2 3 −1|{"5":"Ogni chiamata legge un dato e lo conserva nel proprio n.","7":"Caso base: letto il tappo, si torna senza stampare.","8":"Ogni chiamata, prima di stampare, lascia leggere e stampare tutto il resto.","9":"Al ritorno si stampa il proprio n: l'ultimo letto esce per primo."}-->
 <div class="read">
 <h2>Lavorare su una parte di array</h2>
-<p>Si passa l'indirizzo d'inizio della parte e la sua lunghezza (<code>coeff + 1, n - 1</code>), oppure, per le matrici, gli indici di inizio e fine. L'array è sempre lo stesso: cambia la parte che ogni chiamata "vede".</p>
+<p>Si passa l'indirizzo d'inizio della parte e la sua lunghezza (<code>coeff + 1, n - 1</code>), oppure, per le matrici, gli indici di inizio e fine. L'array è sempre lo stesso: cambia la parte che ogni chiamata "vede". Per una stringa non serve la lunghezza, perché la fine è il terminatore: la parte che resta dopo il primo carattere inizia in <code>S + 1</code> e il caso base è <code>S[0] == '\0'</code>.</p>
 <!--code:c07_ricorsione.c#polric|Valore di un polinomio-->
 
 <h2>Quando la parte residua non basta: il parametro in più</h2>
