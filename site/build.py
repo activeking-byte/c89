@@ -54,6 +54,42 @@ def trace_block(m):
     return '<div class="trace" data-t="%s" data-title="%s"><script type="application/json">%s</script></div>' % (
         name, html.escape(title), notes)
 
+EX_ID = re.compile(r'(<div class="ex(?: [^"]*)?")[^>]*data-id="([^"]+)"')
+SCHEMI, EXS = [], {}
+
+def schemi_parts(metas):
+    """Schede degli schemi: <template id="S-ID">, SCHEMI = [{id, nome, lez, usatoDa}], EXS = {id: [lezione, titolo]}."""
+    sys.path.insert(0, os.path.join(R, '..', 'tools', 'novice'))
+    import exmeta, schemi
+    root = os.path.join(R, '..')
+    try:
+        cat = schemi.load(root)
+    except ValueError as e:
+        sys.exit(str(e))
+    pref = {}
+    for f in sorted(glob.glob(os.path.join(R, 'ch', '*.html'))):
+        stem = os.path.basename(f)[:-5]
+        pref[stem.split('_')[0]] = (stem, metas[len(pref)]['id'])
+    stem_id = dict(pref.values())
+    usato = {k: [] for k in cat}
+    for e in exmeta.load(root):
+        les = pref.get(e['id'].split('.')[0])
+        EXS[e['id']] = [les[1] if les and not e['file'].startswith('site/palestra') else 'palestra', e['titolo']]
+        for sid in e['schemi']:
+            if sid not in usato: sys.exit('schema sconosciuto %s in %s' % (sid, e['id']))
+            usato[sid].append(e['id'])
+    out = []
+    for sid in sorted(cat, key=lambda k: (cat[k]['lez'], k)):
+        s = open(os.path.join(R, 'schemi', sid + '.html'), encoding='utf-8').read()
+        body = s[s.index('-->') + 3:]
+        body = re.sub(r'<!--code:([\w./]+#\w+)(?:\|(.*?))?-->', code_block, body)
+        body = re.sub(r'<pre class="c">(.*?)</pre>', inline_c, body, flags=re.S)
+        SCHEMI.append({'id': sid, 'nome': cat[sid]['nome'], 'lez': stem_id[cat[sid]['lez']], 'usatoDa': usato[sid]})
+        out.append('<template id="S-%s">%s</template>' % (sid, body))
+    for k in list(EXS):
+        if not any(k in x['usatoDa'] for x in SCHEMI): del EXS[k]
+    return out
+
 def main():
     tpl = open(os.path.join(R, 'template.html'), encoding='utf-8').read()
     metas, parts = [], []
@@ -74,12 +110,14 @@ def main():
         body = re.sub(r'<!--code:([\w./]+#\w+)(?:\|(.*?))?-->', code_block, body)
         body = re.sub(r'<pre class="c">(.*?)</pre>', inline_c, body, flags=re.S)
         body = re.sub(r'<!--trace:(\w+)(?:\|(.*?))?(?:\|(\{.*?\}))?-->', trace_block, body, flags=re.S)
+        body = EX_ID.sub(lambda m: '%s id="ex-%s"%s' % (m.group(1), m.group(2), m.group(0)[len(m.group(1)):]), body)
         metas.append(meta)
         parts.append('<template id="L-%s">%s</template>' % (meta['id'], body))
     ids = {m['id'] for m in metas}
     for m in metas:
         for r in m['req']:
             if r not in ids: sys.exit('prerequisito sconosciuto %s in %s' % (r, m['id']))
+    parts += schemi_parts(metas)
     traces = {}
     for name in sorted(used):
         d = json.load(open(os.path.join(R, 'tr', name + '.c.json')))
@@ -87,6 +125,8 @@ def main():
         traces[name] = {'lines': lines, 'in': d['in'], 'steps': d['steps']}
     out = (tpl.replace('{{LESSONS}}', '\n'.join(parts))
               .replace('{{META}}', json.dumps(metas, ensure_ascii=False))
+              .replace('{{SCHEMI}}', json.dumps(SCHEMI, ensure_ascii=False).replace('</', '<\\/'))
+              .replace('{{EX}}', json.dumps(EXS, ensure_ascii=False).replace('</', '<\\/'))
               .replace('{{TRACES}}', json.dumps(traces, separators=(',', ':')).replace('</', '<\\/')))
     open(os.path.join(R, '..', 'dist', 'C89_piramide.html'), 'w', encoding='utf-8').write(out)
     print('ok', len(out), 'byte,', len(metas), 'lezioni,', len(traces), 'tracce')
