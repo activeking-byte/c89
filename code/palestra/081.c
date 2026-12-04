@@ -64,7 +64,9 @@ int main()
       scanf("%d", &cmd);
    }
    while (Estrai(&C, &x))
-      ;
+   {
+      /* il valore estratto non serve: si libera solo il nodo */
+   }
    return 0;
 }
 /*@end*/

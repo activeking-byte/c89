@@ -57,6 +57,10 @@ int main()
    if (a == NULL || b == NULL)
    {
       printf("memoria esaurita\n");
+      if (a != NULL)
+         LiberaVettore(a);
+      if (b != NULL)
+         LiberaVettore(b);
       return 0;
    }
    for (i = 0; i < n; i++)
