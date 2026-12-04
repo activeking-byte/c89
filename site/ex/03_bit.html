@@ -1,5 +1,5 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Tutti gli esercizi si fanno su carta, mostrando i passaggi. Il gradino 0 prende un elemento per volta (potenze di 2, pesi dei bit, contare, raddoppiare, cifra esadecimale, codice di un carattere) con numeri piccoli; Il primo gradino esercita una sola lettura dei bit alla volta (naturali, esadecimale, complemento a 2, codici dei caratteri); il secondo le combina con le conversioni e la somma; il terzo chiede di ragionare su overflow, frazioni periodiche e limiti della rappresentazione; il problema finale rappresenta un reale come <code>float</code> e usa tutti i passi precedenti. Nei blocchi "Prova con" ci sono casi già risolti, spesso casi limite, per controllare il proprio metodo prima di affrontare i valori richiesti.</p>
+<p class="ladder">Tutti gli esercizi si fanno su carta, mostrando i passaggi. Il gradino 0 prende un elemento per volta (potenze di 2, pesi dei bit, contare, raddoppiare, cifra esadecimale, codice di un carattere) con numeri piccoli. Il primo gradino esercita una sola lettura dei bit alla volta (naturali, esadecimale, complemento a 2, codici dei caratteri); il secondo le combina con le conversioni e la somma; il terzo chiede di ragionare su overflow, frazioni periodiche e limiti della rappresentazione; il problema finale rappresenta un reale come <code>float</code> e usa tutti i passi precedenti. Nei blocchi "Prova con" ci sono casi già risolti, spesso casi limite, per controllare il proprio metodo prima di affrontare i valori richiesti.</p>
 
 <h3 class="step">Gradino 0 · base base</h3>
 
@@ -39,13 +39,13 @@
 <div class="prova"><b>Prova con</b>
 <div><code>101</code> → <code>1010</code></div>
 <div><code>1</code> → <code>10</code></div>
-<div><code>0</code> → <code>00</code></div>
+<div><code>0</code> → <code>00</code> (oppure <code>0</code>)</div>
 </div>
 <details><summary>Soluzione</summary><p>In base 2 ogni posizione pesa il doppio di quella alla sua destra, quindi spostare tutte le cifre di un posto a sinistra raddoppia il numero, proprio come aggiungere uno zero in decimale moltiplica per 10. <code>101</code> vale 5 e <code>1010</code> vale 10. Il doppio di 0 è 0, anche se scritto con uno zero in più: <code>00</code>.</p></details>
 </div>
 
 <div class="ex" data-id="03.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Una cifra esadecimale</div>
-<p>Una cifra esadecimale vale da 0 a 15: le cifre 10, 11, 12, 13, 14, 15 si scrivono <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>. Scrivi su 4 bit le cifre <code>5</code>, <code>A</code>, <code>F</code> e <code>0</code>. Per esempio, <code>3</code> è <code>0011</code>.</p>
+<p>Scrivi su 4 bit le cifre esadecimali <code>5</code>, <code>A</code>, <code>F</code> e <code>0</code>. Per esempio, <code>3</code> è <code>0011</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>5</code> → <code>0101</code></div>
 <div><code>A</code> → <code>1010</code></div>

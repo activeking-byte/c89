@@ -1,12 +1,12 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il gradino 0 prende un elemento per volta (stampare, leggere, <code>*</code>, <code>%</code>, <code>/</code> intera e reale) in programmi di tre o quattro righe; Il primo gradino usa un solo strumento alla volta (lettura e stampa, divisione intera e resto, divisione reale, costanti, caratteri); il secondo li combina in programmi di poche righe; il terzo chiede di trovare la formula giusta senza poter usare un <code>if</code>; il problema finale mette insieme resto, divisione intera e arrotondamento in un programma da tema d'esame. In nessun esercizio il programma stampa messaggi di richiesta: legge e basta.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (stampare, leggere, <code>*</code>, <code>%</code>, <code>/</code> intera e reale) in programmi di tre o quattro righe. Il primo gradino usa un solo strumento alla volta (lettura e stampa, divisione intera e resto, divisione reale, costanti, caratteri); il secondo li combina in programmi di poche righe; il terzo chiede di trovare la formula giusta senza poter usare un <code>if</code>; il problema finale mette insieme resto, divisione intera e arrotondamento in un programma da tema d'esame. In nessun esercizio il programma stampa messaggi di richiesta: legge e basta.</p>
 
 <h3 class="step">Gradino 0 · base base</h3>
 
 <div class="ex" data-id="02.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Stampare due righe</div>
 <p>Scrivi un programma che non legge nulla e stampa le due righe <code>Ciao</code> e <code>mondo</code>, una sotto l'altra. Ogni riga termina con <code>\n</code>. Il programma non ha variabili: contiene solo la cornice (<code>#include</code>, <code>main</code>, <code>return 0;</code>) e due <code>printf</code>.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>(nessun input)</code> → <code>Ciao↵mondo</code></div>
+<div><code>(il programma non legge nulla)</code> → <code>Ciao↵mondo</code></div>
 </div>
 <details><summary>Soluzione</summary><p>Ogni <code>printf</code> stampa il testo tra virgolette così com'è. Il carattere <code>\n</code> è l'a capo: senza di esso la seconda parola comparirebbe subito dopo la prima, sulla stessa riga. Il programma non chiama <code>scanf</code>, quindi non importa che cosa ci sia sulla tastiera.</p><!--code:ex/02_0_1.c#main--></details>
 </div>
