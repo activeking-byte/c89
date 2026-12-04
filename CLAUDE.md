@@ -27,8 +27,9 @@ I workflow GitHub (`.github/workflows/pages.yml`) eseguono `make all` e pubblica
 
 ## Struttura
 
-- `site/template.html` — CSS e JavaScript della pagina: mappa a piramide, una lezione per volta con
-  routing su `#id`, stepper delle tracce, quiz, widget dei bit (`.bw`), progresso in localStorage.
+- `site/template.html` — CSS e JavaScript della pagina: home a percorso, una lezione per volta divisa in tre
+  tappe (route `#id`, `#id/capire|vedere|allenarsi`, `#id/ex-ID` apre allenarsi; tappa ricordata in
+  `c89v2:tappa:<id>`), stepper delle tracce, quiz, widget dei bit (`.bw`), progresso in localStorage.
 - `site/ch/NN_id.html` — una lezione per file, in ordine di nome. La prima riga è
   `<!--meta {"id","n","lv","t","min","req","goal"}-->`: `req` sono gli id delle lezioni prerequisito,
   `lv` il livello nella piramide (1-6).
@@ -44,7 +45,10 @@ I workflow GitHub (`.github/workflows/pages.yml`) eseguono `make all` e pubblica
 - `site/trace.sh`, `gdbtrace.py`, `post.py`, `nobuf.h`, `regen.sh` — generano le tracce eseguendo i
   programmi in gdb: righe, variabili (con "?" per i valori indeterminati), pila delle chiamate,
   heap (nodi N1, N2…, "liberato" dopo free), output.
-- `site/schemi/*.html` — schede degli schemi ricorrenti; il codice sta in `code/schemi/` e `code/schemi/test.sh`
+- Divisione in tappe (`split_tappe` in `site/build.py`): scala → allenarsi; sezioni `<h2>` con `<!--trace:` e
+  "Verifica" → vedere; il resto → capire; il primo `<div class="sum">` va in fondo a vedere. Un
+  `<!--tappa:N-->` dentro una sezione `<h2>` (N = 1, 2, 3) forza la tappa (usato in 20_file).
+- `site/schemi/*.html` — schede degli schemi ricorrenti (l'intestazione `<!--schema …-->` richiede `"cosa"`, ≤10 parole); il codice sta in `code/schemi/` e `code/schemi/test.sh`
   lo compila (C89, zero avvisi) e ne verifica l'uscita (valgrind se c'è).
 - `site/palestra/NNN_*.html` — esercizi della palestra (id `P.NNN`), con indizi e soluzione; il codice sta in
   `code/palestra/NNN.c` (frammento `/*@snip main*/` = programma intero). Nessun esercizio è bloccato.
