@@ -4,7 +4,7 @@
 int main()
 {
    int M[DIM][DIM], R[DIM * DIM], r, c, i, j, k;
-   int alto, basso, sin, des;
+   int alto, basso, sx, des;
 
    scanf("%d%d", &r, &c);
    for (i = 0; i < r; i++)
@@ -12,12 +12,12 @@ int main()
          scanf("%d", &M[i][j]);
    alto = 0;
    basso = r - 1;
-   sin = 0;
+   sx = 0;
    des = c - 1;
    k = 0;
-   while (alto <= basso && sin <= des)
+   while (alto <= basso && sx <= des)
    {
-      for (j = sin; j <= des; j++)
+      for (j = sx; j <= des; j++)
       {
          R[k] = M[alto][j];
          k++;
@@ -31,21 +31,21 @@ int main()
       des--;
       if (alto <= basso)
       {
-         for (j = des; j >= sin; j--)
+         for (j = des; j >= sx; j--)
          {
             R[k] = M[basso][j];
             k++;
          }
          basso--;
       }
-      if (sin <= des)
+      if (sx <= des)
       {
          for (i = basso; i >= alto; i--)
          {
-            R[k] = M[i][sin];
+            R[k] = M[i][sx];
             k++;
          }
-         sin++;
+         sx++;
       }
    }
    for (i = 0; i < k; i++)
