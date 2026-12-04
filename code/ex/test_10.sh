@@ -19,6 +19,36 @@ caso() {   # file, input, output atteso, riga attesa nell'HTML
    if ! grep -qF -- "$4" "$HTML"; then echo "CASO NON PRESENTE NELL'HTML: $1: $4"; fail=1; fi
 }
 
+if comp 10_0_1.c; then
+   caso 10_0_1.c $'1\n' $'i\n' $'<div><code>1</code> → <code>i</code></div>'
+   caso 10_0_1.c $'4\n' $'fine\n' $'<div><code>4</code> → <code>fine</code></div>'
+   caso 10_0_1.c $'7\n' $'fine\n' $'<div><code>7</code> → <code>fine</code></div>'
+fi
+if comp 10_0_2.c; then
+   caso 10_0_2.c $'ciao\n' $'ciao\n' $'<div><code>ciao</code> → <code>ciao</code></div>'
+   caso 10_0_2.c $'ciao mondo\n' $'ciao\n' $'<div><code>ciao mondo</code> → <code>ciao</code></div>'
+   caso 10_0_2.c $'x\n' $'x\n' $'<div><code>x</code> → <code>x</code></div>'
+fi
+if comp 10_0_3.c; then
+   caso 10_0_3.c $'ciao\n' $'4\n' $'<div><code>ciao</code> → <code>4</code></div>'
+   caso 10_0_3.c $'x\n' $'1\n' $'<div><code>x</code> → <code>1</code></div>'
+   caso 10_0_3.c $'precipitevolissimevolmente\n' $'26\n' $'<div><code>precipitevolissimevolmente</code> → <code>26</code></div>'
+fi
+if comp 10_0_4.c; then
+   caso 10_0_4.c $'ciao 2\n' $'a\n' $'<div><code>ciao 2</code> → <code>a</code></div>'
+   caso 10_0_4.c $'ciao 0\n' $'c\n' $'<div><code>ciao 0</code> → <code>c</code></div>'
+   caso 10_0_4.c $'x 0\n' $'x\n' $'<div><code>x 0</code> → <code>x</code></div>'
+fi
+if comp 10_0_5.c; then
+   caso 10_0_5.c $'ciao ciao\n' $'uguali\n' $'<div><code>ciao ciao</code> → <code>uguali</code></div>'
+   caso 10_0_5.c $'ciao cia\n' $'diverse\n' $'<div><code>ciao cia</code> → <code>diverse</code></div>'
+   caso 10_0_5.c $'a b\n' $'diverse\n' $'<div><code>a b</code> → <code>diverse</code></div>'
+fi
+if comp 10_0_6.c; then
+   caso 10_0_6.c $'ciao\n' $'ciao *iao\n' $'<div><code>ciao</code> → <code>ciao *iao</code></div>'
+   caso 10_0_6.c $'x\n' $'x *\n' $'<div><code>x</code> → <code>x *</code></div>'
+   caso 10_0_6.c $'ab\n' $'ab *b\n' $'<div><code>ab</code> → <code>ab *b</code></div>'
+fi
 if comp 10_1_1.c; then
    caso 10_1_1.c $'ciao\n' $'4\n' $'<div><code>ciao</code> → <code>4</code></div>'
    caso 10_1_1.c $'x\n' $'1\n' $'<div><code>x</code> → <code>1</code></div>'

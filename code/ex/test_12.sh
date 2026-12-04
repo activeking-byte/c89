@@ -19,6 +19,36 @@ prova() {   # prova FILE INPUT ATTESO  (nelle stringhe \n separa le righe)
    fi
 }
 
+compila 12_0_1 && {
+   prova 12_0_1 '5' '25'
+   prova 12_0_1 '0' '0'
+   prova 12_0_1 '-3' '9'
+}
+compila 12_0_2 && {
+   prova 12_0_2 '7 3' '4'
+   prova 12_0_2 '3 7' '-4'
+   prova 12_0_2 '5 5' '0'
+}
+compila 12_0_3 && {
+   prova 12_0_3 '5' 'positivo'
+   prova 12_0_3 '-2' 'negativo'
+   prova 12_0_3 '0' 'zero'
+}
+compila 12_0_4 && {
+   prova 12_0_4 '5' '5'
+   prova 12_0_4 '0' '0'
+   prova 12_0_4 '-1' '-1'
+}
+compila 12_0_5 && {
+   prova 12_0_5 '3 4' '25'
+   prova 12_0_5 '0 0' '0'
+   prova 12_0_5 '-3 4' '25'
+}
+compila 12_0_6 && {
+   prova 12_0_6 '4' '4'
+   prova 12_0_6 '1' '1'
+   prova 12_0_6 '3' '3'
+}
 compila 12_1_1 && {
    prova 12_1_1 '3 8' '8'
    prova 12_1_1 '-2 -5' '-2'

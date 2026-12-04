@@ -1,5 +1,67 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Ogni programma legge parole con <code>scanf("%99s", …)</code>, cioè sequenze di caratteri senza spazi. Il primo gradino prende un gesto alla volta sulla stringa (contare fino al terminatore, confrontare caratteri, calcolare con i codici, costruire una stringa chiudendola con il terminatore, usare strcmp); il secondo li combina con due indici che si avvicinano o che avanzano insieme; il terzo li ripete su ogni posizione o su ogni parola letta; il problema finale è un tema d'esame che li riunisce.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il terminatore, la lettura di una parola, <code>strlen</code>, la cella in una posizione, <code>strcmp</code>, <code>strcpy</code>) con programmi di poche righe. Dal gradino 1 in poi ogni programma legge parole con <code>scanf("%99s", …)</code>, cioè sequenze di caratteri senza spazi. Il primo gradino prende un gesto alla volta sulla stringa (contare fino al terminatore, confrontare caratteri, calcolare con i codici, costruire una stringa chiudendola con il terminatore, usare strcmp); il secondo li combina con due indici che si avvicinano o che avanzano insieme; il terzo li ripete su ogni posizione o su ogni parola letta; il problema finale è un tema d'esame che li riunisce.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="10.0.1" data-g="0" data-usa="" data-schemi="terminatore"><div class="et"><span>0.1</span>Il terminatore</div>
+<p>Dichiara <code>char S[8] = "ciao";</code> e leggi un intero k tra 0 e 7. Se <code>S[k]</code> è il terminatore <code>'\0'</code> stampa <code>fine</code>, altrimenti stampa il carattere <code>S[k]</code>. Per esempio, con k = 1 si stampa <code>i</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1</code> → <code>i</code></div>
+<div><code>4</code> → <code>fine</code></div>
+<div><code>7</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le prime quattro celle contengono c, i, a, o; l'inizializzazione scrive il terminatore nella quinta e azzera anche le tre celle che restano, quindi da <code>S[4]</code> a <code>S[7]</code> ogni cella vale <code>'\0'</code>. Il confronto è tra due <code>char</code>: il terminatore si scrive con gli apici singoli, perché è un carattere e non una stringa. Il confronto con <code>'\0'</code> è lo stesso che, nei cicli sulle stringhe, decide quando fermarsi.</p><!--code:ex/10_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Leggere una parola</div>
+<p>Dichiara <code>char S[20];</code>, leggi una parola con <code>scanf("%19s", S)</code> e stampala con <code>printf("%s\n", S)</code>. Per esempio, con <code>ciao</code> si stampa <code>ciao</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>ciao</code></div>
+<div><code>ciao mondo</code> → <code>ciao</code></div>
+<div><code>x</code> → <code>x</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>%s</code> legge una sequenza di caratteri senza spazi e scrive da solo il terminatore dopo l'ultimo; il 19 impedisce di scrivere oltre l'array, che ha 20 celle e quindi al massimo 19 caratteri utili. Nella <code>scanf</code> non serve la <code>&amp;</code>, perché il nome dell'array è già un indirizzo. La lettura si ferma al primo spazio: con <code>ciao mondo</code> in S entra solo <code>ciao</code>, e <code>mondo</code> resta in attesa di essere letto.</p><!--code:ex/10_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>La lunghezza con strlen</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e stampa quanti caratteri ha, usando la funzione <code>strlen</code> di <code>string.h</code>. Per esempio, con <code>ciao</code> stampa 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>4</code></div>
+<div><code>x</code> → <code>1</code></div>
+<div><code>precipitevolissimevolmente</code> → <code>26</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strlen(S)</code> conta i caratteri che precedono il terminatore, che non è compreso nel conto. Il risultato ha un tipo senza segno, diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast <code>(int)</code>. L'array ha 100 celle e la lettura con <code>%99s</code> lascia sempre posto al terminatore.</p><!--code:ex/10_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il carattere in una posizione</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e poi, separato da uno spazio, un intero k compreso tra 0 e la lunghezza della parola meno uno. Stampa il carattere che sta in posizione k. Per esempio, con <code>ciao 2</code> stampa <code>a</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao 2</code> → <code>a</code></div>
+<div><code>ciao 0</code> → <code>c</code></div>
+<div><code>x 0</code> → <code>x</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una stringa è un array di <code>char</code>, quindi <code>S[k]</code> è la cella k e si stampa con <code>%c</code>. Le posizioni partono da 0: in <code>ciao</code> la <code>c</code> sta in posizione 0 e la <code>a</code> in posizione 2. Nella <code>scanf</code> la parola non vuole la <code>&amp;</code>, mentre k sì.</p><!--code:ex/10_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Uguali o diverse con strcmp</div>
+<p>Il programma legge due parole (al massimo 99 caratteri ciascuna, senza spazi). Stampa <code>uguali</code> se sono formate dagli stessi caratteri nello stesso ordine, altrimenti <code>diverse</code>. Usa <code>strcmp</code>. Per esempio, <code>ciao ciao</code> dà <code>uguali</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao ciao</code> → <code>uguali</code></div>
+<div><code>ciao cia</code> → <code>diverse</code></div>
+<div><code>a b</code> → <code>diverse</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strcmp(A, B)</code> restituisce 0 quando le due stringhe sono uguali, un numero negativo o positivo quando differiscono, secondo l'ordine dei codici. Per questo il confronto da scrivere è <code>strcmp(A, B) == 0</code>. Scrivere <code>A == B</code> confronterebbe gli indirizzi dei due array, che sono sempre diversi. In <code>ciao cia</code> la seconda parola è un prefisso della prima, ma nel punto in cui finisce ha il terminatore mentre la prima ha ancora una <code>o</code>: le stringhe sono diverse.</p><!--code:ex/10_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Copiare con strcpy</div>
+<p>Dichiara due array <code>char S[20]</code> e <code>char D[20]</code>. Il programma legge una parola in S (al massimo 19 caratteri, senza spazi), la copia in D con <code>strcpy(D, S)</code>, scrive il carattere <code>'*'</code> in <code>D[0]</code> e stampa S e D sulla stessa riga, separati da uno spazio. Per esempio, con <code>ciao</code> stampa <code>ciao *iao</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>ciao *iao</code></div>
+<div><code>x</code> → <code>x *</code></div>
+<div><code>ab</code> → <code>ab *b</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strcpy(D, S)</code> copia in D tutti i caratteri di S, terminatore compreso, e vuole la destinazione per prima. D deve avere almeno tanti caratteri quanti ne ha S, più uno per il terminatore: qui entrambi hanno 20 celle. Dopo la copia i due array sono indipendenti, quindi modificare <code>D[0]</code> non tocca S. L'assegnamento <code>D = S;</code> invece non compila: gli array si copiano elemento per elemento, e <code>strcpy</code> lo fa per le stringhe.</p><!--code:ex/10_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="10.1.1" data-g="1" data-usa="" data-schemi="terminatore,contatore"><div class="et"><span>1.1</span>Lunghezza contata a mano</div>

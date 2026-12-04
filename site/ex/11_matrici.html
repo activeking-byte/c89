@@ -1,5 +1,67 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Salvo diversa indicazione, ogni programma legge prima le dimensioni e poi gli elementi della matrice riga per riga. Il primo gradino prende uno schema di scansione alla volta (tutta la matrice, per righe, per colonne, lungo le diagonali, per colonne in uscita); il secondo li combina con il massimo, il confronto e la ricerca della lezione 8; il terzo costruisce proprietà del tipo "per ogni… esiste…"; il problema finale è il tema d'esame del valore comune a tutte le colonne.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (un elemento, la lettura, la stampa per righe, la riga, la colonna e la diagonale) su matrici di 2 o 3 righe, con dimensioni fisse nel testo. Dal gradino 1 in poi, salvo diversa indicazione, ogni programma legge prima le dimensioni e poi gli elementi della matrice riga per riga. Il primo gradino prende uno schema di scansione alla volta (tutta la matrice, per righe, per colonne, lungo le diagonali, per colonne in uscita); il secondo li combina con il massimo, il confronto e la ricerca della lezione 8; il terzo costruisce proprietà del tipo "per ogni… esiste…"; il problema finale è il tema d'esame del valore comune a tutte le colonne.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="11.0.1" data-g="0" data-usa="" data-schemi="matrice"><div class="et"><span>0.1</span>Un elemento della matrice</div>
+<p>Dichiara <code>int M[3][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};</code>. Leggi due interi i e j (con 0 ≤ i &lt; 3 e 0 ≤ j &lt; 4) e stampa <code>M[i][j]</code>. Per esempio, con i = 1 e j = 2 si stampa 7.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2</code> → <code>7</code></div>
+<div><code>0 0</code> → <code>1</code></div>
+<div><code>2 3</code> → <code>12</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il primo indice sceglie la riga, il secondo la colonna: <code>M[1][2]</code> è nella seconda riga, terza colonna, cioè il 7. In memoria le righe stanno una dopo l'altra e ogni riga ha 4 elementi, quindi <code>M[i][j]</code> è l'elemento numero <code>i*4 + j</code> a partire da 0: qui i valori sono quelli numerati da 1, e infatti <code>M[1][2]</code> è l'elemento 6 e vale 7. Gli indici validi sono quelli che non escono dalle righe e dalle colonne dichiarate.</p><!--code:ex/11_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="11.0.2" data-g="0" data-usa="" data-schemi="matrice"><div class="et"><span>0.2</span>Leggere una matrice</div>
+<p>Dichiara <code>int M[2][3];</code>. Il programma legge sei interi e li memorizza riga per riga con due cicli <code>for</code> annidati: l'esterno scorre le righe, l'interno le colonne. Poi stampa <code>M[1][0]</code>. Per esempio, letti 1 2 3 4 5 6, stampa 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5 6</code> → <code>4</code></div>
+<div><code>9 8 7 6 5 4</code> → <code>6</code></div>
+<div><code>-1 -2 -3 -4 -5 -6</code> → <code>-4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il ciclo esterno fissa la riga i e quello interno fa variare la colonna j, quindi i dati letti riempiono prima la riga 0 e poi la riga 1, nell'ordine in cui arrivano. I primi tre numeri vanno in <code>M[0][0]</code>, <code>M[0][1]</code>, <code>M[0][2]</code>, gli altri tre nella riga 1: <code>M[1][0]</code> è il quarto numero letto. Invertendo l'ordine dei due cicli si riempirebbe la matrice per colonne e il risultato cambierebbe.</p><!--code:ex/11_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="11.0.3" data-g="0" data-usa="11.0.2" data-schemi="matrice"><div class="et"><span>0.3</span>Stampare per righe</div>
+<p>Dichiara <code>int M[2][3];</code> e leggi sei cifre (ognuna da 0 a 9) riga per riga, come in 0.2. Stampa la matrice: gli elementi di una riga uno dopo l'altro senza spazi, e ogni riga su una riga di output. Per esempio, lette 1 2 3 4 5 6, stampa <code>123</code> e <code>456</code> su due righe.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5 6</code> → <code>123↵456</code></div>
+<div><code>0 0 0 0 0 0</code> → <code>000↵000</code></div>
+<div><code>9 8 7 6 5 4</code> → <code>987↵654</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Parte dalla lettura di 0.2. Anche la stampa usa due cicli annidati: l'interno stampa gli elementi della riga corrente uno dopo l'altro, e l'istruzione che va a capo sta nel corpo del ciclo esterno, dopo il ciclo interno. Se andasse a capo dentro il ciclo interno ogni cifra sarebbe su una riga a sé; se stesse dopo entrambi i cicli tutte le cifre sarebbero su una sola riga.</p><!--code:ex/11_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="11.0.4" data-g="0" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>0.4</span>Somma di una riga</div>
+<p>Dichiara <code>int M[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};</code>. Leggi un intero k (0 ≤ k &lt; 3) e stampa la somma degli elementi della riga k. Per esempio, con k = 1 si stampa 15.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1</code> → <code>15</code></div>
+<div><code>0</code> → <code>6</code></div>
+<div><code>2</code> → <code>24</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Basta un solo ciclo, sulle colonne j da 0 a 2, perché la riga è fissata: l'elemento da sommare è <code>M[k][j]</code>. La somma parte da 0 prima del ciclo. Per k = 1 si sommano 4, 5 e 6.</p><!--code:ex/11_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="11.0.5" data-g="0" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>0.5</span>Somma di una colonna</div>
+<p>Dichiara la stessa matrice <code>int M[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};</code>. Leggi un intero k (0 ≤ k &lt; 3) e stampa la somma degli elementi della colonna k. Per esempio, con k = 2 si stampa 18.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>18</code></div>
+<div><code>0</code> → <code>12</code></div>
+<div><code>1</code> → <code>15</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Questa volta la colonna è fissata e varia la riga: il ciclo è sull'indice di riga i e l'elemento da sommare è <code>M[i][k]</code>. Per k = 2 si sommano 3, 6 e 9. Rispetto alla somma di una riga, a cambiare è quale dei due indici resta fermo; le righe sono contigue in memoria, le colonne no, ma per il programma scritto così non fa differenza.</p><!--code:ex/11_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="11.0.6" data-g="0" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>0.6</span>La diagonale</div>
+<p>Dichiara <code>int M[3][3];</code>. Il programma legge nove interi, riga per riga, e stampa la somma degli elementi sulla diagonale principale, cioè quelli con indice di riga uguale all'indice di colonna. Per esempio, letti 1 2 3 4 5 6 7 8 9, stampa 15.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5 6 7 8 9</code> → <code>15</code></div>
+<div><code>1 0 0 0 1 0 0 0 1</code> → <code>3</code></div>
+<div><code>-1 5 5 5 -1 5 5 5 -1</code> → <code>-3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Gli elementi della diagonale principale sono <code>M[0][0]</code>, <code>M[1][1]</code>, <code>M[2][2]</code>: i due indici sono sempre uguali, quindi basta un solo ciclo con un solo indice usato due volte, <code>M[i][i]</code>. La lettura invece richiede i due cicli annidati, perché tutti i nove numeri vanno memorizzati. Con 1 2 3 4 5 6 7 8 9 si sommano 1, 5 e 9.</p><!--code:ex/11_0_6.c#main--></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" data-id="11.1.1" data-g="1" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>1.1</span>Somma di tutti gli elementi</div>
