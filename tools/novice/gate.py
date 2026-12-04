@@ -152,7 +152,10 @@ def run_cases(ex, sol):
                 msg.append("uscita: atteso %r, ottenuto %r" % (k["out"], got))
             for nome, cont in k["fout"].items():
                 p = os.path.join(d, nome)
-                real = open(p, encoding="utf-8", newline="").read() if os.path.exists(p) else None
+                real = None
+                if os.path.exists(p):
+                    with open(p, encoding="utf-8", newline="") as fh:
+                        real = fh.read()
                 if real != cont:
                     msg.append("file %s: atteso %r, ottenuto %r" % (nome, cont, real))
             fail += bool(msg)

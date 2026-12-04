@@ -5,6 +5,8 @@ Uso: python3 -I tools/novice/exmeta.py [--root RADICE]   (stampa il numero di es
 API: load(root) -> list[Ex]; Ex = dict con id, g, usa, schemi, lez, carta, file, ordine, titolo, prova, codice, blocchi
 (carta: l'esercizio ha `data-carta="1"`, cioe' si fa su carta o al terminale e le righe "Prova con" non sono
 ingresso/uscita di un programma dello studente; il cancello non le esegue.)
+(bin: `data-bin="1"`, l'esercizio parte da un file binario prodotto da un altro esercizio: i casi senza file dichiarati
+non sono eseguibili e il cancello li salta.)
 (casi: i casi completi con file e argv; blocchi: quali tra ind1, ind2, sol sono presenti, per la palestra).
 """
 import argparse
@@ -102,7 +104,7 @@ def _lato(s, destro):
     return testo or "", file, assenti
 
 
-def _casi(blocco):
+def _casi(blocco, binario=False):
     """Casi "Prova con" completi: lista di dict {inp, args, fin, out, fout, assenti} o {saltato}."""
     m = re.search(r'<div class="prova">(.*?)\n</div>', blocco, re.S)
     casi = []
@@ -119,7 +121,7 @@ def _casi(blocco):
         args = ""
         if "argv" in fin:
             args = fin.pop("argv").replace("\n", " ")
-        if ".bin" in blocco and not fin and not assenti:  # il file binario viene da un altro esercizio
+        if binario and not fin and not assenti:  # data-bin="1": il file binario viene da un altro esercizio
             casi.append({"saltato": re.sub("<[^>]+>", "", html.unescape(riga))})
             continue
         casi.append({"inp": inp, "args": args, "fin": fin, "out": out, "fout": fout, "assenti": assenti})
@@ -143,7 +145,7 @@ def _esercizi(testo, file, lez_file, ordine):
             "lez": _lista(attr["data-lez"]) if "data-lez" in attr else lez_file,
             "carta": attr.get("data-carta") == "1",
             "file": file, "ordine": ordine + len(out), "titolo": titolo,
-            "prova": _prova(blocco), "casi": _casi(blocco), "codice": codice,
+            "prova": _prova(blocco), "casi": _casi(blocco, attr.get("data-bin") == "1"), "codice": codice,
             "blocchi": [b for b in ("ind1", "ind2", "sol") if re.search(r'class="%s"' % b, blocco)],
         })
     return out

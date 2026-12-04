@@ -52,6 +52,10 @@ while IFS=$'\t' read -r prog inp out; do
    if [ ! -x "$TMP/$prog" ]; then echo "MANCA IL PROGRAMMA $prog"; fail=1; continue; fi
    atteso=$(printf '%b' "$out")
    ottenuto=$(printf '%b\n' "$inp" | timeout 10 "$TMP/$prog")
+   rc=$?
+   if [ "$rc" -ge 124 ]; then
+      echo "USCITA ANOMALA $prog (stato $rc: segnale o tempo scaduto): input [$inp]"; fail=1
+   fi
    if [ "$ottenuto" != "$atteso" ]; then
       echo "FALLITO $prog: input [$inp]"
       echo "   atteso:   [$atteso]"

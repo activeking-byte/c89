@@ -5,12 +5,14 @@ cd "$(dirname "$0")"
 HTML=${ROOT}/site/ex/08_array.html
 T=$(mktemp -d)
 fail=0
+: > "$T/fatti"
 comp() {
    if ! gcc -std=c89 -pedantic -Wall -Wextra -Werror "$1" -o "$T/${1%.c}" 2> "$T/err"; then
       echo "COMPILAZIONE FALLITA: $1"; cat "$T/err"; fail=1; return 1
    fi
 }
 caso() {   # file, input, output atteso, riga attesa nell'HTML
+   printf '%s\t%s\t%s\n' "${1%.c}" "${2//$'\n'/\\n}" "${3//$'\n'/\\n}" >> "$T/fatti"
    printf '%s' "$2" | "$T/${1%.c}" > "$T/out" 2>&1
    printf '%s' "$3" > "$T/exp"
    if ! cmp -s "$T/out" "$T/exp"; then
@@ -122,5 +124,7 @@ if comp 08_R_2.c; then
    caso 08_R_2.c $'1\n5\n' $'lunghezza 1, da posizione 0\n' $'<div><code>1↵5</code> → <code>lunghezza 1, da posizione 0</code></div>'
    caso 08_R_2.c $'5\n1 2 0 3 1\n' $'lunghezza 2, da posizione 0\n' $'<div><code>5↵1 2 0 3 1</code> → <code>lunghezza 2, da posizione 0</code></div>'
 fi
+# Ogni caso "Prova con" dell'HTML deve comparire tra quelli provati qui sopra.
+python3 -I "$ROOT/code/ex/copertura_html.py" "$HTML" "$T/fatti" || fail=1
 rm -rf "$T"
 if [ $fail -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO ERRORI"; exit 1; fi
