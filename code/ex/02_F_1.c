@@ -6,7 +6,7 @@ int main()
    int r;
 
    scanf("%lf", &euro);
-   r = (int) (euro * 100 + 0.5);   /* 3.85 * 100 può valere 384.999... */
+   r = (int) (euro * 100 + 0.5);   /* 0.29 * 100 vale 28.999... */
    printf("%d centesimi:", r);
    printf(" 200x%d", r / 200);
    r = r % 200;                    /* r: centesimi ancora da dare */

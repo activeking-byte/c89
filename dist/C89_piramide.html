@@ -530,6 +530,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <tr><td><code>char</code></td><td>un carattere, cioè un intero piccolo (il suo codice)</td><td><code>%c</code></td><td><code>%c</code></td></tr></table>
 <div class="pq"><b>PERCHÉ 7 / 2 VALE 3</b>Il processore ha istruzioni diverse per dividere interi e per dividere reali, perché lavorano su bit organizzati in modo diverso (lezione 3). Il compilatore sceglie l'istruzione guardando <em>solo i tipi degli operandi</em>, nel punto in cui compare la divisione. Non guarda dove finirà il risultato: quando l'assegnamento a un <code>float</code> arriva, la divisione intera è già stata fatta.</div>
 <p>Quando un'operazione mescola tipi diversi, l'operando "più piccolo" viene convertito nel tipo dell'altro (<code>char &lt; int &lt; float &lt; double</code>) e il calcolo avviene lì. In un assegnamento il risultato viene poi convertito nel tipo della variabile di sinistra; se questa è intera, la parte decimale viene <strong>troncata</strong>. Per forzare una conversione si scrive il tipo tra parentesi: <code>(float) x</code>. La conversione automatica esiste perché un'operazione ha bisogno di due operandi nella stessa rappresentazione; si sceglie quella più ampia per non perdere informazione.</p>
+<p>Il troncamento non arrotonda: per avere l'intero più vicino a un x ≥ 0 si somma 0,5 prima di troncare, <code>(int) (x + 0.5)</code>. Serve anche quando x è un prodotto, perché molti decimali, come 0.29, non hanno una rappresentazione esatta in binario (lezione 3): <code>0.29 * 100</code> vale 28,999… e troncato darebbe 28 invece di 29.</p>
 <p>Accanto a <code>/</code> c'è l'operatore <code>%</code>, il resto della divisione intera: <code>17 % 5</code> vale 2, perché 17 = 3 · 5 + 2. Vale solo tra due interi. Insieme, i due operatori scompongono un numero: <code>n % 10</code> è l'ultima cifra di n, <code>n / 10</code> è n senza l'ultima cifra, e allo stesso modo <code>s % 60</code> e <code>s / 60</code> separano secondi e minuti.</p>
 <div class="pq"><b>PERCHÉ n % 10 È L'ULTIMA CIFRA</b>Un numero in base 10 si scrive n = (n / 10) · 10 + u, dove u è la cifra delle unità, compresa tra 0 e 9. Questa è esattamente la divisione con resto per 10: quoziente n / 10, resto u. Lo stesso vale per qualunque divisore: per interi positivi a è sempre uguale a (a / b) · b + a % b.</div>
 <p>Un carattere scritto tra apici singoli, come <code>'a'</code> o <code>'7'</code>, è un valore di tipo carattere: il <strong>codice</strong> di quel carattere, cioè un intero. Si può quindi usare nei calcoli. Le cifre <code>'0'</code>, <code>'1'</code>, …, <code>'9'</code> hanno codici consecutivi, e così le lettere minuscole e le maiuscole: per questo <code>c - '0'</code> è il valore numerico della cifra contenuta in c, e <code>c - 'a'</code> la posizione della minuscola c nell'alfabeto (la tabella dei codici è nella lezione 3). Non va confuso con <code>"a"</code> tra doppi apici, che è una stringa.</p>
@@ -926,7 +927,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <div><code>0.29</code> → <code>29 centesimi: 200x0 100x0 50x0 20x1 10x0 5x1 2x2 1x0</code></div>
 <div><code>0</code> → <code>0 centesimi: 200x0 100x0 50x0 20x0 10x0 5x0 2x0 1x0</code></div>
 </div>
-<details><summary>Suggerimento</summary><p>Lavora solo con interi: prima trasforma gli euro in centesimi. Poi tratta ogni moneta come in 2.1 si trattavano le ore: quante ne stanno, e che cosa avanza.</p></details>
+<details><summary>Suggerimento</summary><p>Lavora solo con interi: prima trasforma gli euro in centesimi, arrotondando come in 3.2, perché un prodotto come <code>0.29 * 100</code> può valere 28,999…. Poi tratta ogni moneta come in 2.1 si trattavano le ore: quante ne stanno, e che cosa avanza.</p></details>
 <details><summary>Soluzione</summary><p>Il primo passo è la conversione in centesimi. Moltiplicare per 100 e troncare non basta: 0.29 non è rappresentabile esattamente in binario (lezione 3) e <code>0.29 * 100</code> vale 28,999…, che troncato dà 28. Si arrotonda quindi con il metodo di 3.2, <code>(int) (euro * 100 + 0.5)</code>, che dà 29. Da qui in poi tutto è intero. Il secondo passo è lo schema di 2.1 ripetuto per ogni moneta: la variabile r contiene i centesimi ancora da dare; <code>r / 200</code> è il numero di monete da 200 (il quoziente di 1.2) e <code>r % 200</code> è ciò che resta da dare dopo averle consegnate, che diventa il nuovo valore di r. Lo stesso passo si ripete per 100, 50, 20, 10, 5 e 2; quello che avanza alla fine, minore di 2, è il numero di monete da 1. Il programma, senza cicli, è necessariamente una sequenza di passi identici: nella lezione 8 lo stesso calcolo si scriverà con un array dei valori delle monete e un ciclo.</p><figure class="code"><figcaption><span></span><span>ex/02_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
@@ -934,7 +935,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
    <span class="k_">int</span> r;
 
    <span class="l_">scanf</span>(<span class="s_">&quot;%lf&quot;</span>, &amp;euro);
-   r = (<span class="k_">int</span>) (euro * <span class="n_">100</span> + <span class="n_">0.5</span>);   <span class="c_">/* 3.85 * 100 può valere 384.999... */</span>
+   r = (<span class="k_">int</span>) (euro * <span class="n_">100</span> + <span class="n_">0.5</span>);   <span class="c_">/* 0.29 * 100 vale 28.999... */</span>
    <span class="l_">printf</span>(<span class="s_">&quot;%d centesimi:&quot;</span>, r);
    <span class="l_">printf</span>(<span class="s_">&quot; 200x%d&quot;</span>, r / <span class="n_">200</span>);
    r = r % <span class="n_">200</span>;                    <span class="c_">/* r: centesimi ancora da dare */</span>
@@ -5693,6 +5694,18 @@ k = <span class="n_">0</span>;
 <tr><td><code>strcat(d, s)</code></td><td>accoda s a d</td><td>idem</td></tr>
 <tr><td><code>strcmp(a, b)</code></td><td>&lt;0, 0, &gt;0 in ordine di codice</td><td>uguali solo se restituisce 0</td></tr></table>
 <p><code>strlen</code> restituisce un numero senza segno, di un tipo diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast della lezione 2, <code>(int) strlen(s)</code>.</p>
+<p>Per usarle il programma comincia con <code>#include &lt;string.h&gt;</code>, accanto a <code>#include &lt;stdio.h&gt;</code>. Un argomento può essere anche una stringa scritta tra doppi apici, come <code>"fine"</code>:</p>
+<figure class="code"><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="p_">#include &lt;string.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">char</span> W[<span class="n_">21</span>];
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%20s&quot;</span>, W);
+   <span class="k_">if</span> (<span class="l_">strcmp</span>(W, <span class="s_">&quot;fine&quot;</span>) == <span class="n_">0</span>)
+      <span class="l_">printf</span>(<span class="s_">&quot;finito\n&quot;</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure>
 <figure class="code"><figcaption><span>Rifatte a mano, per capirle davvero</span><span>pre/p_strlib.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#define DIM 50</span>
 <span class="k_">int</span> main()
