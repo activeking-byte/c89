@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.051" data-g="1" data-lez="01,13" data-schemi="scambio" data-usa=""><div class="et"><span>P.051</span>Ruotare tre variabili</div>
+<p>Scrivi la procedura prima del main. La procedura <code>void Ruota(int *a, int *b, int *c)</code> fa ruotare i valori di tre variabili: dopo la chiamata la variabile puntata da <code>a</code> contiene il vecchio valore di quella puntata da <code>b</code>, la seconda il vecchio valore della terza, e la terza il vecchio valore della prima. Il main legge tre interi <code>x</code>, <code>y</code>, <code>z</code> e poi un intero <code>k</code> da 0 a 1000, chiama <code>Ruota(&amp;x, &amp;y, &amp;z)</code> per <code>k</code> volte e stampa i tre valori separati da uno spazio. Per esempio con 1 2 3 e <code>k</code> = 1 si stampa <code>2 3 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3↵1</code> → <code>2 3 1</code></div>
+<div><code>1 2 3↵3</code> → <code>1 2 3</code></div>
+<div><code>5 5 9↵2</code> → <code>9 5 5</code></div>
+<div><code>4 8 6↵0</code> → <code>4 8 6</code></div>
+</div>
+<div class="ind1"><p>È lo <a href="#schema-scambio" data-go="schema-scambio">Scambio con variabile ausiliaria</a> esteso a tre variabili: un valore va messo al sicuro prima che un assegnamento lo copra. Chiediti quale dei tre valori viene coperto per primo.</p></div>
+<div class="ind2"><p>Il primo valore coperto è quello di <code>*a</code>, che si mette al sicuro: <code>t = *a</code>. Poi <code>*a = *b</code> (il vecchio <code>*b</code> ora si può coprire), <code>*b = *c</code> e infine <code>*c = t</code>. Nel main la chiamata, con gli indirizzi, si ripete per <code>i</code> da 0 a <code>k - 1</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Come nello scambio, un assegnamento copre il valore precedente della variabile a sinistra: gli assegnamenti vanno ordinati in modo che nessun valore ancora necessario venga coperto. Si copre per prima <code>*a</code>, il cui valore va al sicuro in <code>t</code>; poi <code>*a</code> riceve <code>*b</code>, che è libero perché copiato, e <code>*b</code> riceve <code>*c</code>, che a sua volta lo è. Per ultima <code>*c</code> riceve <code>t</code>. Dopo tre rotazioni ogni valore ha fatto il giro completo e le variabili tornano come all'inizio (secondo caso di prova); con <code>k</code> = 0 il ciclo non esegue nessuna chiamata. Con 5 5 9 e <code>k</code> = 2: dopo la prima rotazione 5 9 5, dopo la seconda 9 5 5.</p><!--code:palestra/051.c#main--></details>
+</div>
