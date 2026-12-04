@@ -115,5 +115,20 @@ if comp 11_F_1.c; then
    caso 11_F_1.c $'1 3\n1 2 3\n' $'nessuna riga contenuta in un\'altra\n' $'<div><code>1 3↵1 2 3</code> → <code>nessuna riga contenuta in un\'altra</code></div>'
    caso 11_F_1.c $'2 3\n7 8 9\n9 9 7\n' $'riga 1 contenuta nella riga 0\n' $'<div><code>2 3↵7 8 9↵9 9 7</code> → <code>riga 1 contenuta nella riga 0</code></div>'
 fi
+if comp 11_R_1.c; then
+   caso 11_R_1.c $'3 3\n5 5 5\n1 1 1\n2 3 4\n' $'1 1 1\n2 3 4\n5 5 5\n' $'<div><code>3 3↵5 5 5↵1 1 1↵2 3 4</code> → <code>1 1 1↵2 3 4↵5 5 5</code></div>'
+   caso 11_R_1.c $'1 3\n7 8 9\n' $'7 8 9\n' $'<div><code>1 3↵7 8 9</code> → <code>7 8 9</code></div>'
+   caso 11_R_1.c $'3 1\n9\n4\n6\n' $'4\n6\n9\n' $'<div><code>3 1↵9↵4↵6</code> → <code>4↵6↵9</code></div>'
+fi
+if comp 11_R_2.c; then
+   caso 11_R_2.c $'2 3\n12 18 30\n7 14 21\n' $'riga 0: 6\nriga 1: 7\ncolonna 0: 1\ncolonna 1: 2\ncolonna 2: 3\n' $'<div><code>2 3↵12 18 30↵7 14 21</code> → <code>riga 0: 6↵riga 1: 7↵colonna 0: 1↵colonna 1: 2↵colonna 2: 3</code></div>'
+   caso 11_R_2.c $'1 1\n9\n' $'riga 0: 9\ncolonna 0: 9\n' $'<div><code>1 1↵9</code> → <code>riga 0: 9↵colonna 0: 9</code></div>'
+   caso 11_R_2.c $'2 2\n1 1\n5 5\n' $'riga 0: 1\nriga 1: 5\ncolonna 0: 1\ncolonna 1: 1\n' $'<div><code>2 2↵1 1↵5 5</code> → <code>riga 0: 1↵riga 1: 5↵colonna 0: 1↵colonna 1: 1</code></div>'
+fi
+if comp 11_R_3.c; then
+   caso 11_R_3.c $'3 4\n1 3 5 7\n2 3 6 9\n4 8 10 12\n3\n' $'riga 0 colonna 1\nriga 1 colonna 1\n' $'<div><code>3 4↵1 3 5 7↵2 3 6 9↵4 8 10 12↵3</code> → <code>riga 0 colonna 1↵riga 1 colonna 1</code></div>'
+   caso 11_R_3.c $'2 2\n1 2\n3 4\n5\n' $'assente\n' $'<div><code>2 2↵1 2↵3 4↵5</code> → <code>assente</code></div>'
+   caso 11_R_3.c $'3 4\n1 3 5 7\n2 3 6 9\n4 8 10 12\n12\n' $'riga 2 colonna 3\n' $'<div><code>3 4↵1 3 5 7↵2 3 6 9↵4 8 10 12↵12</code> → <code>riga 2 colonna 3</code></div>'
+fi
 rm -rf "$T"
 if [ $fail -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO ERRORI"; exit 1; fi

@@ -115,5 +115,32 @@ compila 13_F_1 && {
    prova 13_F_1 '100' '108\n104'
 }
 
+HTML=${ROOT}/site/ex/13_puntatori.html
+nellhtml() { grep -qF -- "$1" "$HTML" || { echo "CASO NON PRESENTE NELL'HTML: $1"; ok=0; }; }
+compila 13_R_1 && {
+   prova 13_R_1 '4\n3 1 4 2' '1 2 3 4\nscambi: 3'
+   nellhtml '<div><code>4↵3 1 4 2</code> → <code>1 2 3 4↵scambi: 3</code></div>'
+   prova 13_R_1 '1\n7' '7\nscambi: 0'
+   nellhtml '<div><code>1↵7</code> → <code>7↵scambi: 0</code></div>'
+   prova 13_R_1 '3\n1 2 3' '1 2 3\nscambi: 0'
+   nellhtml '<div><code>3↵1 2 3</code> → <code>1 2 3↵scambi: 0</code></div>'
+}
+compila 13_R_2 && {
+   prova 13_R_2 '2 8 1011' '13'
+   nellhtml '<div><code>2 8 1011</code> → <code>13</code></div>'
+   prova 13_R_2 '8 2 17' '1111'
+   nellhtml '<div><code>8 2 17</code> → <code>1111</code></div>'
+   prova 13_R_2 '9 3 0' '0'
+   nellhtml '<div><code>9 3 0</code> → <code>0</code></div>'
+}
+compila 13_R_3 && {
+   prova 13_R_3 '4 9 7 9 0' 'primo: 9 secondo: 9'
+   nellhtml '<div><code>4 9 7 9 0</code> → <code>primo: 9 secondo: 9</code></div>'
+   prova 13_R_3 '-5 -2 -9 0' 'primo: -2 secondo: -5'
+   nellhtml '<div><code>-5 -2 -9 0</code> → <code>primo: -2 secondo: -5</code></div>'
+   prova 13_R_3 '5 0' 'servono almeno due numeri'
+   nellhtml '<div><code>5 0</code> → <code>servono almeno due numeri</code></div>'
+}
+
 rm -rf "$TMP"
 if [ $ok -eq 1 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO TEST FALLITI"; exit 1; fi
