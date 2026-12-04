@@ -2,7 +2,9 @@
 """Metadati degli esercizi: legge le scale (site/ex, o site/ch se la scala sta nella lezione) e la palestra.
 
 Uso: python3 -I tools/novice/exmeta.py [--root RADICE]   (stampa il numero di esercizi per lezione)
-API: load(root) -> list[Ex]; Ex = dict con id, g, usa, schemi, lez, file, ordine, titolo, prova, codice, blocchi
+API: load(root) -> list[Ex]; Ex = dict con id, g, usa, schemi, lez, carta, file, ordine, titolo, prova, codice, blocchi
+(carta: l'esercizio ha `data-carta="1"`, cioe' si fa su carta o al terminale e le righe "Prova con" non sono
+ingresso/uscita di un programma dello studente; il cancello non le esegue.)
 (casi: i casi completi con file e argv; blocchi: quali tra ind1, ind2, sol sono presenti, per la palestra).
 """
 import argparse
@@ -139,6 +141,7 @@ def _esercizi(testo, file, lez_file, ordine):
             "id": attr["data-id"], "g": attr.get("data-g", ""),
             "usa": _lista(attr.get("data-usa")), "schemi": _lista(attr.get("data-schemi")),
             "lez": _lista(attr["data-lez"]) if "data-lez" in attr else lez_file,
+            "carta": attr.get("data-carta") == "1",
             "file": file, "ordine": ordine + len(out), "titolo": titolo,
             "prova": _prova(blocco), "casi": _casi(blocco), "codice": codice,
             "blocchi": [b for b in ("ind1", "ind2", "sol") if re.search(r'class="%s"' % b, blocco)],
@@ -173,6 +176,10 @@ def main(argv=None):
         ex = load(a.root)
     except ValueError as e:
         print("ERRORE:", e)
+        return 1
+    senza = [e["id"] for e in ex if not e["codice"] and not e["carta"]]
+    if senza:  # senza soluzione in C l'esercizio e' su carta: va dichiarato con data-carta="1"
+        print("ERRORE: esercizi senza codice nella soluzione e senza data-carta=\"1\": " + ", ".join(senza))
         return 1
     conta = {}
     for e in ex:

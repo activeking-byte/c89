@@ -3,7 +3,7 @@
 
 <h3 class="step">Gradino 0 · base base</h3>
 
-<div class="ex" data-id="18.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Pila o heap</div>
+<div class="ex" data-id="18.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Pila o heap</div>
 <p>Una funzione contiene il frammento <code>int a; int *p; p = malloc(sizeof(int)); *p = 5; a = 7;</code>. Per ciascuno dei dati seguenti indica se si trova nella pila o nello heap.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a</code> → <code>pila</code></div>
@@ -53,7 +53,7 @@
 <details><summary>Soluzione</summary><p>Rispetto a un int cambia solo il tipo: <code>sizeof(Punto)</code> comprende entrambi i campi. Il puntatore p indica la struct nello heap e i campi si raggiungono con la freccia della lezione 15: <code>p-&gt;x</code> è <code>(*p).x</code>. Una sola free libera la struct intera.</p><!--code:ex/18_0_5.c#main--></details>
 </div>
 
-<div class="ex" data-id="18.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Quando un blocco diventa spazzatura</div>
+<div class="ex" data-id="18.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Quando un blocco diventa spazzatura</div>
 <p>Per ciascuno dei frammenti seguenti, in cui <code>p</code> e <code>q</code> sono di tipo <code>int *</code>, indica quanti blocchi alla fine non sono più raggiungibili da nessun puntatore e non sono stati liberati.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>p = malloc(sizeof(int)); p = malloc(sizeof(int)); free(p);</code> → <code>1 blocco di spazzatura</code></div>
@@ -83,7 +83,7 @@
 <details><summary>Soluzione</summary><p>Rispetto a 1.1 cambia solo il tipo: <code>sizeof(Data)</code> chiede lo spazio per tutti e tre i campi insieme. Ai campi del blocco si accede con <code>-&gt;</code> (lezione 15), perché p è un puntatore alla struct; <code>&amp;p-&gt;giorno</code> è l'indirizzo del campo giorno, da passare a scanf. Un'unica free restituisce l'intera struct.</p><!--code:ex/18_1_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="18.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Su carta: chi diventa spazzatura</div>
+<div class="ex" data-id="18.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Su carta: chi diventa spazzatura</div>
 <p>Considera il frammento seguente; i blocchi creati alle righe 2, 3 e 7 si chiamano A, B e C.</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 q = malloc(sizeof(int));</code><br><code>4 *p = 1;</code><br><code>5 *q = 2;</code><br><code>6 p = q;</code><br><code>7 q = malloc(sizeof(int));</code><br><code>8 free(p);</code></p>
 <p>Disegna, dopo le righe 3, 6, 7 e 8, a quale blocco punta ciascun puntatore e quali blocchi sono ancora allocati. Indica in quale riga un blocco diventa spazzatura, quale blocco è ancora allocato alla fine e quale istruzione manca per non lasciare memoria occupata. I casi qui sotto sono frammenti più piccoli, con la risposta, per verificare di aver capito la definizione.</p>
@@ -100,7 +100,7 @@
 <tr><td>8</td><td>B (liberato)</td><td>C</td><td>A (spazzatura), C</td></tr></table></details>
 </div>
 
-<div class="ex" data-id="18.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Su carta: riferimenti fluttuanti</div>
+<div class="ex" data-id="18.1.4" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Su carta: riferimenti fluttuanti</div>
 <p>Considera i due frammenti seguenti. Il primo:</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 *p = 7;</code><br><code>4 q = p;</code><br><code>5 free(p);</code><br><code>6 p = NULL;</code><br><code>7 printf("%d\n", *q);</code></p>
 <p>Il secondo è una funzione: <code>int *F(void) { int x = 5; return &amp;x; }</code>, chiamata con <code>r = F(); printf("%d\n", *r);</code>. Per ciascun frammento indica quale puntatore è fluttuante, da quale riga, e perché il programma ha un comportamento non prevedibile anche se può capitare che stampi il valore "giusto".</p>
@@ -155,7 +155,7 @@
 <details><summary>Soluzione</summary><p>Per allocare la misura esatta bisogna conoscerla prima di chiamare malloc: perciò una prima scansione conta i pari, poi si alloca, poi una seconda scansione li copia con due indici, la copia selettiva della lezione 9. Come in 2.1, l'array creato sopravvive alla funzione e lo libera il main. La lunghezza è un secondo risultato e torna attraverso il puntatore pm (lezione 14).</p><!--code:ex/18_2_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="18.2.4" data-g="2" data-usa="18.1.3,18.1.4" data-schemi=""><div class="et"><span>2.4</span>Su carta: trova e correggi</div>
+<div class="ex" data-id="18.2.4" data-g="2" data-carta="1" data-usa="18.1.3,18.1.4" data-schemi=""><div class="et"><span>2.4</span>Su carta: trova e correggi</div>
 <p class="uses">Parte da: 1.3, 1.4</p>
 <p>Il frammento seguente dovrebbe creare in q una copia del valore di p, incrementarla, stampare 11 e liberare tutta la memoria:</p>
 <p><code>1 int *p, *q;</code><br><code>2 p = malloc(sizeof(int));</code><br><code>3 q = malloc(sizeof(int));</code><br><code>4 *p = 10;</code><br><code>5 q = p;</code><br><code>6 free(p);</code><br><code>7 *q = *q + 1;</code><br><code>8 printf("%d\n", *q);</code><br><code>9 free(q);</code></p>

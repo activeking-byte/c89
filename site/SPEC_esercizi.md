@@ -114,6 +114,7 @@ Ogni `<div class="ex">` porta quattro attributi, letti da `tools/novice/exmeta.p
 - `data-g`: il gradino, cioè `0`, `1`, `2`, `3`, `F` o `R`.
 - `data-usa`: id completi, separati da virgola, degli esercizi su cui l'esercizio si appoggia. Si ricavano dal testo ("Parte da: 1.2", "Si costruisce con: 1.3, 2.2", "riusa 2.1", "dell'esercizio 1.4 della lezione 13") e mai oltre: se il testo non cita un esercizio precedente il valore è vuoto (`data-usa=""`). I riferimenti a lezioni senza un id preciso ("la fusione della lezione 9") e quelli ai file degli appunti del corso non entrano. Ogni id citato esiste e viene prima nell'ordine di pagina.
 - `data-schemi`: id degli schemi usati, separati da virgola; vuoto finché non esiste il catalogo degli schemi.
+- `data-carta="1"`: l'esercizio si fa su carta o al terminale (lezioni 01, 03, 02b, tracciamenti e "prevedi che cosa stampa", esercizi di sola memoria come 18.0.1) e la sua soluzione non ha codice C da mostrare. Le righe "Prova con" servono allo studente per controllare il metodo e non sono ingresso/uscita di un programma suo: `gate.py` non le esegue e, dato un `.c`, lo compila soltanto, poi stampa "esercizio su carta: confronta con la soluzione" ed esce con 0. Regola controllata da `exmeta.py`: un esercizio senza `<!--code:…-->` nella soluzione deve avere `data-carta="1"`; uno con soluzione in C non lo ha.
 - Solo palestra: `data-lez="05,08"`, le lezioni di cui servono i contenuti.
 
 Nella scala di una lezione l'esercizio ha `lez` pari alla sola lezione corrente. Un esercizio senza `data-id` è un errore.

@@ -98,6 +98,18 @@ class LoadTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 exmeta.load(root)
 
+    def test_carta_e_controllo_senza_codice(self):
+        ex = ('<div class="ex" data-id="08.0.1" data-g="0" data-carta="1"><div class="et"><span>0.1</span>A</div></div>\n'
+              '<div class="ex" data-id="08.0.2" data-g="0"><div class="et"><span>0.2</span>B</div></div>\n')
+        with tempfile.TemporaryDirectory() as root:
+            scrivi(root, "site/ch/08_array.html", CH)
+            scrivi(root, "site/ex/08_array.html", ex)
+            e = exmeta.load(root)
+            self.assertEqual([x["carta"] for x in e], [True, False])
+            self.assertEqual(exmeta.main(["--root", root]), 1)  # 08.0.2 non ha codice ne' data-carta
+            scrivi(root, "site/ex/08_array.html", ex.replace('data-g="0"><div class="et"><span>0.2', 'data-g="0" data-carta="1"><div class="et"><span>0.2'))
+            self.assertEqual(exmeta.main(["--root", root]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
