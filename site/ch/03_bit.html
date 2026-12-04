@@ -14,7 +14,7 @@
 <table><tr><th>n</th><th>156</th><th>78</th><th>39</th><th>19</th><th>9</th><th>4</th><th>2</th><th>1</th></tr>
 <tr><td>n % 2</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>
 <p>Letti da destra: <code>10011100</code> = 128 + 16 + 8 + 4 = 156. È lo stesso ragionamento che ritroverai nel programma che stampa le cifre di un numero in qualunque base (lezioni 7 e 17).</p>
-<div class="pq"><b>PERCHÉ L'ESADECIMALE</b>16 = 2<sup>4</sup>, quindi una cifra esadecimale corrisponde esattamente a 4 bit, sempre gli stessi. <code>1001 1100</code> è <code>9C</code>: si traduce a gruppi senza fare conti. L'ottale fa lo stesso con gruppi di 3 bit.</div>
+<div class="pq"><b>PERCHÉ L'ESADECIMALE</b>16 = 2<sup>4</sup>, quindi una cifra esadecimale corrisponde esattamente a 4 bit, sempre gli stessi. Le cifre oltre il 9 sono le lettere <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, che valgono 10, 11, 12, 13, 14, 15; ogni cifra, lettera compresa, si scrive su 4 bit come le altre. <code>1001 1100</code> è <code>9C</code>: si traduce a gruppi senza fare conti. L'ottale fa lo stesso con gruppi di 3 bit.</div>
 
 <h2>3. Il limite: il contachilometri</h2>
 <p>Con n bit il numero più grande è quello con tutti i bit a 1, e vale 2<sup>n</sup> − 1: aggiungendogli 1 i riporti attraversano tutti i bit e si otterrebbe un 1 seguito da n zeri, cioè 2<sup>n</sup>. Ma quel bit in più non c'è posto per scriverlo: <strong>si perde</strong>. Con 8 bit, 255 + 1 dà 0, proprio come un contachilometri a sei cifre che passa da 999999 a 000000. Questo è l'<em>overflow</em>: il circuito non segnala nulla, semplicemente il risultato riparte da zero.</p>
