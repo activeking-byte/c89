@@ -2,7 +2,7 @@
 
 help:
 	@echo "make build   - genera dist/C89_piramide.html"
-	@echo "make test    - esegue tutti i test delle soluzioni (code/ex/test_NN.sh, del codice degli schemi (code/schemi/test.sh) e della palestra (code/palestra/test.sh)"
+	@echo "make test    - esegue tutti i test delle soluzioni (code/ex/test_NN.sh), del codice degli schemi (code/schemi/test.sh) e della palestra (code/palestra/test.sh)"
 	@echo "make audit   - controlla l'ordine dei concetti nelle lezioni"
 	@echo "make trace NAME=t05_somma INPUT='4 7 2 -1' - rigenera una traccia (serve gdb)"
 	@echo "make check-syntax - controlla che il codice mostrato non usi costrutti non ancora spiegati (usa novice-views)"

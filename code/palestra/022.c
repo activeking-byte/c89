@@ -13,10 +13,11 @@ int main()
       somma = somma + d * d * d;
       m = m / 10;
    }
+   printf("%d ", somma);
    if (somma == n)
-      printf("si\n");
+      printf("uguale\n");
    else
-      printf("no\n");
+      printf("diversa\n");
    return 0;
 }
 /*@end*/
