@@ -44,7 +44,7 @@ Playwright già installato per il test della palestra, GitHub Actions per Pages.
 ### Task 1: Strumenti di verifica nel repository e laboratorio spostato a 02b
 
 **Files:**
-- Create: `tools/novice/` copiando da `/tmp/claude-0/-home-user/135d11d0-6687-5800-ba4e-dc24f0c7bf9a/scratchpad/tool/` i file `ctok.py extract.py prose.py student_view.py dictionary.py check.py gate.py vocab.json explained_A.json explained_B.json explained_C.json explained_D.json`
+- Create: `tools/novice/` copiando da `<scratchpad>/tool/` i file `ctok.py extract.py prose.py student_view.py dictionary.py check.py gate.py vocab.json explained_A.json explained_B.json explained_C.json explained_D.json`
 - Create: `tools/novice/test_ctok.py`, `tools/novice/README.md` (cosa fa ogni script, 10 righe)
 - Rename: `site/ch/03b_lab.html` → `site/ch/02b_lab.html`; se esiste `site/ex/03b_lab.html` idem; `code/ex/03b_*` → `code/ex/02b_*` e riferimenti
 - Modify: meta della lab (`"n":"2b"`), `site/ch/02_programma.html` (frase: gli esercizi si compilano dopo il laboratorio, lezione 2b), chiavi `03b_lab` → `02b_lab` in `explained_*.json`
