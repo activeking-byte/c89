@@ -21,6 +21,7 @@
 
 <h2>Quando la parte residua non basta: il parametro in più</h2>
 <p>Problema: la stringa contiene almeno N minuscole consecutive? Se una chiamata riceve solo "mo" di "erAvamo", non sa che prima c'erano già "va". Serve un parametro <code>k</code>: quante minuscole consecutive terminano subito prima della parte ricevuta (0 alla chiamata esterna). I casi base sono due e <strong>l'ordine conta</strong>: prima "k ≥ N → 1" (la sequenza può completarsi sull'ultimo carattere), poi "stringa finita → 0".</p>
+<p class="schref">Scheda dello schema: <a href="#schema-accumulo" data-go="schema-accumulo">Parametro in più nella ricorsione</a>.</p>
 <!--code:c07_ricorsione.c#almenon|Almeno N minuscole consecutive-->
 
 <div class="note"><b>Note sul materiale.</b> Nel materiale del corso (tabella nella lezione 21): il codice riassuntivo di <code>AlmenoNconsecutivi</code> non ha i casi base; nella variante per i negativi c'è <code>if(A &lt; 0)</code> invece di <code>if(*A &lt; 0)</code>; in <code>InvertiCond</code> manca <code>m = InvertiCond();</code>; in <code>MaxLocRic</code> manca <code>successivo = *(S+1);</code>. Le versioni qui sotto sono corrette e verificate.</div>
