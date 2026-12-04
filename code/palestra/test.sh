@@ -77,6 +77,10 @@ while IFS=$'\x1f' read -r prog inp out args fin fout; do
    atteso=$(printf '%b' "$out")
    # shellcheck disable=SC2086
    ottenuto=$(cd "$d" && printf '%b\n' "$inp" | timeout 10 "$TMP/$prog" $args)
+   rc=$?
+   if [ "$rc" -ge 124 ]; then
+      echo "USCITA ANOMALA $prog (stato $rc: segnale o tempo scaduto): input [$inp]"; fail=1
+   fi
    if [ "$ottenuto" != "$atteso" ]; then
       echo "FALLITO $prog: input [$inp] argomenti [$args]"
       echo "   atteso:   [$atteso]"
