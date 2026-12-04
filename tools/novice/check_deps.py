@@ -6,7 +6,9 @@ API: problemi(root) -> list[str], una riga per problema, che inizia con l'id del
 Regole: (a) ogni id in `usa` esiste e ha `ordine` minore; (b) ogni schema esiste e la sua lezione di
 introduzione e' <= la lezione dell'esercizio (palestra: la massima in `lez`); (c) il codice mostrato
 come soluzione (il frammento, come lo vede lo studente) non ha rifiuti da gate.check_code; (d) id duplicati;
-(e) il codice di ogni scheda degli schemi (site/schemi) non ha rifiuti fino alla lezione dello schema.
+(e) il codice di ogni scheda degli schemi (site/schemi) non ha rifiuti fino alla lezione dello schema;
+(f) palestra: id `P.NNN`, difficolta' in 0-3 o F, `data-lez` non vuoto con lezioni esistenti, e i blocchi
+`ind1`, `ind2`, `details.sol`; il codice della soluzione e' gated contro la lezione piu' avanzata di `data-lez`.
 Serve tools/novice/build (make novice-views) per la regola (c).
 """
 import argparse
@@ -73,6 +75,8 @@ def problemi(root):
                 out.append("%s: usa %s, che è inesistente" % (e["id"], u))
             elif t["ordine"] >= e["ordine"]:
                 out.append("%s: usa %s, che è successivo" % (e["id"], u))
+        if e["file"].replace(os.sep, "/").startswith("site/palestra/"):
+            out += _palestra(e, pos)
         ultima = max((l for l in e["lez"] if l in pos), key=pos.get, default=None)
         for s in e["schemi"]:
             if s not in catalogo:
@@ -92,6 +96,29 @@ def problemi(root):
             for f in sorted(rifiutati, key=rifiutati.get):
                 out.append("%s: %s usa %s non spiegato fino a %s" % (e["id"], rif, f, lez[ultima]))
     out += _codice_schemi(root, lez)
+    return out
+
+
+_P_ID = re.compile(r"P\.\d{3}$")
+
+
+def _palestra(e, pos):
+    """Regola (f): controlli di forma sugli esercizi della palestra."""
+    out = []
+    if not _P_ID.match(e["id"]):
+        out.append("%s: id della palestra non nella forma P.NNN" % e["id"])
+    if e["g"] not in ("0", "1", "2", "3", "F"):
+        out.append("%s: difficoltà %r non valida (0, 1, 2, 3 o F)" % (e["id"], e["g"]))
+    if not e["lez"]:
+        out.append("%s: data-lez mancante o vuoto" % e["id"])
+    for l in e["lez"]:
+        if l not in pos:
+            out.append("%s: data-lez cita la lezione %s, che è inesistente" % (e["id"], l))
+    for b, nome in (("ind1", "Indizio 1"), ("ind2", "Indizio 2"), ("sol", "soluzione")):
+        if b not in e["blocchi"]:
+            out.append("%s: manca il blocco %s (%s)" % (e["id"], b, nome))
+    if not e["prova"]:
+        out.append("%s: manca il riquadro Prova con" % e["id"])
     return out
 
 

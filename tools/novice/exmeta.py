@@ -2,7 +2,8 @@
 """Metadati degli esercizi: legge le scale (site/ex, o site/ch se la scala sta nella lezione) e la palestra.
 
 Uso: python3 -I tools/novice/exmeta.py [--root RADICE]   (stampa il numero di esercizi per lezione)
-API: load(root) -> list[Ex]; Ex = dict con id, g, usa, schemi, lez, file, ordine, titolo, prova, codice.
+API: load(root) -> list[Ex]; Ex = dict con id, g, usa, schemi, lez, file, ordine, titolo, prova, codice, blocchi
+(blocchi: quali tra ind1, ind2, sol sono presenti, per la palestra).
 """
 import argparse
 import glob
@@ -54,7 +55,7 @@ def _esercizi(testo, file, lez_file, ordine):
         if "data-id" not in attr:
             raise ValueError("%s: esercizio senza data-id (%s)" % (file, titolo))
         codice = []
-        for d in re.finditer(r"<details>.*?</details>", blocco, re.S):
+        for d in re.finditer(r"<details[^>]*>.*?</details>", blocco, re.S):
             codice += re.findall(r"<!--code:([\w./]+#\w+)(?:\|.*?)?-->", d.group(0))
         out.append({
             "id": attr["data-id"], "g": attr.get("data-g", ""),
@@ -62,6 +63,7 @@ def _esercizi(testo, file, lez_file, ordine):
             "lez": _lista(attr["data-lez"]) if "data-lez" in attr else lez_file,
             "file": file, "ordine": ordine + len(out), "titolo": titolo,
             "prova": _prova(blocco), "codice": codice,
+            "blocchi": [b for b in ("ind1", "ind2", "sol") if re.search(r'class="%s"' % b, blocco)],
         })
     return out
 
