@@ -63,8 +63,10 @@ I workflow GitHub (`.github/workflows/pages.yml`) eseguono `make all` e pubblica
 - `check_deps.py` (make check-deps): coerenza di `usa`, schemi e codice di soluzioni e schede.
 - `exmeta.py`: metadati degli esercizi (id, gradino, `usa`, `schemi`, lezione, prova) per scale e palestra.
 - `schemi.py`: lettura delle schede degli schemi.
-- `gate.py LEZIONE ESERCIZIO SOL.c`: rifiuta soluzioni con costrutti non spiegati, compila in C89 e prova i
-  casi "Prova con"; serve a collaudare con lo studente vincolato.
+- `gate.py ID SOL.c` (es. `08.2.1`, `20.0.3`, `P.017`): trova l'esercizio con `exmeta.load` (scale, lezione 20, palestra: la
+  lezione è il massimo di `data-lez`), rifiuta soluzioni con costrutti non spiegati, compila in C89 e prova i casi
+  "Prova con" (anche con file e `argv`); serve a collaudare con lo studente vincolato. La vista studente
+  (`build/student/NN_*.txt`) include schede degli schemi e palestra, senza soluzioni.
 - `test_palestra.js`: prova nel browser (make test-ui).
 
 ## Formato dei test

@@ -3,7 +3,7 @@
 
 Uso: python3 -I tools/novice/exmeta.py [--root RADICE]   (stampa il numero di esercizi per lezione)
 API: load(root) -> list[Ex]; Ex = dict con id, g, usa, schemi, lez, file, ordine, titolo, prova, codice, blocchi
-(blocchi: quali tra ind1, ind2, sol sono presenti, per la palestra).
+(casi: i casi completi con file e argv; blocchi: quali tra ind1, ind2, sol sono presenti, per la palestra).
 """
 import argparse
 import glob
@@ -46,6 +46,84 @@ def _prova(blocco):
     return casi
 
 
+_COPPIA = re.compile(r"<code>([^<]*)</code>: <code>([^<]*)</code>")
+_LIBERA = re.compile(r"(?<![\w>])([\w]+\.[a-z]+): <code>([^<]*)</code>")
+_CONTIENE = re.compile(r"([\w]+\.[a-z]+) contiene già <code>([^<]*)</code>")
+_VUOTO = re.compile(r"(?<!\w)([\w]+\.[a-z]+) vuoto")
+_ASSENTE = re.compile(r"(?<!\w)([\w]+\.[a-z]+) assente")
+_INPUT = re.compile(r"input <code>([^<]*)</code>")
+_UNO = re.compile(r"<code>([^<]*)</code>")
+_NON_AUTOMATICI = ("stesso file", "eseguito di nuovo", "contiene l'int", "byte", "senza a capo", "./")
+
+
+def _t(x):
+    return html.unescape(x).replace("↵", "\n")
+
+
+def _lato(s, destro):
+    """Un lato di una riga "Prova con" -> (testo, file, assenti); file = nome -> contenuto.
+
+    Forma di code/palestra/test.sh: `<code>testo</code> (<code>file</code>: <code>contenuto</code>, ...)`;
+    il file `argv` contiene gli argomenti. Forma libera della lezione 20: `file: <code>c</code>`,
+    `file vuoto`, `file assente`, `file contiene già <code>c</code>`, `input <code>x</code>`,
+    `<code>file: c</code>` da solo (a destra: `uscita; file: c`)."""
+    file, assenti, testo = {}, [], None
+    for a, b in _COPPIA.findall(s):
+        file[html.unescape(a)] = _t(b)
+    s = _COPPIA.sub("", s)
+    for rx in (_CONTIENE, _LIBERA):
+        for a, b in rx.findall(s):
+            file[a] = _t(b)
+        s = rx.sub("", s)
+    for a in _VUOTO.findall(s):
+        file[a] = ""
+    s = _VUOTO.sub("", s)
+    for a in _ASSENTE.findall(s):
+        assenti.append(a)
+    s = _ASSENTE.sub("", s)
+    m = _INPUT.search(s)
+    if m:
+        testo = _t(m.group(1))
+        s = _INPUT.sub("", s)
+    codes = _UNO.findall(s)
+    if codes and testo is None:
+        c = html.unescape(codes[0])
+        if not destro and re.match(r"[\w]+\.[a-z]+: ", c):  # lezione 20: `file: contenuto` da solo a sinistra
+            nome, cont = c.split(": ", 1)
+            file[nome] = _t(cont)
+        else:
+            parti = re.split(r"; (?=[\w]+\.[a-z]+: )", c) if destro else [c]
+            testo = _t(parti[0]) if parti[0] != "—" else ""
+            for p in parti[1:]:
+                nome, cont = p.split(": ", 1)
+                file[nome] = _t(cont)
+    return testo or "", file, assenti
+
+
+def _casi(blocco):
+    """Casi "Prova con" completi: lista di dict {inp, args, fin, out, fout, assenti} o {saltato}."""
+    m = re.search(r'<div class="prova">(.*?)\n</div>', blocco, re.S)
+    casi = []
+    for r in re.finditer(r"<div>(.*?)</div>", m.group(1) if m else "", re.S):
+        riga = r.group(1)
+        if " → " not in riga:
+            continue
+        sx, dx = riga.split(" → ", 1)
+        if any(k in riga for k in _NON_AUTOMATICI):
+            casi.append({"saltato": re.sub("<[^>]+>", "", html.unescape(riga))})
+            continue
+        inp, fin, assenti = _lato(sx, False)
+        out, fout, _ = _lato(dx, True)
+        args = ""
+        if "argv" in fin:
+            args = fin.pop("argv").replace("\n", " ")
+        if ".bin" in blocco and not fin and not assenti:  # il file binario viene da un altro esercizio
+            casi.append({"saltato": re.sub("<[^>]+>", "", html.unescape(riga))})
+            continue
+        casi.append({"inp": inp, "args": args, "fin": fin, "out": out, "fout": fout, "assenti": assenti})
+    return casi
+
+
 def _esercizi(testo, file, lez_file, ordine):
     out = []
     for attr, blocco in _blocchi(testo):
@@ -62,7 +140,7 @@ def _esercizi(testo, file, lez_file, ordine):
             "usa": _lista(attr.get("data-usa")), "schemi": _lista(attr.get("data-schemi")),
             "lez": _lista(attr["data-lez"]) if "data-lez" in attr else lez_file,
             "file": file, "ordine": ordine + len(out), "titolo": titolo,
-            "prova": _prova(blocco), "codice": codice,
+            "prova": _prova(blocco), "casi": _casi(blocco), "codice": codice,
             "blocchi": [b for b in ("ind1", "ind2", "sol") if re.search(r'class="%s"' % b, blocco)],
         })
     return out
