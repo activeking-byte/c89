@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.026" data-g="1" data-lez="06,08" data-schemi="massimo,precedente" data-usa=""><div class="et"><span>P.026</span>Il salto più grande</div>
+<p>Leggi un intero <code>n</code> da 2 a 100, poi <code>n</code> misure intere comprese tra -1000 e 1000. Stampa il salto più grande, cioè il massimo, tra tutte le coppie di misure consecutive, del valore assoluto della differenza <code>V[i + 1] - V[i]</code>. Non usare funzioni di libreria: il valore assoluto si ottiene cambiando segno quando la differenza è negativa. Per esempio, con 3 9 4 5 le differenze sono 6, -5, 1, i salti sono 6, 5, 1 e si stampa 6.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵3 9 4 5</code> → <code>6</code></div>
+<div><code>2↵5 5</code> → <code>0</code></div>
+<div><code>3↵-5 4 -1</code> → <code>9</code></div>
+<div><code>5↵10 7 4 1 -2</code> → <code>3</code></div>
+</div>
+<div class="ind1"><p>Due schemi insieme: il confronto tra elementi vicini è <a href="#schema-precedente" data-go="schema-precedente">Confronto con il precedente</a> (qui si guarda l'elemento e il suo successivo) e il salto più grande si cerca con <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a>. Chiediti da quale valore far partire il massimo: i salti non sono mai negativi.</p></div>
+<div class="ind2"><p>Stato: <code>max</code> = il salto più grande tra le coppie già esaminate. Inizio: <code>max = 0</code>. Passo: per <code>i</code> da 0 a <code>n - 2</code>, <code>d = V[i + 1] - V[i]</code>; se <code>d</code> è negativo diventa <code>-d</code>; se <code>d &gt; max</code>, <code>max = d</code>. Fine: dopo la coppia <code>(n - 2, n - 1)</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Gli <code>n</code> dati formano <code>n - 1</code> coppie di elementi consecutivi: per questo il ciclo va da 0 a <code>n - 2</code>, e <code>V[i + 1]</code> esiste sempre. La differenza può essere negativa, ma il salto è la sua distanza da zero, quindi si cambia segno quando serve. Il massimo parte da 0 perché nessun salto è minore di 0: con due misure uguali il risultato resta 0. Con -5, 4, -1 i salti sono 9 e 5, e il massimo è 9.</p><!--code:palestra/026.c#main--></details>
+</div>
