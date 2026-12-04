@@ -11,8 +11,11 @@ file in `dist/`: si modificano le sorgenti e si ricompila.
 
 ```
 make build                 # genera dist/C89_piramide.html
-make test                  # compila ed esegue tutte le soluzioni contro i casi "Prova con"
+make test                  # soluzioni (code/ex/test_NN.sh), schemi (code/schemi/test.sh), palestra (code/palestra/test.sh)
 make audit                 # controlla che nessuna lezione usi concetti spiegati dopo
+make novice-views          # rigenera tools/novice/build (used.json, prose/, student/)
+make check-syntax          # test di tools/novice + check.py: il codice mostrato non usa costrutti non spiegati
+make check-deps            # check_deps.py: dipendenze tra esercizi (usa), schemi, codice di soluzioni e schede
 make trace NAME=t05_somma INPUT="4 7 2 -1"   # rigenera una traccia passo-passo (serve gdb)
 make all                   # test + check-syntax + check-deps + audit + build
 make test-ui               # prova la palestra nel browser (serve node + playwright; non è in all)
@@ -20,6 +23,7 @@ make test-ui               # prova la palestra nel browser (serve node + playwri
 
 Requisiti: python3, gcc, bash; gdb solo per rigenerare le tracce; valgrind per i test delle lezioni 18-19
 (se manca, quei test vanno adattati). Le tracce già generate sono incluse in `site/tr/*.c.json`.
+I workflow GitHub (`.github/workflows/pages.yml`) eseguono `make all` e pubblicano `dist/` su Pages.
 
 ## Struttura
 
@@ -40,12 +44,37 @@ Requisiti: python3, gcc, bash; gdb solo per rigenerare le tracce; valgrind per i
 - `site/trace.sh`, `gdbtrace.py`, `post.py`, `nobuf.h`, `regen.sh` — generano le tracce eseguendo i
   programmi in gdb: righe, variabili (con "?" per i valori indeterminati), pila delle chiamate,
   heap (nodi N1, N2…, "liberato" dopo free), output.
+- `site/schemi/*.html` — schede degli schemi ricorrenti; il codice sta in `code/schemi/` e `code/schemi/test.sh`
+  lo compila (C89, zero avvisi) e ne verifica l'uscita (valgrind se c'è).
+- `site/palestra/NNN_*.html` — esercizi della palestra (id `P.NNN`), con indizi e soluzione; il codice sta in
+  `code/palestra/NNN.c` (frammento `/*@snip main*/` = programma intero). Nessun esercizio è bloccato.
 - `site/audit.py` — controllo dell'ordine dei concetti. Produce falsi positivi (es. `else if`,
   moltiplicazioni lette come puntatori): leggere le righe segnalate prima di cambiare qualcosa.
 - `site/SPEC_esercizi.md` — specifica completa delle scale di esercizi: leggerla prima di scriverne.
 - `code/` — tutto il codice C mostrato nella pagina. `c00…c10` esempi originali (funzioni con main di prova),
   `pre/` versioni con solo `main` per le lezioni 1-11, `lab/` lezione di laboratorio,
   `ex/NN_G_K.c` soluzioni delle scale (G = gradino 1/2/3/F), `ex/test_NN.sh` test per lezione.
+
+## Strumenti (`tools/novice/`, solo libreria standard, si lanciano con `python3 -I`)
+
+- `ctok.py`, `extract.py`, `prose.py`, `student_view.py`: vista dello studente (solo ciò che la prosa ha già
+  spiegato); `dictionary.py` con `explained_*.json` e `vocab.json`.
+- `check.py` (make check-syntax): esce con 1 se il codice mostrato usa feature `MAI` o `DOPO` spiegate.
+- `check_deps.py` (make check-deps): coerenza di `usa`, schemi e codice di soluzioni e schede.
+- `exmeta.py`: metadati degli esercizi (id, gradino, `usa`, `schemi`, lezione, prova) per scale e palestra.
+- `schemi.py`: lettura delle schede degli schemi.
+- `gate.py LEZIONE ESERCIZIO SOL.c`: rifiuta soluzioni con costrutti non spiegati, compila in C89 e prova i
+  casi "Prova con"; serve a collaudare con lo studente vincolato.
+- `test_palestra.js`: prova nel browser (make test-ui).
+
+## Formato dei test
+
+`code/ex/test_NN.sh` (uno per lezione) e `code/palestra/test.sh` estraggono dall'HTML i casi "Prova con" e li
+confrontano carattere per carattere con l'uscita. Una riga è
+`<div><code>input</code> (<code>nome</code>: <code>contenuto</code>, …) → <code>uscita</code> (<code>nome</code>: <code>contenuto</code>)</div>`:
+`—` = nessun input, `↵` = a capo, il nome `argv` contiene gli argomenti, un file non nominato non esiste;
+ogni caso gira in una cartella vuota e i file sono confrontati byte per byte. Un `.c` senza casi fa fallire
+il test. Dettagli in `site/SPEC_esercizi.md`.
 
 ## Regole del contenuto (richieste esplicite dello studente)
 
@@ -56,7 +85,8 @@ Requisiti: python3, gcc, bash; gdb solo per rigenerare le tracce; valgrind per i
 2. **Teoria non invasiva ma profonda.** Paragrafi brevi; ogni regola si ricava dal suo perché in pochi
    passaggi (riquadri `<div class="pq"><b>PERCHÉ …</b>…</div>`). Niente spiegazioni superficiali o
    "maccheroniche", niente frasi ad effetto, niente tono scherzoso.
-3. **Esercizi a scala.** Gradino 1 mattoni (un concetto alla volta), gradino 2 combinare (riusa
+3. **Esercizi a scala.** Gradini `0,1,2,3,F,R`; id `NN.G.K` nelle lezioni (NN = numero del file, es. `08`,
+   `02b`), `P.NNN` nella palestra. Gradino 0 (primo contatto, subito dopo la teoria), R (ripasso). Gradino 1 mattoni (un concetto alla volta), gradino 2 combinare (riusa
    esplicitamente il gradino 1), gradino 3 ragionare, problema finale di livello d'esame che dichiara
    da quali esercizi si costruisce. Ogni esercizio: testo completo con esempio, riquadro "Prova con"
    (input esatto → output esatto, con almeno un caso limite), soluzione con ragionamento prima del codice.
@@ -77,5 +107,8 @@ Requisiti: python3, gcc, bash; gdb solo per rigenerare le tracce; valgrind per i
 - I generatori usati per produrre alcuni `test_NN.sh` non sono inclusi: se modifichi un caso "Prova con"
   nell'HTML, aggiorna a mano anche il test corrispondente.
 - Nelle lezioni 18 e 19 i test richiedono valgrind.
-- La pagina pubblicata come artifact su claude.ai è una copia di `dist/C89_piramide.html`; da qui la si
-  apre direttamente nel browser.
+- Pubblicazione: repository pubblico, GitHub Pages da workflow (`dist/C89_piramide.html` come `index.html`).
+  Licenze: `LICENSE` MIT (codice, script, template), `LICENSE-contenuti` CC BY-SA 4.0 (testi).
+- Fonte dei temi d'esame, da citare accanto a essi: "testi d'esame del corso di Fondamenti di Informatica,
+  Politecnico di Milano".
+- Commit in italiano, senza righe di co-autore (preferenza dello studente).
