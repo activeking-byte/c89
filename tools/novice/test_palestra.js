@@ -80,12 +80,12 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     ok(p.errori.length === 0, 'nessun errore in console (lista)', p.errori.join(' | '));
     await p.context().close();
 
-    /* 3. #P.000 aperto direttamente */
-    p = await pagina(browser, '#P.000');
-    ok(await visibile(p, '#pex h1'), '#P.000 diretto: titolo visibile');
+    /* 3. #P.013 aperto direttamente */
+    p = await pagina(browser, '#P.013');
+    ok(await visibile(p, '#pex h1'), '#P.013 diretto: titolo visibile');
     const h1 = (await p.locator('#pex h1').textContent()) || '';
-    ok(h1.trim().length > 0, '#P.000: titolo non vuoto', h1);
-    ok(await visibile(p, '#pex .prova'), '#P.000: riquadro Prova con visibile');
+    ok(h1.trim().length > 0, '#P.013: titolo non vuoto', h1);
+    ok(await visibile(p, '#pex .prova'), '#P.013: riquadro Prova con visibile');
 
     /* 4. indizi in sequenza */
     ok(await btn(p, 'Indizio 1').isVisible(), 'Indizio 1 subito disponibile');
@@ -101,14 +101,14 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     ok(await visibile(p, '#pex .ind2'), 'Indizio 2 visibile');
     await btn(p, 'Soluzione').click();
     ok(await visibile(p, '#pex details.sol > :not(summary)'), 'soluzione visibile');
-    ok(await p.evaluate(() => localStorage.getItem('c89p:aiuto:P.000')) === '3', 'aiuto salvato = 3');
+    ok(await p.evaluate(() => localStorage.getItem('c89p:aiuto:P.013')) === '3', 'aiuto salvato = 3');
     await p.reload();
     ok(await visibile(p, '#pex .ind1') && await visibile(p, '#pex .ind2'), 'dopo ricarica gli indizi aperti restano');
     ok(await visibile(p, '#pex details.sol > :not(summary)'), 'dopo la ricarica anche la soluzione resta aperta');
 
     /* 5. segna come fatto + ricarica */
     await btn(p, 'Segna come fatto').click();
-    ok(await p.evaluate(() => localStorage.getItem('c89p:fatto:P.000')) === '1', 'chiave c89p:fatto:P.000 = 1');
+    ok(await p.evaluate(() => localStorage.getItem('c89p:fatto:P.013')) === '1', 'chiave c89p:fatto:P.013 = 1');
     await p.reload();
     ok(await visibile(p, '#pex .done-b'), 'dopo la ricarica resta fatto');
     await p.goto(URL + '#palestra');
@@ -123,7 +123,7 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     /* 6. collegamenti: chip e schede */
     await p.goto(URL + '#palestra');
     await p.selectOption('#f-st', '');
-    await p.locator('.pli a.t').first().click();
+    await p.locator('.pli:has(.chip[data-go^="schema-"]) a.t').first().click();
     ok(/#P\.\d+$/.test(p.url()), 'clic su una voce apre #P.NNN', p.url());
     ok(await p.locator('#pex .meta .chip').count() >= 2, 'chip di lezione e schema come link');
     await p.locator('#pex .meta .chip[data-go^="schema-"]').first().click();
@@ -180,12 +180,12 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     await p.context().close();
 
     /* 8. 375 px: niente scorrimento orizzontale */
-    for (const h of ['#palestra', '#P.000', '']) {
+    for (const h of ['#palestra', '#P.013', '']) {
       p = await pagina(browser, h, { viewport: { width: 375, height: 700 } });
       await p.waitForTimeout(100);
       const d = await p.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
       ok(d[0] <= d[1], '375px senza scorrimento orizzontale (' + (h || 'mappa') + ')', d.join('>'));
-      if (shot && h === '#P.000') {
+      if (shot && h === '#P.013') {
         await btn(p, 'Indizio 1').click();
         await p.screenshot({ path: shot.replace(/(\.png)?$/, '-esercizio.png'), fullPage: true });
       }
