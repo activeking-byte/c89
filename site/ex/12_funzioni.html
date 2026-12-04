@@ -22,7 +22,7 @@
 <details><summary>Soluzione</summary><p>La procedura non deve restituire nulla, perciò ha tipo <code>void</code> e nel main si chiama come istruzione a sé, non dentro un'espressione. Il contatore i è una variabile locale: nasce a ogni chiamata nel record di attivazione di Asterischi e il main non la vede.</p><!--code:ex/12_1_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Potenza</div>
+<div class="ex" data-id="12.1.3" data-g="1" data-usa="" data-schemi="accumulatore"><div class="et"><span>1.3</span>Potenza</div>
 <p>Scrivi la funzione <code>int Potenza(int base, int n)</code>, che restituisce base elevato a n, con n ≥ 0 (per n = 0 il risultato è 1). Il main legge base e n e stampa il risultato. Esempio: con <code>2 10</code> si stampa <code>1024</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2 10</code> → <code>1024</code></div>
@@ -32,7 +32,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è il prodotto p dei fattori già moltiplicati. All'inizio non ne è stato moltiplicato nessuno e p vale 1, che è anche il risultato corretto per n = 0, perché in quel caso il ciclo non gira. Dopo il giro i, p vale base elevato a i; dopo l'ultimo giro vale base elevato a n, ed è il valore da restituire.</p><!--code:ex/12_1_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Primo</div>
+<div class="ex" data-id="12.1.4" data-g="1" data-usa="" data-schemi="flag"><div class="et"><span>1.4</span>Primo</div>
 <p>Scrivi la funzione <code>int Primo(int n)</code>, che restituisce 1 se n è un numero primo e 0 altrimenti; i numeri minori di 2 non sono primi. Il main legge n e stampa <code>primo</code> oppure <code>non primo</code>. Esempio: con <code>7</code> si stampa <code>primo</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>7</code> → <code>primo</code></div>
@@ -42,7 +42,7 @@
 <details><summary>Soluzione</summary><p>Si cercano i divisori da 2 in su. Appena se ne trova uno la risposta è certa, e <code>return 0</code> interrompe sia il ciclo sia la funzione. Se il ciclo finisce senza averne trovati, n è primo. Basta provare i d con d·d ≤ n: se n avesse un divisore maggiore della radice, il quoziente corrispondente sarebbe un divisore minore della radice, già provato. Il caso n &lt; 2 va trattato a parte, perché il ciclo non girerebbe e la funzione risponderebbe 1.</p><!--code:ex/12_1_4.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Un contatore che ricorda</div>
+<div class="ex" data-id="12.1.5" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.5</span>Un contatore che ricorda</div>
 <p>Scrivi la funzione senza parametri <code>int Prossimo(void)</code>, che alla prima chiamata restituisce 1, alla seconda 2, e così via. Non usare variabili globali. Il main legge n (almeno 1), chiama Prossimo n volte e stampa ogni risultato su una riga. Esempio: con <code>3</code> si stampano 1, 2 e 3, uno per riga.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3</code> → <code>1↵2↵3</code></div>
@@ -64,7 +64,7 @@
 <details><summary>Soluzione</summary><p>Il massimo di tre valori è il massimo tra il massimo dei primi due e il terzo. Una chiamata a funzione è un'espressione che vale il risultato restituito, quindi si può usare direttamente come argomento di un'altra chiamata: prima si esegue <code>Max2(a, b)</code>, poi il suo valore viene copiato nel primo parametro della seconda chiamata.</p><!--code:ex/12_2_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.2.2" data-g="2" data-usa="12.1.4" data-schemi=""><div class="et"><span>2.2</span>I primi fino a n</div>
+<div class="ex" data-id="12.2.2" data-g="2" data-usa="12.1.4" data-schemi="flag"><div class="et"><span>2.2</span>I primi fino a n</div>
 <p class="uses">Parte da: 1.4</p>
 <p>Scrivi un programma che legge un intero n ≥ 2 e stampa su una riga tutti i numeri primi da 2 a n, separati da uno spazio (senza spazio dopo l'ultimo). Usa la funzione <code>Primo</code> dell'esercizio 1.4. Esempio: con <code>20</code> si stampa <code>2 3 5 7 11 13 17 19</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -86,7 +86,7 @@
 <details><summary>Soluzione</summary><p>Nella lezione 5 il triangolo richiedeva due cicli annidati. Ora il ciclo interno è nascosto dentro Asterischi e il main contiene un solo ciclo, che chiama la procedura con r = 1, 2, …, n. Ogni chiamata riceve una copia diversa di r e crea un proprio contatore i, che non si confonde con r.</p><!--code:ex/12_2_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.2.4" data-g="2" data-usa="12.1.3" data-schemi=""><div class="et"><span>2.4</span>Somma di potenze</div>
+<div class="ex" data-id="12.2.4" data-g="2" data-usa="12.1.3" data-schemi="accumulatore"><div class="et"><span>2.4</span>Somma di potenze</div>
 <p class="uses">Parte da: 1.3</p>
 <p>Scrivi la funzione <code>int SommaPotenze(int b, int n)</code>, che restituisce 1 + b + b² + … + bⁿ, con n ≥ 0, usando la funzione <code>Potenza</code> dell'esercizio 1.3. Il main legge b e n e stampa il risultato. Esempio: con <code>2 3</code> si stampa <code>15</code>, perché 1 + 2 + 4 + 8 = 15.</p>
 <div class="prova"><b>Prova con</b>
@@ -109,7 +109,7 @@
 <details><summary>Soluzione</summary><p>La somma si ottiene senza cercare il denominatore comune minimo: a/b + c/d = (a·d + c·b)/(b·d), e la riduzione successiva elimina i fattori in più. MCD usa la versione di Euclide con il resto: finché b non è zero, la coppia (a, b) diventa (b, a % b), e il MCD non cambia; quando b è zero, il MCD è a. La funzione modifica a e b, ma sono copie: i valori del chiamante restano intatti. StampaRidotta calcola il MCD una sola volta e lo usa per entrambe le divisioni.</p><!--code:ex/12_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.3.2" data-g="3" data-usa="12.1.4,12.2.2" data-schemi=""><div class="et"><span>3.2</span>Goldbach</div>
+<div class="ex" data-id="12.3.2" data-g="3" data-usa="12.1.4,12.2.2" data-schemi="flag"><div class="et"><span>3.2</span>Goldbach</div>
 <p class="uses">Parte da: 1.4, 2.2</p>
 <p>Ogni numero pari maggiore di 2 si può scrivere come somma di due numeri primi (la congettura di Goldbach, verificata per tutti i numeri che un int può contenere). Scrivi un programma che legge un numero pari n &gt; 2 e stampa la scomposizione n = p + q con p e q primi e p il più piccolo possibile, nel formato dell'esempio. Esempio: con <code>10</code> si stampa <code>10 = 3 + 7</code> (e non 5 + 5, perché 3 è più piccolo).</p>
 <div class="prova"><b>Prova con</b>
@@ -120,7 +120,7 @@
 <details><summary>Soluzione</summary><p>Fissato p, anche q è fissato: q = n − p. Basta quindi provare p = 2, 3, 4, … e fermarsi al primo p per cui sia p sia n − p sono primi; il primo trovato è il più piccolo. La condizione del ciclo è la negazione di "ho trovato", e la funzione Primo di 1.4 risponde alle due domande. Il ciclo termina perché la scomposizione esiste per ogni n del testo.</p><!--code:ex/12_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="12.3.3" data-g="3" data-usa="12.1.3,12.2.4" data-schemi=""><div class="et"><span>3.3</span>Cifre e potenze</div>
+<div class="ex" data-id="12.3.3" data-g="3" data-usa="12.1.3,12.2.4" data-schemi="cifre,accumulatore"><div class="et"><span>3.3</span>Cifre e potenze</div>
 <p class="uses">Parte da: 1.3, 2.4</p>
 <p>Scrivi due funzioni. <code>int NumCifre(int n)</code> restituisce il numero di cifre decimali di n ≥ 0 (0 ha una cifra). <code>int SommaPotenzeCifre(int n, int k)</code> restituisce la somma delle cifre di n ciascuna elevata a k, usando <code>Potenza</code> di 1.3. Il main legge n, calcola k = NumCifre(n) e stampa k e SommaPotenzeCifre(n, k) separati da uno spazio. Esempio: con <code>153</code> si stampa <code>3 153</code>, perché 1³ + 5³ + 3³ = 1 + 125 + 27 = 153.</p>
 <div class="prova"><b>Prova con</b>
@@ -132,7 +132,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="12.F.1" data-g="F" data-usa="12.1.3,12.2.2,12.3.3" data-schemi=""><div class="et"><span>F</span>Numeri di Armstrong</div>
+<div class="ex final" data-id="12.F.1" data-g="F" data-usa="12.1.3,12.2.2,12.3.3" data-schemi="cifre,accumulatore"><div class="et"><span>F</span>Numeri di Armstrong</div>
 <p class="uses">Si costruisce con: 1.3, 2.2, 3.3</p>
 <p>Un intero positivo con k cifre è un <em>numero di Armstrong</em> se è uguale alla somma delle sue cifre, ciascuna elevata a k. Per esempio 153 lo è (vedi 3.3), mentre 154 no, perché 1³ + 5³ + 4³ = 190. Tutti i numeri di una cifra lo sono, perché una cifra elevata a 1 è se stessa.</p>
 <p>Scrivi un programma che legge due interi a e b con 1 ≤ a ≤ b e stampa su una riga, in ordine crescente e separati da uno spazio, tutti i numeri di Armstrong compresi tra a e b (estremi inclusi). Se non ce n'è nessuno stampa <code>nessuno</code>. Il programma deve essere organizzato in funzioni: oltre a quelle degli esercizi indicati, scrivi la funzione <code>int Armstrong(int n)</code>, che restituisce 1 se n è di Armstrong e 0 altrimenti. Esempio: con <code>100 500</code> si stampa <code>153 370 371 407</code>.</p>

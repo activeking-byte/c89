@@ -2,7 +2,7 @@
 <p class="ladder">Salvo diversa indicazione, ogni programma legge prima le dimensioni e poi gli elementi della matrice riga per riga. Il primo gradino prende uno schema di scansione alla volta (tutta la matrice, per righe, per colonne, lungo le diagonali, per colonne in uscita); il secondo li combina con il massimo, il confronto e la ricerca della lezione 8; il terzo costruisce proprietà del tipo "per ogni… esiste…"; il problema finale è il tema d'esame del valore comune a tutte le colonne.</p>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
-<div class="ex" data-id="11.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Somma di tutti gli elementi</div>
+<div class="ex" data-id="11.1.1" data-g="1" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>1.1</span>Somma di tutti gli elementi</div>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, e stampa la somma di tutti gli elementi. Per esempio, con r = 2, c = 3 e le righe 1 2 3 e 4 5 6 stampa 21.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2 3↵1 2 3↵4 5 6</code> → <code>21</code></div>
@@ -12,7 +12,7 @@
 <details><summary>Soluzione</summary><p>La matrice si dichiara con le dimensioni massime, <code>int M[MAX][MAX]</code>, e se ne usano le prime r righe e c colonne, come con n negli array. Lettura e somma usano due cicli annidati: il ciclo esterno sceglie la riga i, quello interno scorre le colonne j di quella riga. L'ordine dei cicli nella lettura deve seguire l'ordine dei dati, riga per riga. L'accumulatore si azzera una volta sola, prima di entrambi i cicli, perché il totale è unico.</p><!--code:ex/11_1_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Somma di ogni riga</div>
+<div class="ex" data-id="11.1.2" data-g="1" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>1.2</span>Somma di ogni riga</div>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, e stampa per ogni riga la somma dei suoi elementi, una riga di output per ogni riga della matrice, nel formato <code>riga 0: 6</code>. Per esempio, con le righe 1 2 3 e 4 5 6 stampa <code>riga 0: 6</code> e <code>riga 1: 15</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2 3↵1 2 3↵4 5 6</code> → <code>riga 0: 6↵riga 1: 15</code></div>
@@ -22,7 +22,7 @@
 <details><summary>Soluzione</summary><p>È lo schema "un risultato per riga": l'accumulatore si azzera all'inizio del ciclo esterno, prima di quello interno, e la stampa sta alla fine del ciclo esterno, dopo quello interno. Se lo si azzerasse una volta sola prima dei due cicli, come in 1.1, la seconda riga stampata conterrebbe la somma delle prime due.</p><!--code:ex/11_1_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Somma di ogni colonna</div>
+<div class="ex" data-id="11.1.3" data-g="1" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>1.3</span>Somma di ogni colonna</div>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, e stampa per ogni colonna la somma dei suoi elementi, nel formato <code>colonna 0: 5</code>, una per riga. Per esempio, con le righe 1 2 3 e 4 5 6 stampa <code>colonna 0: 5</code>, <code>colonna 1: 7</code>, <code>colonna 2: 9</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2 3↵1 2 3↵4 5 6</code> → <code>colonna 0: 5↵colonna 1: 7↵colonna 2: 9</code></div>
@@ -32,7 +32,7 @@
 <details><summary>Soluzione</summary><p>Rispetto a 1.2 si scambiano i ruoli dei cicli: quello esterno sceglie la colonna j, quello interno scorre le righe i. L'elemento resta <code>M[i][j]</code>, con la riga sempre come primo indice: cambia l'ordine in cui gli elementi vengono visitati, non il modo di raggiungerli. L'accumulatore si azzera all'inizio del ciclo esterno, come in 1.2.</p><!--code:ex/11_1_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Le due diagonali</div>
+<div class="ex" data-id="11.1.4" data-g="1" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>1.4</span>Le due diagonali</div>
 <p>Il programma legge n (1 ≤ n ≤ 10), poi gli n·n interi di una matrice quadrata, riga per riga, e stampa la somma della diagonale principale (<code>M[0][0]</code>, <code>M[1][1]</code>, …) e quella dell'antidiagonale (da <code>M[0][n-1]</code> a <code>M[n-1][0]</code>), nel formato <code>diagonale: 15</code> e <code>antidiagonale: 12</code>. Per esempio, con le righe 1 2 0, 4 5 6, 7 8 9 la diagonale è 1 + 5 + 9 = 15 e l'antidiagonale 0 + 5 + 7 = 12.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3↵1 2 0↵4 5 6↵7 8 9</code> → <code>diagonale: 15↵antidiagonale: 12</code></div>
@@ -42,7 +42,7 @@
 <details><summary>Soluzione</summary><p>Le diagonali hanno un solo elemento per riga, quindi basta un ciclo: nella riga i l'elemento della diagonale sta nella colonna i, quello dell'antidiagonale nella colonna <code>n-1-i</code>, come gli indici simmetrici dell'array simmetrico della lezione 8. Con due cicli annidati e un test <code>i == j</code> si otterrebbe lo stesso risultato visitando n² elementi invece di n.</p><!--code:ex/11_1_4.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>La trasposta</div>
+<div class="ex" data-id="11.1.5" data-g="1" data-usa="" data-schemi="matrice"><div class="et"><span>1.5</span>La trasposta</div>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, e stampa la trasposta: c righe di r numeri, in cui la riga j è la colonna j della matrice, con i numeri separati da uno spazio. Per esempio, con le righe 1 2 3 e 4 5 6 stampa <code>1 4</code>, <code>2 5</code>, <code>3 6</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2 3↵1 2 3↵4 5 6</code> → <code>1 4↵2 5↵3 6</code></div>
@@ -53,7 +53,7 @@
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex" data-id="11.2.1" data-g="2" data-usa="11.1.2,08.1.3" data-schemi=""><div class="et"><span>2.1</span>La riga di somma massima</div>
+<div class="ex" data-id="11.2.1" data-g="2" data-usa="11.1.2,08.1.3" data-schemi="matrice,accumulatore,massimo"><div class="et"><span>2.1</span>La riga di somma massima</div>
 <p class="uses">Parte da: 1.2 e il massimo della lezione 8 (8.1.3)</p>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, e stampa l'indice della riga con la somma più grande e la sua somma, nel formato <code>riga 1, somma 9</code>. In caso di parità vince la riga con indice più piccolo. Per esempio, con le righe 1 2 3, 9 0 0, 4 4 1 le somme sono 6, 9, 9 e si stampa <code>riga 1, somma 9</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -64,7 +64,7 @@
 <details><summary>Soluzione</summary><p>Le somme si calcolano come in 1.2; invece di stamparle si confrontano con la migliore trovata finora, come nella ricerca del massimo. La condizione <code>i == 0 || somma &gt; smax</code> prende come stato iniziale la riga 0, qualunque sia la sua somma, anche negativa; il confronto stretto lascia vincere, a parità, la riga trovata per prima. smax e rmax vanno inizializzati comunque, perché il compilatore non può sapere che il primo giro li assegna.</p><!--code:ex/11_2_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.2.2" data-g="2" data-usa="11.1.5,08.1.5" data-schemi=""><div class="et"><span>2.2</span>Simmetria</div>
+<div class="ex" data-id="11.2.2" data-g="2" data-usa="11.1.5,08.1.5" data-schemi="matrice,flag"><div class="et"><span>2.2</span>Simmetria</div>
 <p class="uses">Parte da: 1.5 e il confronto della lezione 8 (8.1.5)</p>
 <p>Il programma legge n (1 ≤ n ≤ 10), poi gli n·n interi di una matrice quadrata, riga per riga. Stampa <code>simmetrica</code> se <code>M[i][j] == M[j][i]</code> per ogni i e j, cioè se la matrice coincide con la sua trasposta; altrimenti stampa <code>non simmetrica in (i,j)</code>, dove (i, j) è la prima coppia che viola la proprietà scorrendo il triangolo sotto la diagonale riga per riga (j &lt; i). Per esempio, con le righe 1 7 3, 7 5 4, 3 9 6 si ha M[2][1] = 9 ma M[1][2] = 4, e si stampa <code>non simmetrica in (2,1)</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -75,7 +75,7 @@
 <details><summary>Soluzione</summary><p>È il confronto elemento per elemento della lezione 8 tra la matrice e la sua trasposta di 1.5: all'elemento (i, j) corrisponde (j, i). Basta il triangolo sotto la diagonale: la coppia (i, j) con j &gt; i è la stessa coppia di (j, i), già controllata, e la diagonale è uguale a se stessa. La variabile <code>simm</code> sta nelle condizioni di entrambi i cicli e li ferma alla prima violazione; per questo la coppia va salvata nel momento in cui la si trova, prima che gli incrementi dei for spostino gli indici.</p><!--code:ex/11_2_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.2.3" data-g="2" data-usa="11.1.2,08.1.4" data-schemi=""><div class="et"><span>2.3</span>Le righe che contengono x</div>
+<div class="ex" data-id="11.2.3" data-g="2" data-usa="11.1.2,08.1.4" data-schemi="matrice,ricerca"><div class="et"><span>2.3</span>Le righe che contengono x</div>
 <p class="uses">Parte da: 1.2 e la ricerca lineare della lezione 8 (8.1.4)</p>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, poi un intero x. Stampa <code>righe:</code> seguito dagli indici delle righe che contengono x almeno una volta, ciascuno preceduto da uno spazio; se nessuna riga lo contiene stampa <code>nessuna riga</code>. Per esempio, con le righe 1 2 3, 4 5 6, 3 0 3 e x = 3 stampa <code>righe: 0 2</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -86,7 +86,7 @@
 <details><summary>Soluzione</summary><p>Come in 1.2 c'è un risultato per riga, ma qui il risultato è l'esito di una ricerca lineare: per ogni riga i si cerca x scorrendo j, fermandosi appena lo si trova, con l'indice j azzerato all'inizio di ogni riga. Dopo la ricerca, <code>j &lt; c</code> vuol dire "trovato". L'etichetta <code>righe:</code> si stampa solo alla prima riga trovata, cioè quando il contatore <code>k</code> vale ancora 0; alla fine k = 0 vuol dire che non ne è stata trovata nessuna.</p><!--code:ex/11_2_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.2.4" data-g="2" data-usa="11.1.2,11.1.3,11.1.4" data-schemi=""><div class="et"><span>2.4</span>Quadrato magico</div>
+<div class="ex" data-id="11.2.4" data-g="2" data-usa="11.1.2,11.1.3,11.1.4" data-schemi="matrice,accumulatore,flag"><div class="et"><span>2.4</span>Quadrato magico</div>
 <p class="uses">Parte da: 1.2, 1.3, 1.4</p>
 <p>Il programma legge n (1 ≤ n ≤ 10), poi gli n·n interi di una matrice quadrata, riga per riga. Stampa <code>magico</code> se tutte le righe, tutte le colonne e le due diagonali hanno la stessa somma, altrimenti <code>non magico</code>. Per esempio, con le righe 2 7 6, 9 5 1, 4 3 8 tutte le somme valgono 15 e si stampa <code>magico</code>; con 1 2 3, 2 3 1, 3 1 2 righe, colonne e diagonale valgono 6 ma l'antidiagonale vale 9, e si stampa <code>non magico</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -98,7 +98,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex" data-id="11.3.1" data-g="3" data-usa="11.2.3" data-schemi=""><div class="et"><span>3.1</span>x compare in ogni riga?</div>
+<div class="ex" data-id="11.3.1" data-g="3" data-usa="11.2.3" data-schemi="matrice,flag,ricerca"><div class="et"><span>3.1</span>x compare in ogni riga?</div>
 <p class="uses">Parte da: 2.3</p>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga, poi un intero x. Stampa <code>in tutte le righe</code> se ogni riga contiene x almeno una volta, altrimenti <code>manca nella riga i</code>, dove i è la prima riga che non lo contiene. Per esempio, con le righe 1 2 3, 3 0 0, 5 3 3 e x = 3 stampa <code>in tutte le righe</code>; con le righe 1 2 3, 4 5 6, 3 0 3 stampa <code>manca nella riga 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -109,7 +109,7 @@
 <details><summary>Soluzione</summary><p>È una proprietà del tipo "per ogni riga esiste un elemento uguale a x". La parte "esiste" è la ricerca di 2.3 nella riga i. La parte "per ogni" è un ciclo sulle righe che si ferma alla prima riga in cui la ricerca fallisce: la variabile <code>tutte</code> sta nella sua condizione. Le due parti si fermano in casi opposti: la ricerca interna si ferma appena trova, il ciclo esterno appena una ricerca non trova. La riga mancante va salvata quando la si scopre, perché poi il for incrementa i.</p><!--code:ex/11_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.3.2" data-g="3" data-usa="11.1.2,11.1.3,11.3.1" data-schemi=""><div class="et"><span>3.2</span>Punti di sella</div>
+<div class="ex" data-id="11.3.2" data-g="3" data-usa="11.1.2,11.1.3,11.3.1" data-schemi="matrice,flag"><div class="et"><span>3.2</span>Punti di sella</div>
 <p class="uses">Parte da: 1.2, 1.3, 3.1</p>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Un elemento è un punto di sella se è minore o uguale a tutti gli elementi della sua riga e maggiore o uguale a tutti quelli della sua colonna. Il programma stampa i punti di sella, uno per riga, nell'ordine delle righe e poi delle colonne, nel formato <code>sella in (2,2): 7</code>; se non ce ne sono stampa <code>nessun punto di sella</code>. Per esempio, con le righe 3 1 2, 6 5 4, 9 8 7 l'unico punto di sella è il 7 in (2,2): è il minimo della riga 2 e il massimo della colonna 2.</p>
 <div class="prova"><b>Prova con</b>
@@ -120,7 +120,7 @@
 <details><summary>Soluzione</summary><p>Per ogni elemento (i, j) si controllano due proprietà "per ogni": nessun elemento della riga i è più piccolo (si scorre la riga come in 1.2) e nessun elemento della colonna j è più grande (si scorre la colonna come in 1.3). Ciascuna è una ricerca di un controesempio che si ferma appena lo trova, con la stessa variabile <code>ok</code> nelle condizioni, come <code>tutte</code> in 3.1. Se la prima proprietà fallisce, <code>ok</code> è già 0 e il secondo ciclo non esegue nemmeno un giro. Il contatore dei punti trovati decide se stampare il messaggio finale.</p><!--code:ex/11_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="11.3.3" data-g="3" data-usa="11.2.1,08.1.3" data-schemi=""><div class="et"><span>3.3</span>Massimi che avanzano</div>
+<div class="ex" data-id="11.3.3" data-g="3" data-usa="11.2.1,08.1.3" data-schemi="matrice,massimo,precedente,flag"><div class="et"><span>3.3</span>Massimi che avanzano</div>
 <p class="uses">Parte da: 2.1 e la posizione del massimo della lezione 8 (8.1.3)</p>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Per ogni riga si considera la posizione (colonna) del suo massimo, la prima in caso di parità. Il programma stampa 1 se, per ogni riga dopo la prima, questa posizione è strettamente più a destra di quella della riga precedente; altrimenti stampa 0. Per esempio, con le righe 5 1 0 2, 3 9 1 0, 0 2 8 8 le posizioni sono 0, 1, 2 e si stampa 1.</p>
 <div class="prova"><b>Prova con</b>
@@ -132,7 +132,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="11.F.1" data-g="F" data-usa="11.2.3,11.3.1,11.3.2" data-schemi=""><div class="et"><span>F</span>Una riga contenuta in un'altra</div>
+<div class="ex final" data-id="11.F.1" data-g="F" data-usa="11.2.3,11.3.1,11.3.2" data-schemi="matrice,flag,ricerca"><div class="et"><span>F</span>Una riga contenuta in un'altra</div>
 <p class="uses">Si costruisce con: 2.3, 3.1, 3.2</p>
 <p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Una riga i è contenuta in una riga k diversa da i se ogni elemento della riga i compare almeno una volta nella riga k, in una colonna qualsiasi. Il programma cerca la prima coppia (i, k) con questa proprietà, provando i in ordine crescente e, per ogni i, k in ordine crescente; se la trova stampa <code>riga i contenuta nella riga k</code>, altrimenti <code>nessuna riga contenuta in un'altra</code>. Per esempio, con le righe 5 1 5, 1 2 3, 3 5 1 la riga 0 non è contenuta nella riga 1 (manca il 5) ma lo è nella riga 2, e si stampa <code>riga 0 contenuta nella riga 2</code>.</p>
 <div class="prova"><b>Prova con</b>

@@ -3,7 +3,7 @@
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
-<div class="ex" data-id="06.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Somma fino al terminatore</div>
+<div class="ex" data-id="06.1.1" data-g="1" data-usa="" data-schemi="terminatore,accumulatore"><div class="et"><span>1.1</span>Somma fino al terminatore</div>
 <p>Leggi interi non negativi finché non arriva un numero negativo, che fa da terminatore e non fa parte dei dati. Stampa <code>somma: s</code>, dove s è la somma dei dati. Se il primo numero è già negativo la somma è 0. Per esempio, con 4 7 2 −1 si stampa <code>somma: 13</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>4 7 2 -1</code> → <code>somma: 13</code></div>
@@ -13,7 +13,7 @@
 <details><summary>Soluzione</summary><p>Lo stato a metà dell'opera è "somma dei dati letti finora". Quando arriva un nuovo dato lo si aggiunge: è tutto il passaggio di stato. Lo stato iniziale è la somma di nessun dato, cioè 0. Per non sommare il terminatore si usa lo schema della lezione: una lettura prima del ciclo, e nel corpo prima si elabora il dato già letto, poi si legge il successivo, che la condizione controllerà subito dopo.</p><!--code:ex/06_1_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Quanti sono pari</div>
+<div class="ex" data-id="06.1.2" data-g="1" data-usa="" data-schemi="terminatore,contatore"><div class="et"><span>1.2</span>Quanti sono pari</div>
 <p>Leggi interi non negativi fino a un numero negativo (escluso) e stampa <code>pari: c</code>, dove c è il numero di dati pari. Per esempio, con 4 7 2 10 −1 si stampa <code>pari: 3</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>4 7 2 10 -1</code> → <code>pari: 3</code></div>
@@ -23,7 +23,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è un contatore: "quanti dati pari ho visto finora". Parte da 0 e a ogni dato aumenta di 1 solo se il dato è pari. Lo schema di lettura è identico a 1.1; cambia solo il corpo.</p><!--code:ex/06_1_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Prodotto</div>
+<div class="ex" data-id="06.1.3" data-g="1" data-usa="" data-schemi="terminatore,accumulatore"><div class="et"><span>1.3</span>Prodotto</div>
 <p>Leggi interi diversi da zero finché non arriva 0 (escluso) e stampa <code>prodotto: p</code>, dove p è il prodotto dei dati. Se non c'è alcun dato il prodotto vale 1. Per esempio, con 2 3 4 0 si stampa <code>prodotto: 24</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>2 3 4 0</code> → <code>prodotto: 24</code></div>
@@ -33,7 +33,7 @@
 <details><summary>Soluzione</summary><p>Il passaggio di stato è lo stesso di una somma, con la moltiplicazione al posto dell'addizione. Cambia lo stato iniziale, che deve essere la soluzione del problema vuoto: per il prodotto è 1, l'elemento che moltiplicato per un dato lo lascia invariato. Partendo da 0 il risultato sarebbe sempre 0.</p><!--code:ex/06_1_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Massimo</div>
+<div class="ex" data-id="06.1.4" data-g="1" data-usa="" data-schemi="terminatore,massimo"><div class="et"><span>1.4</span>Massimo</div>
 <p>Leggi interi qualsiasi, anche negativi, finché non arriva 0 (escluso). Stampa <code>massimo: m</code>, dove m è il più grande dei dati, oppure <code>nessun dato</code> se il primo numero è già 0. Per esempio, con 3 −7 9 2 0 si stampa <code>massimo: 9</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 -7 9 2 0</code> → <code>massimo: 9</code></div>
@@ -43,7 +43,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è "il massimo dei dati letti finora"; arriva n e, se lo supera, lo sostituisce. Il massimo di nessun dato non esiste, quindi lo stato iniziale si costruisce con il primo dato: dopo un solo dato il massimo è quel dato. Inizializzare a 0 sarebbe sbagliato con dati tutti negativi, come mostra il secondo caso di prova. Il caso "nessun dato" si riconosce subito dopo la prima lettura.</p><!--code:ex/06_1_4.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Quante salite</div>
+<div class="ex" data-id="06.1.5" data-g="1" data-usa="" data-schemi="terminatore,precedente,contatore"><div class="et"><span>1.5</span>Quante salite</div>
 <p>Leggi interi diversi da zero fino a 0 (escluso). Una salita è un dato strettamente maggiore di quello che lo precede. Stampa <code>salite: c</code>, dove c è il numero di salite. Il primo dato non ha un precedente e non è mai una salita. Per esempio, con 3 7 4 9 0 le salite sono 7 (dopo 3) e 9 (dopo 4): si stampa <code>salite: 2</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 7 4 9 0</code> → <code>salite: 2</code></div>
@@ -55,7 +55,7 @@
 
 <h3 class="step">Gradino 2 · combinare</h3>
 
-<div class="ex" data-id="06.2.1" data-g="2" data-usa="06.1.1,06.1.2" data-schemi=""><div class="et"><span>2.1</span>Media reale</div>
+<div class="ex" data-id="06.2.1" data-g="2" data-usa="06.1.1,06.1.2" data-schemi="terminatore,accumulatore,contatore"><div class="et"><span>2.1</span>Media reale</div>
 <p class="uses">Parte da: 1.1, 1.2</p>
 <p>Leggi interi non negativi fino a un negativo (escluso) e stampa <code>media: m</code> con la media reale dei dati e due cifre decimali, oppure <code>nessun dato</code> se non ce n'è alcuno. Per esempio, con 4 7 2 −1 la media è 13 / 3 e si stampa <code>media: 4.33</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -66,7 +66,7 @@
 <details><summary>Soluzione</summary><p>La media richiede due informazioni, quindi lo stato ha due variabili aggiornate nello stesso giro: la somma di 1.1 e un contatore come quello di 1.2, che qui conta tutti i dati. Il calcolo si fa dopo il ciclo, solo se il contatore è positivo, perché dividere per 0 non ha senso. Il cast <code>(float)</code> rende reale la divisione, che altrimenti sarebbe intera.</p><!--code:ex/06_2_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.2.2" data-g="2" data-usa="06.1.2,06.1.4" data-schemi=""><div class="et"><span>2.2</span>Massimo e posizione</div>
+<div class="ex" data-id="06.2.2" data-g="2" data-usa="06.1.2,06.1.4" data-schemi="terminatore,massimo,contatore"><div class="et"><span>2.2</span>Massimo e posizione</div>
 <p class="uses">Parte da: 1.2, 1.4</p>
 <p>Leggi interi qualsiasi fino a 0 (escluso). Stampa <code>massimo m in posizione p</code>, dove p è la posizione (contando da 1) della <em>prima</em> occorrenza del massimo, oppure <code>nessun dato</code>. Per esempio, con 3 9 2 9 0 il massimo 9 compare in posizione 2 e in posizione 4: si stampa <code>massimo 9 in posizione 2</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -78,7 +78,7 @@
 <details><summary>Soluzione</summary><p>Si parte dal massimo di 1.4 e si aggiunge un contatore k con la posizione del dato appena letto, che avanza a ogni lettura. Lo stato diventa: massimo finora e sua posizione. Quando il nuovo dato supera il massimo si aggiornano entrambi, insieme. Il confronto stretto <code>n &gt; max</code> fa sì che un valore uguale al massimo non lo sposti, e quindi resti la prima occorrenza. I casi di prova controllano il massimo in prima e in ultima posizione.</p><!--code:ex/06_2_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.2.3" data-g="2" data-usa="06.1.4,06.1.5" data-schemi=""><div class="et"><span>2.3</span>Corsa più lunga</div>
+<div class="ex" data-id="06.2.3" data-g="2" data-usa="06.1.4,06.1.5" data-schemi="terminatore,precedente,massimo"><div class="et"><span>2.3</span>Corsa più lunga</div>
 <p class="uses">Parte da: 1.4, 1.5</p>
 <p>Leggi interi diversi da zero fino a 0 (escluso). Una corsa è un gruppo di dati uguali consecutivi. Stampa <code>corsa massima: L</code>, dove L è la lunghezza della corsa più lunga (0 se non c'è alcun dato). Per esempio, con 3 3 5 5 5 2 5 0 la corsa più lunga è 5 5 5 e si stampa <code>corsa massima: 3</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -89,7 +89,7 @@
 <details><summary>Soluzione</summary><p>Lo stato ha tre parti: il dato precedente (come in 1.5), la lunghezza della corsa che termina con l'ultimo dato, e il massimo tra le lunghezze viste finora (come in 1.4). Arriva n: se è uguale al precedente la corsa in corso si allunga, altrimenti se ne apre una nuova di lunghezza 1; poi si aggiorna il massimo. Inizializzare prec a 0 è sicuro perché 0 è il terminatore e nessun dato vale 0, quindi il primo dato apre sempre una corsa nuova.</p><!--code:ex/06_2_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.2.4" data-g="2" data-usa="06.1.5" data-schemi=""><div class="et"><span>2.4</span>Sequenza crescente</div>
+<div class="ex" data-id="06.2.4" data-g="2" data-usa="06.1.5" data-schemi="terminatore,precedente"><div class="et"><span>2.4</span>Sequenza crescente</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Leggi interi diversi da zero fino a 0 (escluso). Stampa <code>crescente</code> se ogni dato è strettamente maggiore del precedente, altrimenti <code>non crescente</code>. Una sequenza vuota o di un solo dato è crescente. Per esempio, 1 4 6 9 è crescente, mentre 1 4 4 9 non lo è.</p>
 <div class="prova"><b>Prova con</b>
@@ -102,7 +102,7 @@
 
 <h3 class="step">Gradino 3 · ragionare</h3>
 
-<div class="ex" data-id="06.3.1" data-g="3" data-usa="06.1.4,06.2.2" data-schemi=""><div class="et"><span>3.1</span>Oro e argento</div>
+<div class="ex" data-id="06.3.1" data-g="3" data-usa="06.1.4,06.2.2" data-schemi="terminatore,massimo"><div class="et"><span>3.1</span>Oro e argento</div>
 <p class="uses">Parte da: 1.4, 2.2</p>
 <p>Leggi interi non negativi fino a un negativo (escluso). Stampa i due valori più grandi, il primo e il secondo, separati da uno spazio; se due dati uguali sono i più grandi, compaiono entrambi. Se i dati sono meno di due stampa <code>dati insufficienti</code>. Per esempio, con 3 5 1 8 6 −1 si stampa <code>8 6</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -113,7 +113,7 @@
 <details><summary>Soluzione</summary><p>Lo stato contiene due variabili: il primo e il secondo massimo dei dati letti finora. Arriva n. Se supera il primo, il vecchio primo scala al secondo posto e n diventa primo: l'ordine delle due assegnazioni conta, perché scrivendo prima <code>primo = n</code> il vecchio valore andrebbe perso. Altrimenti, se n supera il secondo, prende solo il suo posto; altrimenti non cambia nulla. Come in 1.4 lo stato iniziale si costruisce dai dati: servono i primi due, messi in ordine, e se uno dei due è già il terminatore i dati sono insufficienti.</p><!--code:ex/06_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.3.2" data-g="3" data-usa="06.1.2,06.1.4" data-schemi=""><div class="et"><span>3.2</span>Quante volte compare il massimo</div>
+<div class="ex" data-id="06.3.2" data-g="3" data-usa="06.1.2,06.1.4" data-schemi="terminatore,massimo,contatore"><div class="et"><span>3.2</span>Quante volte compare il massimo</div>
 <p class="uses">Parte da: 1.2, 1.4</p>
 <p>Leggi interi qualsiasi fino a 0 (escluso). Stampa <code>massimo m occorrenze c</code>, dove c è il numero di dati uguali al massimo m, oppure <code>nessun dato</code>. Una sola scansione dei dati, che non vanno memorizzati. Per esempio, con 3 9 2 9 1 0 si stampa <code>massimo 9 occorrenze 2</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -125,7 +125,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è "il massimo dei dati letti finora e quante volte è comparso finora". Il punto da ragionare è il passaggio quando arriva un valore più grande: le occorrenze contate fino a quel momento riguardano il vecchio massimo e non valgono più, quindi il contatore riparte da 1. Se invece n è uguale al massimo il contatore aumenta; se è minore non cambia nulla. Lo stato iniziale, dopo il primo dato, è massimo = primo dato e occorrenze = 1.</p><!--code:ex/06_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="06.3.3" data-g="3" data-usa="06.1.5,06.2.3" data-schemi=""><div class="et"><span>3.3</span>Picchi interni</div>
+<div class="ex" data-id="06.3.3" data-g="3" data-usa="06.1.5,06.2.3" data-schemi="terminatore,precedente,contatore"><div class="et"><span>3.3</span>Picchi interni</div>
 <p class="uses">Parte da: 1.5, 2.3</p>
 <p>Leggi interi positivi fino a un numero negativo o nullo (escluso). Un picco interno è un dato che ha un vicino a sinistra e uno a destra ed è strettamente maggiore di entrambi; il primo e l'ultimo dato non sono mai picchi interni. Stampa <code>picchi: c</code>. Nessun array. Per esempio, in 3 2 5 4 1 7 3 6 i picchi interni sono 5 e 7: si stampa <code>picchi: 2</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -139,7 +139,7 @@
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" data-id="06.F.1" data-g="F" data-usa="06.1.4,06.1.5,06.3.3" data-schemi=""><div class="et"><span>F</span>Minimi locali con posizione</div>
+<div class="ex final" data-id="06.F.1" data-g="F" data-usa="06.1.4,06.1.5,06.3.3" data-schemi="terminatore,precedente,contatore,massimo"><div class="et"><span>F</span>Minimi locali con posizione</div>
 <p class="uses">Si costruisce con: 1.4, 1.5, 3.3</p>
 <p>Scrivi un programma che legge interi positivi finché non arriva un numero negativo o nullo, che non fa parte dei dati. Un dato è un minimo locale se è strettamente minore di tutti i suoi vicini immediati: i dati interni hanno due vicini, il primo e l'ultimo ne hanno uno solo, un dato unico non ha vicini ed è quindi minimo locale. La posizione del primo dato è 1. Per ogni minimo locale, nell'ordine di lettura, il programma stampa una riga <code>posizione p: v</code>; alla fine stampa <code>minimi: c, il minore in posizione q</code>, dove c è il numero dei minimi locali e q la posizione di quello con il valore più piccolo (il primo, in caso di parità). Se i minimi locali sono zero stampa solo <code>minimi: 0</code>; se non c'è alcun dato stampa <code>nessun dato</code>. Non si possono usare array. Per esempio, con 4 6 2 3 1 5 −1 i minimi locali sono 4, 2 e 1, nelle posizioni 1, 3 e 5, e il minore è l'1.</p>
 <div class="prova"><b>Prova con</b>

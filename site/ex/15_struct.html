@@ -54,7 +54,7 @@
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex" data-id="15.2.1" data-g="2" data-usa="15.1.4,15.1.5" data-schemi=""><div class="et"><span>2.1</span>Ricerca</div>
+<div class="ex" data-id="15.2.1" data-g="2" data-usa="15.1.4,15.1.5" data-schemi="ricerca"><div class="et"><span>2.1</span>Ricerca</div>
 <p class="uses">Parte da: 1.4, 1.5</p>
 <p>Scrivi la funzione <code>int Ricerca(Lista L, int v)</code>, che restituisce la posizione della prima occorrenza di v nella lista, oppure −1 se v non c'è. Il main, con MAXEL = 100, costruisce la lista come in 1.5 (interi fino allo 0), poi legge il valore da cercare e stampa il risultato. Esempio: con <code>4 8 15 16 0 15</code> si stampa <code>2</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -65,7 +65,7 @@
 <details><summary>Soluzione</summary><p>È la ricerca lineare con cortocircuito della lezione 8, con limite <code>L.N</code>. Nella condizione <code>i &lt; L.N</code> viene prima, così quando i arriva a N non si legge <code>L.Seq[N]</code>, che potrebbe contenere per caso proprio v. All'uscita, se i &lt; N il ciclo si è fermato su v; altrimenti la lista è finita senza trovarlo. Con la lista vuota il ciclo non gira e si restituisce −1.</p><!--code:ex/15_2_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="15.2.2" data-g="2" data-usa="15.1.4,15.1.5" data-schemi=""><div class="et"><span>2.2</span>Inserimento in ordine</div>
+<div class="ex" data-id="15.2.2" data-g="2" data-usa="15.1.4,15.1.5" data-schemi="inserimento"><div class="et"><span>2.2</span>Inserimento in ordine</div>
 <p class="uses">Parte da: 1.4, 1.5</p>
 <p>Scrivi la procedura <code>void InserisciInOrdine(Lista *pL, int v)</code>, che inserisce v in una lista ordinata in senso crescente in modo che resti ordinata (se la lista è piena non fa nulla). Il main legge interi fino allo 0, li inserisce uno alla volta con InserisciInOrdine partendo dalla lista vuota e stampa la lista. Esempio: con <code>5 2 9 1 0</code> si stampa <code>1 2 5 9 (N=4)</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -76,7 +76,7 @@
 <details><summary>Soluzione</summary><p>Come in 1.5 la procedura riceve l'indirizzo della lista, ma ora la cella da usare non è sempre <code>Seq[N]</code>. Si parte dall'ultimo elemento e, finché è maggiore di v, lo si sposta di una cella a destra; si procede dall'ultimo perché ogni spostamento scrive in una cella già liberata. Quando il ciclo si ferma, <code>i + 1</code> è la posizione di v. Se v è il minimo il ciclo arriva a i = −1 e v va in <code>Seq[0]</code>; la condizione <code>i &gt;= 0</code>, scritta per prima, impedisce di leggere <code>Seq[-1]</code>. Un valore uguale a uno già presente si ferma dopo di esso, perché il confronto è stretto. Infine N cresce di 1.</p><!--code:ex/15_2_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="15.2.3" data-g="2" data-usa="15.1.5,15.2.1" data-schemi=""><div class="et"><span>2.3</span>Cancellazione</div>
+<div class="ex" data-id="15.2.3" data-g="2" data-usa="15.1.5,15.2.1" data-schemi="ricerca,inserimento"><div class="et"><span>2.3</span>Cancellazione</div>
 <p class="uses">Parte da: 1.5, 2.1</p>
 <p>Scrivi la procedura <code>void Cancella(Lista *pL, int v)</code>, che elimina dalla lista la prima occorrenza di v, se c'è, mantenendo l'ordine degli altri elementi; se v non c'è la lista non cambia. Per trovare v usa <code>Ricerca</code> di 2.1. Il main costruisce la lista come in 1.5, legge v, chiama Cancella e stampa la lista. Esempio: con <code>3 7 1 7 0 7</code> si stampa <code>3 1 7 (N=3)</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -87,7 +87,7 @@
 <details><summary>Soluzione</summary><p>Ricerca riceve una Lista, non un puntatore: la si chiama con <code>*pL</code>, che è la lista del main (ne riceve una copia, che le basta per leggere). Se v è in posizione k, togliendolo resta un buco, che la regola della lista vieta: ogni elemento successivo si sposta di una cella a sinistra. Questa volta si procede da k verso destra, perché ogni elemento va nella cella appena liberata dal precedente. Poi N cala di 1; l'ultima cella conserva il vecchio valore, ma ora sta oltre N e non conta.</p><!--code:ex/15_2_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="15.2.4" data-g="2" data-usa="15.2.1,15.2.3" data-schemi=""><div class="et"><span>2.4</span>Da procedura a funzione</div>
+<div class="ex" data-id="15.2.4" data-g="2" data-usa="15.2.1,15.2.3" data-schemi="ricerca,inserimento"><div class="et"><span>2.4</span>Da procedura a funzione</div>
 <p class="uses">Parte da: 2.1, 2.3</p>
 <p>Riscrivi la cancellazione di 2.3 come funzione: <code>Lista FunzCancella(Lista L, int v)</code> riceve la lista per valore e restituisce la lista modificata. Il main fa le stesse cose di 2.3, ma chiama <code>L = FunzCancella(L, v);</code>. Esempio: con <code>1 2 3 0 2</code> si stampa <code>1 3 (N=2)</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -99,7 +99,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex" data-id="15.3.1" data-g="3" data-usa="15.1.5,15.2.3" data-schemi=""><div class="et"><span>3.1</span>Cancellare tutte le occorrenze</div>
+<div class="ex" data-id="15.3.1" data-g="3" data-usa="15.1.5,15.2.3" data-schemi="dueindici"><div class="et"><span>3.1</span>Cancellare tutte le occorrenze</div>
 <p class="uses">Parte da: 1.5, 2.3</p>
 <p>Scrivi la procedura <code>void CancellaTutti(Lista *pL, int v)</code>, che elimina dalla lista tutte le occorrenze di v mantenendo l'ordine degli altri elementi, con una sola scansione della lista. Il main è quello di 2.3. Esempio: con <code>1 7 2 7 7 3 0 7</code> si stampa <code>1 2 3 (N=3)</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -110,7 +110,7 @@
 <details><summary>Soluzione</summary><p>Chiamare Cancella di 2.3 finché v è presente funzionerebbe, ma ogni chiamata ricomincia la ricerca da capo e sposta tutta la coda della lista: con molte occorrenze il lavoro cresce con il quadrato di N. Conviene invece la copia selettiva con due indici della lezione 9, fatta nella lista stessa: i legge tutti gli elementi, k indica la prima cella libera della parte da tenere, e ogni elemento diverso da v viene copiato in <code>Seq[k]</code>. Poiché k ≤ i, non si sovrascrive mai un elemento ancora da leggere. Alla fine k è il numero di elementi tenuti e diventa il nuovo N.</p><!--code:ex/15_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="15.3.2" data-g="3" data-usa="15.1.5,15.2.1" data-schemi=""><div class="et"><span>3.2</span>Intersezione</div>
+<div class="ex" data-id="15.3.2" data-g="3" data-usa="15.1.5,15.2.1" data-schemi="ricerca"><div class="et"><span>3.2</span>Intersezione</div>
 <p class="uses">Parte da: 1.5, 2.1</p>
 <p>Scrivi la funzione <code>Lista Intersezione(Lista A, Lista B)</code>, che restituisce una nuova lista con i valori presenti sia in A sia in B, ciascuno una sola volta, nell'ordine in cui compaiono per la prima volta in A. Usa <code>Ricerca</code> di 2.1 e <code>InserisciInCoda</code> di 1.5. Il main legge due liste, ciascuna come sequenza di interi terminata da 0, e stampa l'intersezione. Esempio: con <code>1 2 3 4 0 4 2 9 0</code> si stampa <code>2 4 (N=2)</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -121,7 +121,7 @@
 <details><summary>Soluzione</summary><p>Si scorre A, e per ogni elemento le domande sono due: è anche in B? è già nel risultato? Entrambe sono una chiamata a Ricerca, la prima su B e la seconda su R, la lista che si sta costruendo; se la risposta è sì alla prima e no alla seconda, l'elemento va in coda a R. Il secondo controllo serve per i valori ripetuti in A, come l'1 del secondo caso. R è una variabile locale della funzione: la si inizializza vuota e la si restituisce per valore, cioè se ne restituisce una copia, quindi non c'è il problema di un indirizzo locale che scompare.</p><!--code:ex/15_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="15.3.3" data-g="3" data-usa="15.1.5" data-schemi=""><div class="et"><span>3.3</span>Codifica Run-Length di un array di bit</div>
+<div class="ex" data-id="15.3.3" data-g="3" data-usa="15.1.5" data-schemi="precedente,contatore"><div class="et"><span>3.3</span>Codifica Run-Length di un array di bit</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Un array di bit contiene spesso lunghe sequenze di valori uguali, dette <em>corse</em>. Lo si può descrivere con le sole lunghezze delle corse, sapendo che i bit si alternano: per convenzione la prima corsa è di zeri, e se l'array inizia con un 1 la prima corsa di zeri ha lunghezza 0. Per esempio l'array <code>1 1 0 0 0 1 0 0 1 1 1 1</code> ha una corsa di zeri lunga 0, poi due 1, tre 0, un 1, due 0, quattro 1, quindi la codifica è <code>0 2 3 1 2 4</code>.</p>
 <p>Scrivi la funzione <code>Lista CodificaRLC(int A[], int n)</code>, che riceve un array di n bit (da 0 a 99, così le corse, al più n + 1, stanno nella lista) e restituisce la codifica come lista sequenziale, che è la struttura giusta perché il numero di corse non è noto in anticipo. Il main legge n e gli n bit e stampa la lista con Stampa di 1.4.</p>
@@ -134,7 +134,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="15.F.1" data-g="F" data-usa="15.1.1,15.1.4,15.1.5" data-schemi=""><div class="et"><span>F1</span>Esercitazione: analisi di una frase</div>
+<div class="ex final" data-id="15.F.1" data-g="F" data-usa="15.1.1,15.1.4,15.1.5" data-schemi="terminatore,contatore"><div class="et"><span>F1</span>Esercitazione: analisi di una frase</div>
 <p class="uses">Si costruisce con: 1.1, 1.4, 1.5</p>
 <p>Una frase di parole minuscole, terminata da un punto, è memorizzata in un array di caratteri, a sua volta terminato da <code>'\0'</code> subito dopo il punto. Tra le parole possono esserci più spazi, e possono esserci spazi anche all'inizio e prima del punto. Definisci il tipo <code>Parola</code>, una struct con due campi: <code>testo</code>, la parola come stringa di al più 15 caratteri più il terminatore, e <code>lung</code>, la sua lunghezza. Definisci il tipo <code>ElencoParole</code>, una lista sequenziale di al più 10 elementi di tipo Parola. Scrivi la funzione <code>ElencoParole Analizza(char Frase[])</code>, che restituisce l'elenco delle parole della frase nell'ordine in cui compaiono; le parole oltre la decima si ignorano, e di una parola più lunga di 15 caratteri si tengono i primi 15.</p>
 <p>Per provarla, il main legge la frase carattere per carattere fino al punto, chiama Analizza e stampa <code>N=</code> seguito dal numero di parole, poi una riga per parola con il testo e la lunghezza separati da uno spazio. Esempio: con la frase <code>"  il gatto   dorme sul divano ."</code> si ottengono 5 parole: (il, 2), (gatto, 5), (dorme, 5), (sul, 3), (divano, 6).</p>
@@ -147,7 +147,7 @@
 <p>Un giro del ciclo principale corrisponde a "trova la prossima parola" e ha tre fasi. Si saltano gli spazi; farlo all'inizio di ogni giro gestisce senza casi speciali gli spazi multipli, quelli iniziali e quelli prima del punto. Se dopo gli spazi c'è il punto, la frase è finita. Altrimenti si copiano i caratteri, fino al prossimo spazio o al punto, nel campo testo dell'elemento <code>E.N</code>, cioè nella prima cella libera, come nell'inserimento in coda di 1.5; si chiude la stringa con <code>'\0'</code>, si registra la lunghezza e si incrementa N. Il controllo <code>k &lt; MAXLUNG - 1</code> evita di scrivere oltre l'array della parola, e il controllo <code>E.N &lt; MAXPAROLE</code> evita di scrivere oltre la lista: se la lista è piena si salta direttamente al punto.</p><!--code:ex/15_F_1.c#main--></details>
 </div>
 
-<div class="ex final" data-id="15.F.2" data-g="F" data-usa="15.1.5,15.2.1,15.3.1" data-schemi=""><div class="et"><span>F2</span>Tema d'esame: compressione con riferimenti</div>
+<div class="ex final" data-id="15.F.2" data-g="F" data-usa="15.1.5,15.2.1,15.3.1" data-schemi="ricerca"><div class="et"><span>F2</span>Tema d'esame: compressione con riferimenti</div>
 <p class="uses">Si costruisce con: 1.5, 2.1, 3.1</p>
 <p>Un elenco di interi non negativi è rappresentato da una lista sequenziale di tipo <code>TipoElenco</code>, con il campo N e un array Seq di 1000 elementi. Scrivi la funzione <code>TipoElenco Comprimi(TipoElenco Orig)</code>, che produce un secondo elenco, compresso, esaminando l'originale un elemento alla volta. Sia E l'elemento in esame. Se E e i tre elementi che lo seguono formano un gruppo di 4 interi che compare già, uguale e nello stesso ordine, nell'elenco compresso costruito fin qui, al posto dei 4 elementi si scrive un solo numero negativo, detto riferimento, e si passa all'elemento che sta 4 posizioni dopo E. Il riferimento vale −d, dove d è la distanza tra la posizione in cui inizia quel gruppo nell'elenco compresso e la posizione in cui si sta scrivendo il riferimento; se il gruppo compare più volte si usa la prima. Altrimenti E viene copiato così com'è e si passa all'elemento successivo.</p>
 <p>Esempio. L'originale <code>4 3 2 1 0 2 4 6 8 1 2 4 2 4 6 8 5 1 2</code> diventa <code>4 3 2 1 0 2 4 6 8 1 2 4 −7 5 1 2</code>. I primi 12 elementi vengono copiati. Quando E è il secondo 2 (posizione 12 dell'originale), i quattro elementi <code>2 4 6 8</code> compaiono già nell'elenco compresso a partire dalla posizione 5; il riferimento viene scritto in posizione 12 dell'elenco compresso, quindi vale −(12 − 5) = −7.</p>

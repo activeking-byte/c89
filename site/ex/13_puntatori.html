@@ -23,7 +23,7 @@
 <details><summary>Soluzione</summary><p>Con a = 3 e b = 4, dopo le prime due assegnazioni p punta ad a e q punta a b. L'istruzione <code>*p = *p + *q</code> legge a e b e scrive 7 in a. L'istruzione <code>p = q</code> copia un indirizzo: non tocca né a né b, ma da qui in poi p punta a b. Perciò <code>*p = *p * 2</code> raddoppia b, che diventa 8, e si stampa <code>7 8</code>. In generale il programma stampa a + b e 2·b. L'errore tipico è pensare che dopo <code>p = q</code> l'ultima istruzione agisca ancora su a.</p></details>
 </div>
 
-<div class="ex" data-id="13.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Un puntatore che sceglie</div>
+<div class="ex" data-id="13.1.3" data-g="1" data-usa="" data-schemi="massimo"><div class="et"><span>1.3</span>Un puntatore che sceglie</div>
 <p>Scrivi un programma che legge due interi a e b e usa un puntatore <code>pmax</code>, inizializzato a <code>NULL</code>, per indicare la variabile con il valore maggiore; se i valori sono uguali pmax resta <code>NULL</code>. Poi, se pmax è <code>NULL</code>, stampa <code>uguali</code>; altrimenti stampa il valore puntato e azzera, attraverso pmax, la variabile scelta. In ogni caso stampa infine a e b su una nuova riga, separati da uno spazio. Esempio: con <code>3 9</code> si stampano le righe <code>9</code> e <code>3 0</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 9</code> → <code>9↵3 0</code></div>
@@ -33,7 +33,7 @@
 <details><summary>Soluzione</summary><p>La scelta si fa una volta sola, quando si assegna pmax; dopo, <code>*pmax = 0</code> azzera la variabile giusta senza bisogno di un altro if che distingua a da b. <code>NULL</code> è il valore convenzionale di un puntatore che non punta a niente, e va controllato prima di usare <code>*pmax</code>: seguire un puntatore NULL fa terminare il programma.</p><!--code:ex/13_1_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="13.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Scambia</div>
+<div class="ex" data-id="13.1.4" data-g="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.4</span>Scambia</div>
 <p>Scrivi la procedura <code>void Scambia(int *p, int *q)</code>, che scambia i valori delle due variabili puntate. Il main legge a e b, chiama <code>Scambia(&amp;a, &amp;b)</code> e stampa a e b separati da uno spazio. Esempio: con <code>1 2</code> si stampa <code>2 1</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>1 2</code> → <code>2 1</code></div>
@@ -54,7 +54,7 @@
 </div>
 
 <h3 class="step">Gradino 2 · combinare</h3>
-<div class="ex" data-id="13.2.1" data-g="2" data-usa="13.1.4" data-schemi=""><div class="et"><span>2.1</span>Ordinare due variabili</div>
+<div class="ex" data-id="13.2.1" data-g="2" data-usa="13.1.4" data-schemi="scambio"><div class="et"><span>2.1</span>Ordinare due variabili</div>
 <p class="uses">Parte da: 1.4</p>
 <p>Scrivi la procedura <code>void Ordina2(int *p, int *q)</code>, che sistema le due variabili puntate in modo che <code>*p</code> contenga il minore e <code>*q</code> il maggiore, usando <code>Scambia</code> dell'esercizio 1.4. Il main legge a e b, chiama <code>Ordina2(&amp;a, &amp;b)</code> e stampa a e b. Esempio: con <code>9 4</code> si stampa <code>4 9</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -65,7 +65,7 @@
 <details><summary>Soluzione</summary><p>Si scambia solo se le due variabili sono in ordine sbagliato. Il confronto riguarda i valori, quindi si scrive <code>*p &gt; *q</code>; scrivere <code>p &gt; q</code> confronterebbe gli indirizzi. Nella chiamata a Scambia si passano p e q così come sono: contengono già gli indirizzi di a e b, mentre <code>&amp;p</code> sarebbe l'indirizzo del parametro p, un'altra cosa.</p><!--code:ex/13_2_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="13.2.2" data-g="2" data-usa="13.1.4,13.2.1" data-schemi=""><div class="et"><span>2.2</span>Ordinare tre variabili</div>
+<div class="ex" data-id="13.2.2" data-g="2" data-usa="13.1.4,13.2.1" data-schemi="scambio"><div class="et"><span>2.2</span>Ordinare tre variabili</div>
 <p class="uses">Parte da: 1.4, 2.1</p>
 <p>Scrivi la procedura <code>void Ordina3(int *pa, int *pb, int *pc)</code>, che ordina in senso crescente le tre variabili puntate usando soltanto chiamate a <code>Ordina2</code> dell'esercizio 2.1. Il main legge tre interi, li ordina e li stampa. Esempio: con <code>3 1 2</code> si stampa <code>1 2 3</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -87,7 +87,7 @@
 <details><summary>Soluzione</summary><p>Una funzione può restituire un solo valore con return; qui i risultati sono due, e la procedura li scrive direttamente nelle variabili del chiamante, come in 1.1 si scriveva in x attraverso p. Lo stato è il resto parziale, che parte da a, e il numero di sottrazioni fatte, che parte da 0; si toglie b finché il resto parziale è almeno b. Per incrementare il quoziente servono le parentesi: <code>(*pq)++</code> incrementa la variabile puntata, mentre <code>*pq++</code> sposterebbe il puntatore.</p><!--code:ex/13_2_3.c#main--></details>
 </div>
 
-<div class="ex" data-id="13.2.4" data-g="2" data-usa="13.1.3,13.1.5" data-schemi=""><div class="et"><span>2.4</span>Un puntatore al massimo</div>
+<div class="ex" data-id="13.2.4" data-g="2" data-usa="13.1.3,13.1.5" data-schemi="massimo"><div class="et"><span>2.4</span>Un puntatore al massimo</div>
 <p class="uses">Parte da: 1.3, 1.5</p>
 <p>Scrivi un programma che legge 6 interi in un array v e trova il massimo con un puntatore <code>pmax</code> che, alla fine, punta al massimo (alla prima occorrenza, se il massimo compare più volte). Il programma stampa su una riga il valore massimo e la sua posizione, calcolata come <code>pmax - v</code>; poi azzera il massimo attraverso pmax e stampa l'array su una seconda riga. Esempio: con <code>3 8 1 8 2 5</code> si stampano le righe <code>8 1</code> e <code>3 0 1 8 2 5</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -121,7 +121,7 @@
 <details><summary>Soluzione</summary><p>Il lavoro si divide in tre passi. Prima si sistema il segno: se il denominatore è negativo si cambiano di segno entrambi, e la frazione non cambia valore. Poi si calcola il MCD tra il valore assoluto del numeratore e il denominatore, perché l'algoritmo di Euclide è pensato per numeri non negativi. Infine si dividono entrambi per il MCD. Il caso del numeratore 0 non richiede codice a parte: MCD(0, d) vale d, e la frazione diventa 0/1. Come in 1.4 e 2.3, la procedura non restituisce nulla: i risultati stanno nelle variabili del chiamante.</p><!--code:ex/13_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="13.3.3" data-g="3" data-usa="13.1.4,13.1.5" data-schemi=""><div class="et"><span>3.3</span>Invertire un array con due puntatori</div>
+<div class="ex" data-id="13.3.3" data-g="3" data-usa="13.1.4,13.1.5" data-schemi="dueindici,scambio"><div class="et"><span>3.3</span>Invertire un array con due puntatori</div>
 <p class="uses">Parte da: 1.4, 1.5</p>
 <p>Scrivi un programma che legge un intero n (da 1 a 20) e poi n interi in un array, inverte l'ordine degli elementi nell'array stesso, senza usare un secondo array, e lo stampa su una riga. Usa due puntatori: p, che parte dal primo elemento e avanza, e q, che parte dall'ultimo e arretra; gli scambi si fanno con <code>Scambia</code> di 1.4. Esempio: con <code>5 1 2 3 4 5</code> si stampa <code>5 4 3 2 1</code>.</p>
 <div class="prova"><b>Prova con</b>
