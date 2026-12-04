@@ -79,7 +79,7 @@ import re, sys, html
 s = open(sys.argv[1], encoding='utf-8').read()
 fatti = set(tuple(l.rstrip('\n').split('\t')) for l in open(sys.argv[2], encoding='utf-8'))
 bad = 0; n = 0
-for blk in re.findall(r'<div class="ex[^"]*">(.*?)</details>\s*</div>', s, re.S):
+for blk in re.findall(r'<div class="ex[^"]*"[^>]*>(.*?)</details>\s*</div>', s, re.S):
     m = re.search(r'<!--code:ex/(\w+)\.c#main-->', blk)
     for i, o in re.findall(r'<div><code>(.*?)</code> → <code>(.*?)</code></div>', blk):
         n += 1
@@ -87,6 +87,8 @@ for blk in re.findall(r'<div class="ex[^"]*">(.*?)</details>\s*</div>', s, re.S)
         if k not in fatti:
             print('CASO HTML NON PROVATO:', k); bad = 1
 print('casi "Prova con" nell\'HTML:', n)
+if n == 0:
+    print('NESSUN CASO "Prova con" TROVATO NELL\'HTML'); bad = 1
 sys.exit(bad)
 PY
 

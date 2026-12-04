@@ -1576,7 +1576,7 @@ media: 8.000000</pre>
 <template id="L-cicli"><div class="read">
 <div class="key"><b>IDEA CHIAVE</b>Ogni ciclo ha tre ingredienti sulle sue variabili di controllo: <strong>inizializzazione</strong>, <strong>condizione</strong>, <strong>aggiornamento</strong>. Se ne manca uno il ciclo è sbagliato; i tre tipi di ciclo cambiano solo dove li scrivi.</div>
 
-<div class="pq"><b>PERCHÉ UN CICLO TERMINA</b>Un ciclo si ferma solo se la condizione prima o poi diventa falsa. Per esserne sicuri si cerca una quantità che a ogni giro si avvicina strettamente al punto in cui la condizione fallisce: nel <code>for (i = 0; i &lt; n; i++)</code> è la distanza n − i, che cala di 1 a ogni giro e non può scendere per sempre. Se l'aggiornamento manca, o va nella direzione sbagliata, quella quantità non cala e il ciclo può non finire.</div>
+<div class="pq"><b>PERCHÉ UN CICLO TERMINA</b>Un ciclo si ferma solo se la condizione prima o poi diventa falsa. Per esserne sicuri si cerca una quantità che a ogni giro si avvicina strettamente al punto in cui la condizione fallisce: nel <code>for (i = 0; i &lt; n; i++)</code> (dove <code>i++</code>, cioè <code>i = i + 1</code>, è spiegato più sotto) è la distanza n − i, che cala di 1 a ogni giro e non può scendere per sempre. Se l'aggiornamento manca, o va nella direzione sbagliata, quella quantità non cala e il ciclo può non finire.</div>
 <h2>Tre forme, la stessa idea</h2>
 <table><tr><th>Ciclo</th><th>La condizione si controlla</th><th>Quando usarlo</th></tr>
 <tr><td><code>while (c) corpo</code></td><td>prima di ogni giro: il corpo può essere eseguito 0 volte</td><td>si continua finché succede qualcosa (un terminatore, un elemento trovato)</td></tr>
@@ -2838,7 +2838,7 @@ k = <span class="n_">0</span>;
 
 <div class="ex final" data-id="07.F.1" data-g="F" data-usa="07.1.5,07.3.3" data-schemi=""><div class="et"><span>F</span>Decompressione di caratteri</div>
 <p class="uses">Si costruisce con: 1.5, 3.3</p>
-<p>Un testo compresso è fatto di lettere minuscole, ciascuna seguita o no da un numero decimale di una o più cifre: la lettera seguita da un numero k sta per k copie della lettera, una lettera senza numero sta per una sola copia. Scrivi un programma che legge un testo compresso, ignorando spazi e a capo, finché non arriva un carattere che non è né una lettera minuscola né una cifra, che non fa parte dei dati, e stampa su una riga il testo decompresso. Il testo comincia sempre con una lettera e i numeri valgono almeno 2. Se non c'è alcuna lettera si stampa una riga vuota. Non si possono usare array. Per esempio, <code>a3bc2.</code> diventa <code>aaabcc</code>.</p>
+<p>Un testo compresso è fatto di lettere minuscole, ciascuna seguita o no da un numero decimale di una o più cifre: la lettera seguita da un numero k sta per k copie della lettera, una lettera senza numero sta per una sola copia. Scrivi un programma che legge un testo compresso, ignorando spazi e a capo, finché non arriva un carattere che non è né una lettera minuscola né una cifra, che non fa parte dei dati, e stampa su una riga il testo decompresso. Se c'è almeno una lettera, il testo comincia con una lettera; i numeri valgono almeno 2. Se non c'è alcuna lettera si stampa una riga vuota. Non si possono usare array. Per esempio, <code>a3bc2.</code> diventa <code>aaabcc</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>a3bc2.</code> → <code>aaabcc</code></div>
 <div><code>x12.</code> → <code>xxxxxxxxxxxx</code></div>

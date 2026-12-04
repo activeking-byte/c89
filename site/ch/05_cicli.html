@@ -2,7 +2,7 @@
 <div class="read">
 <div class="key"><b>IDEA CHIAVE</b>Ogni ciclo ha tre ingredienti sulle sue variabili di controllo: <strong>inizializzazione</strong>, <strong>condizione</strong>, <strong>aggiornamento</strong>. Se ne manca uno il ciclo è sbagliato; i tre tipi di ciclo cambiano solo dove li scrivi.</div>
 
-<div class="pq"><b>PERCHÉ UN CICLO TERMINA</b>Un ciclo si ferma solo se la condizione prima o poi diventa falsa. Per esserne sicuri si cerca una quantità che a ogni giro si avvicina strettamente al punto in cui la condizione fallisce: nel <code>for (i = 0; i &lt; n; i++)</code> è la distanza n − i, che cala di 1 a ogni giro e non può scendere per sempre. Se l'aggiornamento manca, o va nella direzione sbagliata, quella quantità non cala e il ciclo può non finire.</div>
+<div class="pq"><b>PERCHÉ UN CICLO TERMINA</b>Un ciclo si ferma solo se la condizione prima o poi diventa falsa. Per esserne sicuri si cerca una quantità che a ogni giro si avvicina strettamente al punto in cui la condizione fallisce: nel <code>for (i = 0; i &lt; n; i++)</code> (dove <code>i++</code>, cioè <code>i = i + 1</code>, è spiegato più sotto) è la distanza n − i, che cala di 1 a ogni giro e non può scendere per sempre. Se l'aggiornamento manca, o va nella direzione sbagliata, quella quantità non cala e il ciclo può non finire.</div>
 <h2>Tre forme, la stessa idea</h2>
 <table><tr><th>Ciclo</th><th>La condizione si controlla</th><th>Quando usarlo</th></tr>
 <tr><td><code>while (c) corpo</code></td><td>prima di ogni giro: il corpo può essere eseguito 0 volte</td><td>si continua finché succede qualcosa (un terminatore, un elemento trovato)</td></tr>
