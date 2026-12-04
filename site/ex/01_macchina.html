@@ -49,7 +49,7 @@
 <details><summary>Soluzione</summary><p>Alla fine b = 2 è determinato, mentre a e c sono indeterminati. Il problema nasce in <code>c = a + b;</code>: in quel momento b non ha ancora ricevuto un valore e contiene ciò che si trovava in quella memoria, quindi la somma è imprevedibile. L'assegnamento successivo <code>b = 2</code> non ripara nulla, perché c è già stata calcolata, e <code>a = c - b</code> propaga il valore imprevedibile ad a. L'ordine delle istruzioni conta: lo stesso <code>b = 2</code> scritto prima della somma avrebbe reso tutto determinato.</p></details>
 </div>
 
-<div class="ex" data-id="01.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Lo scambio</div>
+<div class="ex" data-id="01.1.5" data-g="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.5</span>Lo scambio</div>
 <p>Scrivi tre assegnamenti che scambiano i valori di p e q usando una variabile ausiliaria t, e tracciali partendo da <code>p = 8, q = 3</code>.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>p = 1, q = 2</code> → <code>p = 2, q = 1</code></div>
@@ -61,7 +61,7 @@
 
 <h3 class="step">Gradino 2 · combinare</h3>
 
-<div class="ex" data-id="01.2.1" data-g="2" data-usa="01.1.5" data-schemi=""><div class="et"><span>2.1</span>Rotazione di tre variabili</div>
+<div class="ex" data-id="01.2.1" data-g="2" data-usa="01.1.5" data-schemi="scambio"><div class="et"><span>2.1</span>Rotazione di tre variabili</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Scrivi una sequenza di assegnamenti, con una sola variabile ausiliaria t, che porta i valori di a, b, c "a sinistra di un posto": a riceve il valore di b, b quello di c, c quello di a. Per esempio, da <code>a = 1, b = 2, c = 3</code> si deve arrivare a <code>a = 2, b = 3, c = 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -72,7 +72,7 @@
 <details><summary>Soluzione</summary><p>La sequenza è <code>t = a; a = b; b = c; c = t;</code>. È lo schema dello scambio di 1.5 allungato: si salva il primo valore che verrà distrutto (quello di a), poi ogni variabile riceve il valore della successiva, che in quel momento non è ancora stato sovrascritto, e l'ultima riceve il valore salvato. L'ordine dei due assegnamenti centrali non si può invertire: scrivendo prima <code>b = c</code> e poi <code>a = b</code>, a riceverebbe il nuovo b, cioè c.</p></details>
 </div>
 
-<div class="ex" data-id="01.2.2" data-g="2" data-usa="01.1.3,01.1.5" data-schemi=""><div class="et"><span>2.2</span>Lo scambio sbagliato</div>
+<div class="ex" data-id="01.2.2" data-g="2" data-usa="01.1.3,01.1.5" data-schemi="scambio"><div class="et"><span>2.2</span>Lo scambio sbagliato</div>
 <p class="uses">Parte da: 1.3, 1.5</p>
 <p>Uno studente scrive <code>t = a; a = b; b = a;</code> per scambiare a e b. Traccia la sequenza con una tabella degli stati partendo da <code>a = 3, b = 8</code>, spiega dove sta l'errore e correggi la sequenza. I casi di prova riportano gli stati finali prodotti dalla sequenza sbagliata.</p>
 <div class="prova"><b>Prova con</b>
@@ -114,7 +114,7 @@
 
 <h3 class="step">Gradino 3 · ragionare</h3>
 
-<div class="ex" data-id="01.3.1" data-g="3" data-usa="01.1.5,01.2.1" data-schemi=""><div class="et"><span>3.1</span>Invertire quattro variabili</div>
+<div class="ex" data-id="01.3.1" data-g="3" data-usa="01.1.5,01.2.1" data-schemi="scambio"><div class="et"><span>3.1</span>Invertire quattro variabili</div>
 <p class="uses">Parte da: 1.5, 2.1</p>
 <p>Con una sola variabile ausiliaria t, scrivi la sequenza più corta possibile che inverte l'ordine dei valori di a, b, c, d: a riceve il valore di d, b quello di c, c quello di b, d quello di a. Per esempio, da <code>a = 1, b = 2, c = 3, d = 4</code> si arriva a <code>a = 4, b = 3, c = 2, d = 1</code>. Quanti assegnamenti servono?</p>
 <div class="prova"><b>Prova con</b>
@@ -140,7 +140,7 @@
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" data-id="01.F.1" data-g="F" data-usa="01.1.3,01.1.5,01.2.1,01.3.1" data-schemi=""><div class="et"><span>F</span>Rotazione di quattro variabili, e perché serve l'ausiliaria</div>
+<div class="ex final" data-id="01.F.1" data-g="F" data-usa="01.1.3,01.1.5,01.2.1,01.3.1" data-schemi="scambio"><div class="et"><span>F</span>Rotazione di quattro variabili, e perché serve l'ausiliaria</div>
 <p class="uses">Si costruisce con: 1.3, 1.5, 2.1, 3.1</p>
 <p>Prima parte. Con una sola variabile ausiliaria t, scrivi una sequenza che porta i valori di a, b, c, d "a destra di un posto": b riceve il valore di a, c quello di b, d quello di c, a quello di d. Compila la tabella degli stati partendo da <code>a = 1, b = 2, c = 3, d = 4</code>; alla fine deve valere <code>a = 4, b = 1, c = 2, d = 3</code>.</p>
 <p>Seconda parte. Si considerino solo assegnamenti di copia, della forma <code>x = y;</code> tra due variabili (niente somme come in 2.4). Dimostra che, se i quattro valori iniziali sono tutti diversi, nessuna sequenza di copie che usa soltanto a, b, c, d può produrre la rotazione.</p>

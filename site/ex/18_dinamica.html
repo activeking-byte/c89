@@ -82,7 +82,7 @@
 <details><summary>Soluzione</summary><p>NuovaData è NuovoInt di 2.1 con la struct di 1.2 al posto dell'int: si alloca, si riempiono i campi con <code>-&gt;</code> e si restituisce l'indirizzo. Precede confronta prima gli anni; solo se sono uguali conta il mese, e solo se anche i mesi sono uguali conta il giorno. Il puntatore prima non ha un blocco suo: indica uno dei due blocchi già esistenti, per questo non va liberato a parte; le free sono due, una per malloc.</p><!--code:ex/18_2_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="18.2.3" data-g="2" data-usa="18.1.5,18.2.1" data-schemi=""><div class="et"><span>2.3</span>Copia dei pari nella misura esatta</div>
+<div class="ex" data-id="18.2.3" data-g="2" data-usa="18.1.5,18.2.1" data-schemi="dueindici,contatore"><div class="et"><span>2.3</span>Copia dei pari nella misura esatta</div>
 <p class="uses">Parte da: 1.5, 2.1</p>
 <p>Scrivi la funzione <code>int *CopiaPari(int V[], int n, int *pm)</code>, che crea un nuovo array dinamico contenente, nell'ordine, i soli elementi pari di V, lungo esattamente quanto serve, e ne restituisce l'indirizzo; la lunghezza va scritta in *pm. Se non ci sono pari la funzione non alloca nulla, scrive 0 in *pm e restituisce NULL. Il main legge n (n ≥ 1) e n interi in un array dinamico come in 1.5, chiama CopiaPari e stampa i pari separati da uno spazio, oppure <code>nessun pari</code>; alla fine libera entrambi gli array. Esempio: con <code>6 1 2 3 4 5 6</code> si stampa <code>2 4 6</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -106,7 +106,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex" data-id="18.3.1" data-g="3" data-usa="18.1.5,18.2.3" data-schemi=""><div class="et"><span>3.1</span>Un array che cresce</div>
+<div class="ex" data-id="18.3.1" data-g="3" data-usa="18.1.5,18.2.3" data-schemi="terminatore"><div class="et"><span>3.1</span>Un array che cresce</div>
 <p class="uses">Parte da: 1.5, 2.3</p>
 <p>Scrivi un programma che legge interi non negativi terminati da un negativo, senza sapere quanti sono, li conserva in un array dinamico e poi li stampa in ordine inverso, separati da uno spazio; se non ci sono dati stampa <code>nessun dato</code>. L'array parte con spazio per 2 elementi; quando è pieno e arriva un nuovo dato, il programma alloca un array grande il doppio, vi copia gli elementi, libera il vecchio e continua con il nuovo. Non usare funzioni di libreria diverse da malloc e free. Esempio: con <code>1 2 3 4 5 -1</code> l'array passa da 2 a 4 e poi a 8 posti, e si stampa <code>5 4 3 2 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -118,7 +118,7 @@
 <details><summary>Soluzione</summary><p>Lo stato è fatto di tre variabili: V, l'indirizzo del blocco in uso; cap, quanti posti ha; n, quanti ne sono occupati, che è anche l'indice del primo posto libero. All'inizio n = 0 e cap = 2. Prima di inserire un dato si controlla n == cap: se il blocco è pieno se ne crea uno di 2 · cap posti, si copiano gli n elementi (lezione 8), si libera il vecchio e V riceve l'indirizzo del nuovo. Liberare il vecchio prima di perdere il suo indirizzo evita la spazzatura (1.3); assegnare V = nuovo subito dopo la free evita di usare un riferimento fluttuante (1.4). L'ultimo caso di prova riempie l'array senza raddoppiarlo, il primo lo raddoppia due volte.</p><!--code:ex/18_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="18.3.2" data-g="3" data-usa="18.1.2,18.1.5" data-schemi=""><div class="et"><span>3.2</span>Studenti sopra la media</div>
+<div class="ex" data-id="18.3.2" data-g="3" data-usa="18.1.2,18.1.5" data-schemi="accumulatore"><div class="et"><span>3.2</span>Studenti sopra la media</div>
 <p class="uses">Parte da: 1.2, 1.5</p>
 <p>Con il tipo <code>typedef struct { int matricola, voto; } Studente;</code>, scrivi un programma che legge n (n ≥ 1), alloca un array dinamico di n Studente, vi legge n coppie matricola-voto e stampa, una per riga e nell'ordine di lettura, le matricole degli studenti con voto strettamente maggiore della media; se non ce n'è nessuno stampa <code>nessuno</code>. Il confronto con la media deve essere esatto, senza numeri in virgola. Esempio: con <code>3 101 24 102 30 103 18</code> la media è 24 e si stampa <code>102</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -131,7 +131,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="18.F.1" data-g="F" data-usa="18.1.5,18.2.3" data-schemi=""><div class="et"><span>F</span>Fusione senza ripetizioni nella misura esatta</div>
+<div class="ex final" data-id="18.F.1" data-g="F" data-usa="18.1.5,18.2.3" data-schemi="fusione"><div class="et"><span>F</span>Fusione senza ripetizioni nella misura esatta</div>
 <p class="uses">Si costruisce con: 1.5, 2.3 e la fusione della lezione 9</p>
 <p>Si leggono due array: prima la lunghezza n (n ≥ 1) e gli n elementi del primo, poi la lunghezza m (m ≥ 1) e gli m elementi del secondo. Ciascun array è in ordine strettamente crescente. Scrivi un programma che memorizza i due array in array dinamici e costruisce un terzo array dinamico, lungo <strong>esattamente</strong> quanto il risultato, che contiene in ordine crescente tutti i valori presenti in almeno uno dei due, ognuno una sola volta; poi lo stampa con gli elementi separati da uno spazio e libera tutta la memoria. Organizza il lavoro con una funzione <code>int Fusione(int A[], int n, int B[], int m, int C[])</code> che esegue la fusione e restituisce il numero di elementi del risultato, e che scrive in C solo se C non è NULL: il main la chiama una prima volta con NULL per conoscere la dimensione, alloca C e la chiama una seconda volta per riempirlo. Esempio: con <code>4 1 3 5 7 3 3 4 7</code> (primo array 1 3 5 7, secondo 3 4 7) si stampa <code>1 3 4 5 7</code>.</p>
 <div class="prova"><b>Prova con</b>
