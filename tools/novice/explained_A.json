@@ -354,6 +354,11 @@
    "f": "op:-=",
    "strength": "full",
    "quote": "`i -= 3`, che equivale a `i = i - 3`"
+  },
+  {
+   "f": "op:+=",
+   "strength": "full",
+   "quote": "Per passi diversi da 1 si scrive `i += 3`, che equivale a `i = i + 3`"
   }
  ]
 }

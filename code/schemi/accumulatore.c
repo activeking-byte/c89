@@ -10,7 +10,7 @@ int main()
    prodotto = 1;             /* prodotto di nessun dato */
    for (i = 0; i < n; i++) {
       scanf("%d", &x);
-      somma = somma + x;
+      somma += x;
       prodotto = prodotto * x;
    }
    printf("somma %d prodotto %d\n", somma, prodotto);
