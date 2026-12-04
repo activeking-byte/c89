@@ -125,7 +125,7 @@ int main()
    else
    {
       m = Massimo(L);
-      printf("massimo: %d (%d volte)\n", m, Conta(L, m));
+      printf("massimo: %d, occorrenze: %d\n", m, Conta(L, m));
       L = CancellaTutti(L, m);
       Stampa(L);
    }

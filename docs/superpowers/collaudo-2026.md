@@ -76,7 +76,8 @@ Gli esercizi su carta o al terminale (62 prima della correzione) hanno righe "Pr
 
 ## Ciò che resta aperto
 
-- 20.0.7 e gli altri esercizi con `.bin` restano SALTATI dal cancello: richiedono un file binario preesistente. Si verificano con il programma di 20.0.6.
+- 20.0.7, 20.2.3 e 20.3.2 (`data-bin="1"`) restano SALTATI dal cancello: richiedono un file binario preesistente, prodotto dagli esercizi indicati nel testo. Si verificano a mano. Gli altri esercizi che nominano file `.bin` (per esempio P.086, 20.1.5) sono eseguiti.
+- `check.py` segnala ancora 17 feature PARZIALE (usate in un esempio prima della lezione che le spiega, per lo più nelle tracce della lezione 1 e nel codice delle lezioni 2, 10, 12, 15, 18 e 20; elenco in `tools/novice/build/report_check.md`, che `make check-syntax` rigenera): sono note e non bloccanti, non vanno confuse con le voci MAI/DOPO, che sono 0.
 - Lacune minori segnalate dagli studenti e non corrette perché risolvibili con il testo già presente o perché il rimedio sarebbe un'altra lezione: l'idioma "stampa senza spazio finale" (08.F.1) non compare negli esempi; la gestione degli estremi della finestra di tre valori in 06.F.1 è solo in prosa; la ricorrenza di 16.0.5 va ricavata dalla descrizione; `scanf("%10s", M[i])` su una riga di matrice di caratteri (P.094) e `stdin` in `fgets` (P.099) sono dedotti da esempi vicini; i caratteri accentati nelle stringhe di `printf` (P.094) funzionano ma non sono commentati; la dichiarazione di un secondo `FILE *` in 20.F.1 richiede di metterla in cima, come per ogni dichiarazione in C89.
 - Il numero di costrutti "ammessi ma mai spiegati" segnalato dall'audit (33 righe) non è cambiato: sono falsi positivi noti.
 - Collaudo svolto su 96 esercizi di 529 (palestra compresa); le lezioni sono tutte coperte da quattro o cinque esercizi ciascuna, non da tutti.

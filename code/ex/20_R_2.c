@@ -44,7 +44,7 @@ int main()
    while (fgets(riga, MAXRIGA, f) != NULL)
    {
       n++;
-      len = strlen(riga);
+      len = (int) strlen(riga);
       if (len > 0 && riga[len - 1] == '\n')   /* l'a capo non fa parte della riga */
          riga[len - 1] = '\0';
       if (Palindroma(riga))

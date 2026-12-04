@@ -9,14 +9,13 @@ Sito: https://<utente>.github.io/<repo>/  (da sostituire con l'indirizzo reale d
 
 ## Come si usa
 
-- **La mappa.** La pagina iniziale è una piramide di lezioni. Parti dal basso e sali: una lezione si
-  apre quando conosci i prerequisiti.
+- **La mappa.** La pagina iniziale è una piramide di lezioni. Parti dal basso e sali. Ogni lezione indica i prerequisiti; quella evidenziata è la prossima consigliata.
 - **I gradini.** Ogni lezione ha una scala di esercizi: 0 (si parte da zero, con la teoria appena letta),
   1 (mattoni, un concetto alla volta), 2 (combinare i mattoni), 3 (ragionare), F (problema finale in
   stile esame), R (ripasso).
 - **Gli schemi.** Schede brevi dei modelli ricorrenti (contatore, massimo, scambio, ricerca, ...) con
   il codice e il motivo per cui funzionano.
-- **La palestra.** Esercizi extra, filtrabili per lezione e gradino, ciascuno con indizi graduali e
+- **La palestra.** Esercizi extra, filtrabili per lezione, schema, difficoltà e stato, ciascuno con indizi graduali e
   soluzione. Nessun esercizio è bloccato: scegli quello che vuoi.
 - **I progressi** si salvano nel browser (localStorage): restano sullo stesso dispositivo e browser.
 
