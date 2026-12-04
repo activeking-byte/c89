@@ -246,7 +246,69 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <p class="qe">Si salva in t il valore che sta per essere sovrascritto (n), poi si copia m in n, infine si rimette in m il valore salvato. Nella terza opzione l'ultimo passo copia il nuovo m, non il valore salvato.</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Tutti gli esercizi si fanno su carta, scrivendo lo stato delle variabili dopo ogni assegnamento. Il primo gradino isola una regola alla volta (l'assegnamento copia, la destra si calcola prima, lo stato cambia a ogni riga, una variabile non inizializzata è indeterminata, lo scambio richiede un'ausiliaria); il secondo le combina; il terzo chiede di progettare sequenze; il problema finale chiede una sequenza e la dimostrazione che non se ne può fare a meno dell'ausiliaria. Nei blocchi "Prova con" a sinistra c'è lo stato iniziale e a destra lo stato finale: servono a controllare il tuo metodo su altri valori.</p>
+<p class="ladder">Tutti gli esercizi si fanno su carta, scrivendo lo stato delle variabili dopo ogni assegnamento. Il gradino 0 prende un'istruzione per volta: scrivere un valore, copiare, usare la variabile a destra. Il primo gradino isola una regola alla volta (l'assegnamento copia, la destra si calcola prima, lo stato cambia a ogni riga, una variabile non inizializzata è indeterminata, lo scambio richiede un'ausiliaria); il secondo le combina; il terzo chiede di progettare sequenze; il problema finale chiede una sequenza e la dimostrazione che non se ne può fare a meno dell'ausiliaria. Nei blocchi "Prova con" a sinistra c'è lo stato iniziale e a destra lo stato finale: servono a controllare il tuo metodo su altri valori.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" id="ex-01.0.1" data-id="01.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un valore in una scatola</div>
+<p>Partendo da <code>a = 0</code>, esegui l'istruzione <code>a = 7;</code> e scrivi il valore di a. Poi di' che cosa c'era nella scatola prima dell'istruzione e che fine ha fatto.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 0</code> → <code>a = 7</code></div>
+<div><code>a = 7</code> → <code>a = 7</code></div>
+<div><code>a = -3</code> → <code>a = 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'assegnamento scrive il numero 7 nella scatola a. Il valore precedente viene cancellato e non si può più recuperare: in tutti e tre i casi di prova lo stato finale è lo stesso, qualunque cosa ci fosse prima. Anche nel secondo caso, in cui a valeva già 7, l'istruzione riscrive 7 sopra 7 e lo stato non cambia.</p></details>
+</div>
+
+<div class="ex" id="ex-01.0.2" data-id="01.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>L'ultimo valore scritto</div>
+<p>Partendo da <code>a = 1</code>, esegui <code>a = 3; a = 8; a = 5;</code> e scrivi il valore finale di a. Compila una tabella con una riga per ogni istruzione.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1</code> → <code>a = 5</code></div>
+<div><code>a = 0</code> → <code>a = 5</code></div>
+<div><code>a = -4</code> → <code>a = 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le istruzioni si eseguono una dopo l'altra, nell'ordine in cui sono scritte, e ognuna cancella il valore lasciato dalla precedente. Lo stato di a è:</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>1</td></tr><tr><td><code>a = 3;</code></td><td>3</td></tr><tr><td><code>a = 8;</code></td><td>8</td></tr><tr><td><code>a = 5;</code></td><td>5</td></tr></table><p>Conta soltanto l'ultimo assegnamento: i primi due non lasciano traccia nello stato finale.</p></details>
+</div>
+
+<div class="ex" id="ex-01.0.3" data-id="01.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Copiare da un'altra variabile</div>
+<p>Partendo da <code>a = 2, b = 9</code>, esegui <code>a = b;</code> e scrivi i valori di a e di b. Per esempio, partendo da <code>a = 1, b = 4</code> si ottiene <code>a = 4, b = 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2, b = 9</code> → <code>a = 9, b = 9</code></div>
+<div><code>a = 0, b = 0</code> → <code>a = 0, b = 0</code></div>
+<div><code>a = 5, b = -1</code> → <code>a = -1, b = -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>A destra del segno <code>=</code> c'è la scatola b: l'istruzione ne legge il valore, 9, e lo scrive nella scatola a. La scatola b viene soltanto letta, quindi conserva il suo valore. Alla fine le due scatole contengono lo stesso numero ma restano due scatole distinte.</p></details>
+</div>
+
+<div class="ex" id="ex-01.0.4" data-id="01.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una variabile a destra e a sinistra</div>
+<p>Partendo da <code>a = 4</code>, esegui <code>a = a + 1;</code> e scrivi il valore di a. Ripeti con gli stati di partenza <code>a = 0</code> e <code>a = -1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 4</code> → <code>a = 5</code></div>
+<div><code>a = 0</code> → <code>a = 1</code></div>
+<div><code>a = -1</code> → <code>a = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La macchina calcola prima il lato destro: <code>a + 1</code> usa il valore che a ha in quel momento, per esempio 4 + 1 = 5. Solo dopo scrive il risultato nella scatola a, cancellando il vecchio 4. A destra il nome a significa &laquo;il valore di a adesso&raquo;, a sinistra significa &laquo;la scatola a&raquo;. Il terzo caso mostra che il risultato può essere 0 senza che l'istruzione sia speciale.</p></details>
+</div>
+
+<div class="ex" id="ex-01.0.5" data-id="01.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un calcolo con due variabili</div>
+<p>Partendo da <code>a = 2, b = 3, c = 0</code>, esegui <code>c = a + b;</code> e scrivi lo stato finale delle tre variabili. Quali variabili sono cambiate e quali no?</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2, b = 3, c = 0</code> → <code>a = 2, b = 3, c = 5</code></div>
+<div><code>a = 0, b = 0, c = 9</code> → <code>a = 0, b = 0, c = 0</code></div>
+<div><code>a = -4, b = 4, c = 1</code> → <code>a = -4, b = 4, c = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il lato destro legge i valori di a e di b senza modificarli e ne calcola la somma, 5. Il risultato viene scritto nella sola scatola che sta a sinistra, c. Una scatola cambia solo se compare a sinistra di un assegnamento: a e b compaiono soltanto a destra, quindi restano come erano. Il valore iniziale di c, qualunque fosse, è andato perso.</p></details>
+</div>
+
+<div class="ex" id="ex-01.0.6" data-id="01.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due istruzioni una dopo l'altra</div>
+<p>Partendo da <code>a = 3</code>, esegui <code>a = a * 2; a = a + 1;</code> e compila la tabella dello stato dopo ogni istruzione. Poi ripeti con <code>a = 0</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 3</code> → <code>a = 7</code></div>
+<div><code>a = 0</code> → <code>a = 1</code></div>
+<div><code>a = -2</code> → <code>a = -3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La seconda istruzione parte dallo stato lasciato dalla prima, non da quello iniziale.</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>3</td></tr><tr><td><code>a = a * 2;</code></td><td>6</td></tr><tr><td><code>a = a + 1;</code></td><td>7</td></tr></table><p>Con a = 0 si ottiene prima 0 e poi 1. Con le istruzioni in ordine inverso, <code>a = a + 1; a = a * 2;</code>, da 3 si arriverebbe a 8: l'ordine cambia lo stato finale.</p></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
@@ -467,7 +529,113 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <p>Gli esercizi che seguono si scrivono in un file e si compilano: come si fa, e come si leggono i messaggi del compilatore, è l'argomento della lezione 2b (laboratorio), da fare prima di provarli.</p>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino usa un solo strumento alla volta (lettura e stampa, divisione intera e resto, divisione reale, costanti, caratteri); il secondo li combina in programmi di poche righe; il terzo chiede di trovare la formula giusta senza poter usare un <code>if</code>; il problema finale mette insieme resto, divisione intera e arrotondamento in un programma da tema d'esame. In nessun esercizio il programma stampa messaggi di richiesta: legge e basta.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (stampare, leggere, <code>*</code>, <code>%</code>, <code>/</code> intera e reale) in programmi di tre o quattro righe; Il primo gradino usa un solo strumento alla volta (lettura e stampa, divisione intera e resto, divisione reale, costanti, caratteri); il secondo li combina in programmi di poche righe; il terzo chiede di trovare la formula giusta senza poter usare un <code>if</code>; il problema finale mette insieme resto, divisione intera e arrotondamento in un programma da tema d'esame. In nessun esercizio il programma stampa messaggi di richiesta: legge e basta.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" id="ex-02.0.1" data-id="02.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Stampare due righe</div>
+<p>Scrivi un programma che non legge nulla e stampa le due righe <code>Ciao</code> e <code>mondo</code>, una sotto l'altra. Ogni riga termina con <code>\n</code>. Il programma non ha variabili: contiene solo la cornice (<code>#include</code>, <code>main</code>, <code>return 0;</code>) e due <code>printf</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(nessun input)</code> → <code>Ciao↵mondo</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni <code>printf</code> stampa il testo tra virgolette così com'è. Il carattere <code>\n</code> è l'a capo: senza di esso la seconda parola comparirebbe subito dopo la prima, sulla stessa riga. Il programma non chiama <code>scanf</code>, quindi non importa che cosa ci sia sulla tastiera.</p><figure class="code"><figcaption><span></span><span>ex/02_0_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="l_">printf</span>(<span class="s_">&quot;Ciao\n&quot;</span>);
+   <span class="l_">printf</span>(<span class="s_">&quot;mondo\n&quot;</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-02.0.2" data-id="02.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Leggere e ristampare</div>
+<p>Leggi un numero intero e stampalo invariato, seguito da un a capo. Per esempio, letto <code>42</code>, stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>42</code> → <code>42</code></div>
+<div><code>-7</code> → <code>-7</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Serve una scatola <code>int</code> in cui <code>scanf</code> scriva il numero letto: per questo le si passa l'indirizzo, <code>&amp;n</code>. Poi <code>printf</code> con <code>%d</code> stampa il valore di n. Il formato <code>%d</code> è lo stesso in lettura e in scrittura per gli <code>int</code>.</p><figure class="code"><figcaption><span></span><span>ex/02_0_2.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, n);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-02.0.3" data-id="02.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Il doppio di un numero</div>
+<p>Leggi un intero e stampa il suo doppio. Per esempio, letto <code>21</code>, stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>21</code> → <code>42</code></div>
+<div><code>-4</code> → <code>-8</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'espressione <code>n * 2</code> si può scrivere direttamente come argomento di <code>printf</code>: viene calcolata e il suo valore, che è un <code>int</code>, è stampato da <code>%d</code>. Non serve una seconda variabile. Il simbolo della moltiplicazione è <code>*</code>.</p><figure class="code"><figcaption><span></span><span>ex/02_0_3.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, n * <span class="n_">2</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-02.0.4" data-id="02.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>L'ultima cifra</div>
+<p>Leggi un intero non negativo e stampa la sua ultima cifra. Per esempio, letto <code>1234</code>, stampa <code>4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1234</code> → <code>4</code></div>
+<div><code>7</code> → <code>7</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il resto della divisione per 10 è la cifra delle unità: 1234 = 123 · 10 + 4. L'operatore è <code>%</code>, e vale solo tra interi. Quando il numero ha una sola cifra, come 7, il quoziente è 0 e il resto è il numero stesso.</p><figure class="code"><figcaption><span></span><span>ex/02_0_4.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, n % <span class="n_">10</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-02.0.5" data-id="02.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>La metà, divisione intera</div>
+<p>Leggi un intero non negativo e stampa il quoziente della divisione per 2, scartando la parte decimale. Per esempio, letto <code>7</code>, stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>3</code></div>
+<div><code>8</code> → <code>4</code></div>
+<div><code>1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Tra due <code>int</code> l'operatore <code>/</code> è la divisione intera: 7 / 2 vale 3, perché 7 = 3 · 2 + 1, e il resto 1 viene scartato. Il risultato è un <code>int</code> e si stampa con <code>%d</code>. Con n = 1 il quoziente è 0.</p><figure class="code"><figcaption><span></span><span>ex/02_0_5.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, n / <span class="n_">2</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-02.0.6" data-id="02.0.6" data-g="0" data-usa="02.0.5" data-schemi=""><div class="et"><span>0.6</span>La metà, divisione reale</div>
+<p>Leggi un intero e stampa la sua metà come numero reale, con due cifre decimali. Per esempio, letto <code>7</code>, stampa <code>3.50</code>; scrivere <code>3</code> è sbagliato.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>3.50</code></div>
+<div><code>0</code> → <code>0.00</code></div>
+<div><code>-3</code> → <code>-1.50</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se si scrivesse <code>n / 2</code> la divisione sarebbe intera e darebbe 3 prima ancora di arrivare alla <code>printf</code>. Scrivendo <code>n / 2.0</code> uno dei due operandi è reale: n viene convertito in <code>double</code> e la divisione è reale. Il risultato è un <code>double</code>, che il formato <code>%.2f</code> stampa con due cifre dopo il punto. È la differenza rispetto all'esercizio 0.5: stesso numero, operando diverso, risultato diverso.</p><figure class="code"><figcaption><span></span><span>ex/02_0_6.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="l_">printf</span>(<span class="s_">&quot;%.2f\n&quot;</span>, n / <span class="n_">2.0</span>);        <span class="c_">/* 2.0 è reale: la divisione non è intera */</span>
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
@@ -843,7 +1011,62 @@ media: 8.000000</pre>
 <p class="qe">Il file .c e l'eseguibile sono due file distinti: il secondo si aggiorna solo ricompilando.</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Da "far girare un programma" a "trovare da soli gli errori di un programma che sembra funzionare".</p>
+<p class="ladder">Il gradino 0 prende un comando per volta: controllare il compilatore, compilare, eseguire, ricompilare, leggere un messaggio. Da "far girare un programma" a "trovare da soli gli errori di un programma che sembra funzionare".</p>
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" id="ex-02b.0.1" data-id="02b.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il compilatore c'è?</div>
+<p>Apri il terminale e scrivi <code>gcc --version</code>. Se il compilatore è installato, il comando stampa il suo nome e la sua versione; se non lo è, stampa un messaggio come <code>command not found</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>gcc --version</code> → <code>il nome e la versione del compilatore, su una o più righe</code></div>
+<div><code>(compilatore assente)</code> → <code><code>command not found</code> o un messaggio equivalente</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il numero di versione dipende dal computer, quindi non è un valore da confrontare: conta solo che il comando risponda con il nome del compilatore. Se risponde <code>command not found</code>, il compilatore non è installato o non è nel percorso dei comandi: vedi il paragrafo &laquo;Dove trovare un compilatore&raquo;. Su macOS la risposta può contenere il nome <code>Apple clang</code>, che accetta le stesse opzioni.</p></details>
+</div>
+
+<div class="ex" id="ex-02b.0.2" data-id="02b.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Compilare</div>
+<p>Nella cartella in cui hai salvato <code>ciao.c</code> esegui <code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code>. Controlla che il comando non stampi nulla e che nella cartella compaia il nuovo file <code>ciao</code> (<code>ciao.exe</code> su Windows). Per vedere i file della cartella scrivi <code>ls</code> (<code>dir</code> su Windows).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>gcc -std=c89 -pedantic -Wall -o ciao ciao.c</code> → <code>nessun messaggio</code></div>
+<div><code>ls</code> → <code><code>ciao ciao.c</code></code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un compilatore silenzioso significa che la traduzione è riuscita, senza errori e senza avvisi. Il file dopo <code>-o</code> è il nome dell'eseguibile che il compilatore crea; l'ultimo nome, <code>ciao.c</code>, è il file di testo da tradurre. I due file sono distinti: il primo non esisteva prima del comando.</p></details>
+</div>
+
+<div class="ex" id="ex-02b.0.3" data-id="02b.0.3" data-g="0" data-usa="02b.0.2" data-schemi=""><div class="et"><span>0.3</span>Eseguire</div>
+<p>Lancia l'eseguibile appena creato con <code>./ciao</code> (<code>ciao.exe</code> su Windows). Il programma non legge nulla dalla tastiera.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>./ciao</code> → <code>Ciao, C89!</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si lancia l'eseguibile, non il file <code>.c</code>: il testo del programma da solo non si può eseguire. Il prefisso <code>./</code> dice al terminale di cercare il comando nella cartella corrente. L'uscita è esattamente il testo della <code>printf</code>, e l'<code>\n</code> finale fa andare a capo il cursore.</p></details>
+</div>
+
+<div class="ex" id="ex-02b.0.4" data-id="02b.0.4" data-g="0" data-usa="02b.0.3" data-schemi=""><div class="et"><span>0.4</span>Modificare senza ricompilare</div>
+<p>Nel file <code>ciao.c</code> cambia il testo della <code>printf</code> in <code>Salve</code>, salva il file e lancia di nuovo <code>./ciao</code> senza ricompilare. Che cosa stampa? Poi ricompila, rilancia, e confronta.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>./ciao (dopo la modifica, senza ricompilare)</code> → <code>Ciao, C89!</code></div>
+<div><code>./ciao (dopo aver ricompilato)</code> → <code>Salve</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il file <code>.c</code> e l'eseguibile sono due file separati: l'eseguibile contiene la traduzione fatta al momento della compilazione, e modificare il testo non la cambia. Solo ricompilando si produce un nuovo eseguibile che contiene <code>Salve</code>. Se un programma modificato si comporta come prima, la prima cosa da controllare è di avere ricompilato.</p></details>
+</div>
+
+<div class="ex" id="ex-02b.0.5" data-id="02b.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Riga e colonna di un errore</div>
+<p>Il compilatore stampa <code>errore.c:5:4: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'somma'</code>. Indica il file, la riga e la colonna segnalate, e di' se è un errore o un avviso. Poi apri <code>errore.c</code> e cerca che cosa manca, tenendo presente che l'errore è segnalato dove il compilatore se ne accorge.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>errore.c:5:4: error: …</code> → <code>file <code>errore.c</code>, riga 5, colonna 4, errore</code></div>
+<div><code>avvisi.c:6:21: warning: …</code> → <code>file <code>avvisi.c</code>, riga 6, colonna 21, avviso</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il messaggio ha la forma <code>file:riga:colonna: tipo: descrizione</code>. Il tipo è <code>error</code> o <code>warning</code>. In <code>errore.c</code> il compilatore si accorge del problema alla riga 5, ma il <code>;</code> manca alla fine della dichiarazione della riga 4: l'istruzione precedente non è terminata e la parola <code>somma</code>, che compare dopo, non può continuarla.</p></details>
+</div>
+
+<div class="ex" id="ex-02b.0.6" data-id="02b.0.6" data-g="0" data-usa="02b.0.5" data-schemi=""><div class="et"><span>0.6</span>Errore o avviso</div>
+<p>Dei due file <code>errore.c</code> e <code>avvisi.c</code> della lezione, uno produce un messaggio <code>error</code> e l'altro un messaggio <code>warning</code>. Prova a compilarli e controlla in quale dei due casi il file eseguibile viene creato.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>gcc … errore.c</code> → <code>error: l'eseguibile non viene creato</code></div>
+<div><code>gcc … avvisi.c</code> → <code>warning: l'eseguibile viene creato</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un <code>error</code> impedisce la traduzione: senza eseguibile non c'è niente da lanciare. Un <code>warning</code> segnala un costrutto sospetto ma la traduzione riesce, e l'eseguibile viene prodotto. Per questo gli avvisi sono pericolosi: il programma gira ma può essere sbagliato, come <code>avvisi.c</code>, che legge senza <code>&amp;</code>. Il corso chiede zero avvisi.</p></details>
+</div>
+
 <h3 class="step">Gradino 1 · mattoni</h3>
 <div class="ex" id="ex-02b.1.1" data-id="02b.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Il primo programma</div><p>Scrivi <code>ciao.c</code> come sopra, compilalo con le tre opzioni ed eseguilo.</p>
 <div class="prova"><b>Prova con</b><div>nessun input → <code>Ciao, C89!</code></div></div>
@@ -955,7 +1178,72 @@ media: 8.000000</pre>
 <p class="qe">0,375 = 3/8: il denominatore è una potenza di 2, quindi in binario è finito (0,011). 1/10 e 1/5 contengono il fattore 5.</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Tutti gli esercizi si fanno su carta, mostrando i passaggi. Il primo gradino esercita una sola lettura dei bit alla volta (naturali, esadecimale, complemento a 2, codici dei caratteri); il secondo le combina con le conversioni e la somma; il terzo chiede di ragionare su overflow, frazioni periodiche e limiti della rappresentazione; il problema finale rappresenta un reale come <code>float</code> e usa tutti i passi precedenti. Nei blocchi "Prova con" ci sono casi già risolti, spesso casi limite, per controllare il proprio metodo prima di affrontare i valori richiesti.</p>
+<p class="ladder">Tutti gli esercizi si fanno su carta, mostrando i passaggi. Il gradino 0 prende un elemento per volta (potenze di 2, pesi dei bit, contare, raddoppiare, cifra esadecimale, codice di un carattere) con numeri piccoli; Il primo gradino esercita una sola lettura dei bit alla volta (naturali, esadecimale, complemento a 2, codici dei caratteri); il secondo le combina con le conversioni e la somma; il terzo chiede di ragionare su overflow, frazioni periodiche e limiti della rappresentazione; il problema finale rappresenta un reale come <code>float</code> e usa tutti i passi precedenti. Nei blocchi "Prova con" ci sono casi già risolti, spesso casi limite, per controllare il proprio metodo prima di affrontare i valori richiesti.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" id="ex-03.0.1" data-id="03.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Le potenze di 2</div>
+<p>Compila la tabella delle potenze di 2, da 2<sup>0</sup> a 2<sup>8</sup>, partendo da 2<sup>0</sup> = 1 e raddoppiando a ogni passo. Per esempio, 2<sup>3</sup> = 8.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2<sup>5</sup></code> → <code>32</code></div>
+<div><code>2<sup>0</sup></code> → <code>1</code></div>
+<div><code>2<sup>8</sup></code> → <code>256</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni potenza è il doppio della precedente, perché 2<sup>k+1</sup> = 2 · 2<sup>k</sup>. </p><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>2<sup>k</sup></td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td></tr></table><p>Sono i pesi delle posizioni in base 2, e 2<sup>8</sup> = 256 è il numero di configurazioni di 8 bit.</p></details>
+</div>
+
+<div class="ex" id="ex-03.0.2" data-id="03.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un solo bit a 1</div>
+<p>Scrivi il valore decimale dei numeri a 4 bit che hanno un solo bit uguale a 1: <code>0001</code>, <code>0010</code>, <code>0100</code>, <code>1000</code>. Per esempio, in <code>0100</code> l'1 sta nella posizione che pesa 4, quindi il numero vale 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0001</code> → <code>1</code></div>
+<div><code>0100</code> → <code>4</code></div>
+<div><code>1000</code> → <code>8</code></div>
+<div><code>0000</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le posizioni, da destra a sinistra, pesano 1, 2, 4, 8. Un numero con un solo bit a 1 vale il peso di quella posizione: <code>0001</code> = 1, <code>0010</code> = 2, <code>0100</code> = 4, <code>1000</code> = 8. Con tutti i bit a 0 il numero vale 0.</p></details>
+</div>
+
+<div class="ex" id="ex-03.0.3" data-id="03.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Contare in binario</div>
+<p>Scrivi in binario, su 4 bit, i numeri da 0 a 8, contando come sul contachilometri: quando una posizione ha usato i suoi due simboli, torna a 0 e si aggiunge 1 a sinistra. Per esempio, dopo <code>0011</code> viene <code>0100</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>0101</code></div>
+<div><code>0</code> → <code>0000</code></div>
+<div><code>8</code> → <code>1000</code></div>
+</div>
+<details><summary>Soluzione</summary><p>0 = <code>0000</code>, 1 = <code>0001</code>, 2 = <code>0010</code>, 3 = <code>0011</code>, 4 = <code>0100</code>, 5 = <code>0101</code>, 6 = <code>0110</code>, 7 = <code>0111</code>, 8 = <code>1000</code>. Da 3 a 4 le due posizioni più a destra erano piene (1 e 1): tornano a 0 e il riporto accende la posizione che pesa 4. Da 7 a 8 il riporto attraversa tre posizioni.</p></details>
+</div>
+
+<div class="ex" id="ex-03.0.4" data-id="03.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Raddoppiare spostando i bit</div>
+<p>Scrivi in binario il doppio dei numeri <code>101</code>, <code>1</code> e <code>0</code>, senza passare dal decimale: aggiungi uno <code>0</code> a destra. Per esempio, il doppio di <code>11</code> (che vale 3) è <code>110</code> (che vale 6).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>101</code> → <code>1010</code></div>
+<div><code>1</code> → <code>10</code></div>
+<div><code>0</code> → <code>00</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In base 2 ogni posizione pesa il doppio di quella alla sua destra, quindi spostare tutte le cifre di un posto a sinistra raddoppia il numero, proprio come aggiungere uno zero in decimale moltiplica per 10. <code>101</code> vale 5 e <code>1010</code> vale 10. Il doppio di 0 è 0, anche se scritto con uno zero in più: <code>00</code>.</p></details>
+</div>
+
+<div class="ex" id="ex-03.0.5" data-id="03.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Una cifra esadecimale</div>
+<p>Una cifra esadecimale vale da 0 a 15: le cifre 10, 11, 12, 13, 14, 15 si scrivono <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>. Scrivi su 4 bit le cifre <code>5</code>, <code>A</code>, <code>F</code> e <code>0</code>. Per esempio, <code>3</code> è <code>0011</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>0101</code></div>
+<div><code>A</code> → <code>1010</code></div>
+<div><code>F</code> → <code>1111</code></div>
+<div><code>0</code> → <code>0000</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una cifra esadecimale corrisponde esattamente a 4 bit. <code>5</code> = 4 + 1 = <code>0101</code>. <code>A</code> vale 10 = 8 + 2 = <code>1010</code>. <code>F</code> vale 15 = 8 + 4 + 2 + 1 = <code>1111</code>, il massimo con 4 bit. <code>0</code> è <code>0000</code>.</p></details>
+</div>
+
+<div class="ex" id="ex-03.0.6" data-id="03.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il codice di un carattere</div>
+<p>Sapendo che <code>'0'</code> ha codice 48, <code>'A'</code> ha codice 65 e <code>'a'</code> ha codice 97, e che cifre e lettere hanno codici consecutivi, scrivi il codice di <code>'7'</code>, <code>'C'</code> e <code>'b'</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>'0'</code> → <code>48</code></div>
+<div><code>'7'</code> → <code>55</code></div>
+<div><code>'C'</code> → <code>67</code></div>
+<div><code>'b'</code> → <code>98</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Poiché i codici sono consecutivi, il codice di un carattere si ottiene sommando la sua posizione nel blocco al codice del primo: <code>'7'</code> è 7 posizioni dopo <code>'0'</code>, quindi 48 + 7 = 55. <code>'C'</code> è la terza lettera: 65 + 2 = 67. <code>'b'</code> è la seconda minuscola: 97 + 1 = 98. Il primo caso di prova è il dato stesso.</p></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
@@ -1172,7 +1460,145 @@ media: 8.000000</pre>
 <p class="qe">De Morgan: si negano le singole condizioni e <code>&amp;&amp;</code> diventa <code>||</code>. La negazione di <code>&gt;</code> è <code>&lt;=</code>.</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il primo gradino introduce uno alla volta il test con il resto, la scelta tra due rami, la condizione con <code>&amp;&amp;</code>, la catena di <code>else if</code> e lo <code>switch</code>; il secondo combina questi pezzi (candidato da migliorare, condizioni composte, cortocircuito); il terzo chiede di progettare la sequenza dei confronti; il problema finale, la data del giorno dopo, si ottiene montando i programmi già scritti.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il confronto come numero, <code>if</code>, <code>else</code>, <code>||</code>, la condizione numerica, <code>switch</code>) in programmi di poche righe; Il primo gradino introduce uno alla volta il test con il resto, la scelta tra due rami, la condizione con <code>&amp;&amp;</code>, la catena di <code>else if</code> e lo <code>switch</code>; il secondo combina questi pezzi (candidato da migliorare, condizioni composte, cortocircuito); il terzo chiede di progettare la sequenza dei confronti; il problema finale, la data del giorno dopo, si ottiene montando i programmi già scritti.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" id="ex-04.0.1" data-id="04.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Un confronto è un numero</div>
+<p>Leggi due interi a e b e stampa il valore del confronto <code>a &gt; b</code>: <code>1</code> se è vero, <code>0</code> se è falso. Per esempio, letti <code>5 3</code>, stampa <code>1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 3</code> → <code>1</code></div>
+<div><code>3 5</code> → <code>0</code></div>
+<div><code>4 4</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In C un confronto non è una parola ma un numero: vale 1 quando è vero e 0 quando è falso, e si può passare a <code>printf</code> con <code>%d</code> come qualunque altro intero. Nel terzo caso 4 non è maggiore di 4, quindi il confronto è falso: <code>&gt;</code> esclude l'uguaglianza.</p><figure class="code"><figcaption><span></span><span>ex/04_0_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> a, b;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d%d&quot;</span>, &amp;a, &amp;b);
+   <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, a &gt; b);            <span class="c_">/* un confronto vale 1 se è vero, 0 se è falso */</span>
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-04.0.2" data-id="04.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un if senza else</div>
+<p>Leggi un intero n. Se n è negativo stampa <code>negativo</code>; poi, in ogni caso, stampa <code>fine</code>. Ogni parola va su una riga. Per esempio, letto <code>-3</code>, stampa <code>negativo</code> e poi <code>fine</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>-3</code> → <code>negativo↵fine</code></div>
+<div><code>5</code> → <code>fine</code></div>
+<div><code>0</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'<code>if</code> esegue l'istruzione che lo segue solo se la condizione è vera; se è falsa la salta e il programma prosegue. La riga con <code>fine</code> non è un ramo dell'<code>if</code>: viene dopo ed è eseguita sempre. Lo zero non è negativo, quindi per 0 il programma stampa solo <code>fine</code>.</p><figure class="code"><figcaption><span></span><span>ex/04_0_2.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="k_">if</span> (n &lt; <span class="n_">0</span>)
+      <span class="l_">printf</span>(<span class="s_">&quot;negativo\n&quot;</span>);
+   <span class="l_">printf</span>(<span class="s_">&quot;fine\n&quot;</span>);                 <span class="c_">/* sta fuori dall&#x27;if: si esegue sempre */</span>
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-04.0.3" data-id="04.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>if ed else</div>
+<p>Leggi l'età di una persona, un intero non negativo, e stampa <code>maggiorenne</code> se è almeno 18, <code>minorenne</code> altrimenti. Per esempio, letto <code>20</code>, stampa <code>maggiorenne</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>maggiorenne</code></div>
+<div><code>18</code> → <code>maggiorenne</code></div>
+<div><code>17</code> → <code>minorenne</code></div>
+<div><code>0</code> → <code>minorenne</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La condizione <code>eta &gt;= 18</code> divide i valori in due insiemi che non si sovrappongono e coprono tutto: se è vera si esegue il ramo dell'<code>if</code>, altrimenti quello dell'<code>else</code>, mai entrambi. Il caso limite è 18: l'operatore <code>&gt;=</code> lo include, mentre <code>&gt;</code> lo avrebbe escluso.</p><figure class="code"><figcaption><span></span><span>ex/04_0_3.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> eta;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;eta);
+   <span class="k_">if</span> (eta &gt;= <span class="n_">18</span>)
+      <span class="l_">printf</span>(<span class="s_">&quot;maggiorenne\n&quot;</span>);
+   <span class="k_">else</span>
+      <span class="l_">printf</span>(<span class="s_">&quot;minorenne\n&quot;</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-04.0.4" data-id="04.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il connettivo o</div>
+<p>Leggi un intero g tra 1 e 7, il giorno della settimana con 1 = lunedì. Stampa <code>weekend</code> se g vale 6 o 7, <code>feriale</code> altrimenti. Per esempio, letto <code>6</code>, stampa <code>weekend</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6</code> → <code>weekend</code></div>
+<div><code>7</code> → <code>weekend</code></div>
+<div><code>1</code> → <code>feriale</code></div>
+<div><code>5</code> → <code>feriale</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il connettivo <code>||</code> si legge &laquo;o&raquo; ed è vero se almeno una delle due condizioni è vera: <code>g == 6 || g == 7</code>. Il confronto di uguaglianza si scrive con due segni <code>==</code>; con uno solo si assegnerebbe un valore a g invece di confrontarlo. I casi 5 e 6 sono i due lati del confine tra giorni feriali e weekend.</p><figure class="code"><figcaption><span></span><span>ex/04_0_4.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> g;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;g);
+   <span class="k_">if</span> (g == <span class="n_">6</span> || g == <span class="n_">7</span>)
+      <span class="l_">printf</span>(<span class="s_">&quot;weekend\n&quot;</span>);
+   <span class="k_">else</span>
+      <span class="l_">printf</span>(<span class="s_">&quot;feriale\n&quot;</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-04.0.5" data-id="04.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un numero come condizione</div>
+<p>Leggi un intero n e stampa <code>falso</code> se n vale 0, <code>vero</code> per qualunque altro valore, anche negativo. Nella condizione dell'<code>if</code> scrivi soltanto <code>n</code>, senza confronti. Per esempio, letto <code>7</code>, stampa <code>vero</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>vero</code></div>
+<div><code>0</code> → <code>falso</code></div>
+<div><code>-2</code> → <code>vero</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In C la condizione di un <code>if</code> è un numero: 0 significa falso e qualunque altro valore significa vero. Per questo <code>if (n)</code> equivale a <code>if (n != 0)</code>. Il caso con n negativo mostra che &laquo;vero&raquo; non vuol dire &laquo;positivo&raquo;: tutto ciò che non è zero è vero.</p><figure class="code"><figcaption><span></span><span>ex/04_0_5.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="k_">if</span> (n)                            <span class="c_">/* vero se n è diverso da 0 */</span>
+      <span class="l_">printf</span>(<span class="s_">&quot;vero\n&quot;</span>);
+   <span class="k_">else</span>
+      <span class="l_">printf</span>(<span class="s_">&quot;falso\n&quot;</span>);
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
+
+<div class="ex" id="ex-04.0.6" data-id="04.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il primo switch</div>
+<p>Leggi un intero n e stampa <code>uno</code> se vale 1, <code>due</code> se vale 2, <code>tre</code> se vale 3, <code>altro</code> per ogni altro valore. Usa uno <code>switch</code>. Per esempio, letto <code>2</code>, stampa <code>due</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>due</code></div>
+<div><code>3</code> → <code>tre</code></div>
+<div><code>1</code> → <code>uno</code></div>
+<div><code>0</code> → <code>altro</code></div>
+<div><code>9</code> → <code>altro</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo <code>switch</code> salta al <code>case</code> che coincide con il valore di n e prosegue fino al primo <code>break</code>: senza <code>break</code> si eseguirebbero anche i casi successivi. Il ramo <code>default</code> raccoglie i valori che non coincidono con nessun <code>case</code>; essendo l'ultimo non ha bisogno di <code>break</code>.</p><figure class="code"><figcaption><span></span><span>ex/04_0_6.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<span class="k_">int</span> main()
+{
+   <span class="k_">int</span> n;
+
+   <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
+   <span class="k_">switch</span> (n)
+   {
+      <span class="k_">case</span> <span class="n_">1</span>:
+         <span class="l_">printf</span>(<span class="s_">&quot;uno\n&quot;</span>);
+         <span class="k_">break</span>;
+      <span class="k_">case</span> <span class="n_">2</span>:
+         <span class="l_">printf</span>(<span class="s_">&quot;due\n&quot;</span>);
+         <span class="k_">break</span>;
+      <span class="k_">case</span> <span class="n_">3</span>:
+         <span class="l_">printf</span>(<span class="s_">&quot;tre\n&quot;</span>);
+         <span class="k_">break</span>;
+      <span class="k_">default</span>:
+         <span class="l_">printf</span>(<span class="s_">&quot;altro\n&quot;</span>);
+   }
+   <span class="k_">return</span> <span class="n_">0</span>;
+}</code></pre></figure></details>
+</div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
 
