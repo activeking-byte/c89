@@ -114,5 +114,20 @@ if comp 10_F_1.c; then
    caso 10_F_1.c $'abc xyz\n' $'[]\n' $'<div><code>abc xyz</code> → <code>[]</code></div>'
    caso 10_F_1.c $'abxcd cdxab\n' $'[ab]\n' $'<div><code>abxcd cdxab</code> → <code>[ab]</code></div>'
 fi
+if comp 10_R_1.c; then
+   caso 10_R_1.c $'ape casa cane dado dado fine\n' $'corsa: 3\n' $'<div><code>ape casa cane dado dado fine</code> → <code>corsa: 3</code></div>'
+   caso 10_R_1.c $'zeta ape fine\n' $'corsa: 1\n' $'<div><code>zeta ape fine</code> → <code>corsa: 1</code></div>'
+   caso 10_R_1.c $'fine\n' $'corsa: 0\n' $'<div><code>fine</code> → <code>corsa: 0</code></div>'
+fi
+if comp 10_R_2.c; then
+   caso 10_R_2.c $'abcabcabc\n' $'periodo: 3\nripetizioni: 3\n' $'<div><code>abcabcabc</code> → <code>periodo: 3↵ripetizioni: 3</code></div>'
+   caso 10_R_2.c $'abcab\n' $'periodo: 5\nripetizioni: 1\n' $'<div><code>abcab</code> → <code>periodo: 5↵ripetizioni: 1</code></div>'
+   caso 10_R_2.c $'x\n' $'periodo: 1\nripetizioni: 1\n' $'<div><code>x</code> → <code>periodo: 1↵ripetizioni: 1</code></div>'
+fi
+if comp 10_R_3.c; then
+   caso 10_R_3.c $'treno ora fine\n' $'o 2\n' $'<div><code>treno ora fine</code> → <code>o 2</code></div>'
+   caso 10_R_3.c $'zzz a fine\n' $'z 3\n' $'<div><code>zzz a fine</code> → <code>z 3</code></div>'
+   caso 10_R_3.c $'fine\n' $'nessuna lettera\n' $'<div><code>fine</code> → <code>nessuna lettera</code></div>'
+fi
 rm -rf "$T"
 if [ $fail -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO ERRORI"; exit 1; fi

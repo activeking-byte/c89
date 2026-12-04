@@ -115,5 +115,24 @@ compila 12_F_1 && {
    prova 12_F_1 '10 99' 'nessuno'
 }
 
+HTML=${ROOT}/site/ex/12_funzioni.html
+nellhtml() { grep -qF -- "$1" "$HTML" || { echo "CASO NON PRESENTE NELL'HTML: $1"; ok=0; }; }
+compila 12_R_1 && {
+   prova 12_R_1 '1 20' 'quanti: 10\nsomma: 56'
+   nellhtml '<div><code>1 20</code> → <code>quanti: 10↵somma: 56</code></div>'
+   prova 12_R_1 '100 110' 'quanti: 1\nsomma: 101'
+   nellhtml '<div><code>100 110</code> → <code>quanti: 1↵somma: 101</code></div>'
+   prova 12_R_1 '12 20' 'quanti: 0\nsomma: 0'
+   nellhtml '<div><code>12 20</code> → <code>quanti: 0↵somma: 0</code></div>'
+}
+compila 12_R_2 && {
+   prova 12_R_2 '17 16 0 -1' 'radice di 17: 4\nradice di 16: 4\nradice di 0: 0\nquadrati perfetti: 2'
+   nellhtml '<div><code>17 16 0 -1</code> → <code>radice di 17: 4↵radice di 16: 4↵radice di 0: 0↵quadrati perfetti: 2</code></div>'
+   prova 12_R_2 '-1' 'quadrati perfetti: 0'
+   nellhtml '<div><code>-1</code> → <code>quadrati perfetti: 0</code></div>'
+   prova 12_R_2 '10000 2 -1' 'radice di 10000: 100\nradice di 2: 1\nquadrati perfetti: 1'
+   nellhtml '<div><code>10000 2 -1</code> → <code>radice di 10000: 100↵radice di 2: 1↵quadrati perfetti: 1</code></div>'
+}
+
 rm -rf "$TMP"
 if [ $ok -eq 1 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO TEST FALLITI"; exit 1; fi
