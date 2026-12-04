@@ -116,8 +116,8 @@ if comp 09_F_1.c; then
 fi
 if comp 09_R_1.c; then
    caso 09_R_1.c $'5\n9 1 5 3 7\n' $'mediana: 5\n' $'<div><code>5↵9 1 5 3 7</code> → <code>mediana: 5</code></div>'
-   caso 09_R_1.c $'4\n4 1 3 2\n' $'mediana: 2.5\n' $'<div><code>4↵4 1 3 2</code> → <code>mediana: 2.5</code></div>'
-   caso 09_R_1.c $'2\n2 4\n' $'mediana: 3.0\n' $'<div><code>2↵2 4</code> → <code>mediana: 3.0</code></div>'
+   caso 09_R_1.c $'4\n4 1 3 2\n' $'mediana: 2.50\n' $'<div><code>4↵4 1 3 2</code> → <code>mediana: 2.50</code></div>'
+   caso 09_R_1.c $'2\n2 4\n' $'mediana: 3.00\n' $'<div><code>2↵2 4</code> → <code>mediana: 3.00</code></div>'
    caso 09_R_1.c $'1\n-6\n' $'mediana: -6\n' $'<div><code>1↵-6</code> → <code>mediana: -6</code></div>'
 fi
 if comp 09_R_2.c; then

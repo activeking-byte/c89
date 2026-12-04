@@ -2,20 +2,23 @@
 #include <stdio.h>
 int main()
 {
-   int n, resto, rovesciato;
+   int c, n, somma;
 
-   scanf("%d", &n);
-   rovesciato = 0;
-   resto = n;                       /* si lavora su una copia: n serve ancora per il confronto */
-   while (resto > 0)
+   n = 0;
+   somma = 0;
+   scanf("%d", &c);
+   while (c != -1)
    {
-      rovesciato = rovesciato * 10 + resto % 10;
-      resto = resto / 10;
+      n = n * 10 + c;               /* la cifra si aggiunge a destra */
+      somma = somma + c;
+      scanf("%d", &c);
    }
-   if (rovesciato == n)
-      printf("palindromo\n");
+   printf("numero: %d\n", n);
+   printf("somma cifre: %d\n", somma);
+   if (n % 9 == 0)
+      printf("multiplo di 9\n");
    else
-      printf("non palindromo\n");
+      printf("non multiplo di 9\n");
    return 0;
 }
 /*@end*/

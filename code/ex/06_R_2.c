@@ -2,9 +2,10 @@
 #include <stdio.h>
 int main()
 {
-   int t, prec, d, sbalzo, letture;
+   int t, prec, d, sbalzo, letture, somma;
 
    letture = 0;
+   somma = 0;
    sbalzo = 0;
    prec = 0;
    scanf("%d", &t);
@@ -19,13 +20,20 @@ int main()
             sbalzo = d;
       }
       letture++;
+      somma = somma + t;
       prec = t;
       scanf("%d", &t);
    }
-   if (letture < 2)
-      printf("servono due letture\n");
+   if (letture == 0)
+      printf("nessuna lettura\n");
    else
-      printf("sbalzo massimo: %d\n", sbalzo);
+   {
+      printf("media: %.2f\n", (double)somma / letture);
+      if (letture < 2)
+         printf("sbalzo: nessuno\n");
+      else
+         printf("sbalzo massimo: %d\n", sbalzo);
+   }
    return 0;
 }
 /*@end*/

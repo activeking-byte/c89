@@ -100,12 +100,12 @@ t 07_F_1 'z!' 'z'
 t 07_R_1 '1234567' 'pari: 3, dispari: 4'
 t 07_R_1 '5' 'pari: 0, dispari: 1'
 t 07_R_1 '2000' 'pari: 4, dispari: 0'
-t 07_R_2 '12 18' '2/3'
-t 07_R_2 '10 5' '2'
-t 07_R_2 '7 13' '7/13'
-t 07_R_3 '12321' 'palindromo'
-t 07_R_3 '120' 'non palindromo'
-t 07_R_3 '7' 'palindromo'
+t 07_R_2 '1 2 1 3' '5/6'
+t 07_R_2 '1 6 1 3' '1/2'
+t 07_R_2 '1 2 1 2' '1'
+t 07_R_3 '4 5 2 7 -1' 'numero: 4527↵somma cifre: 18↵multiplo di 9'
+t 07_R_3 '1 0 0 -1' 'numero: 100↵somma cifre: 1↵non multiplo di 9'
+t 07_R_3 '-1' 'numero: 0↵somma cifre: 0↵multiplo di 9'
 
 # Ogni caso "Prova con" dell'HTML deve comparire, identico, tra quelli provati qui sopra.
 python3 - "$HTML" "$TMP/fatti" <<'PY' || FAIL=1

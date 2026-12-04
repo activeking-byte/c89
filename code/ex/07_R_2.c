@@ -2,18 +2,20 @@
 #include <stdio.h>
 int main()
 {
-   int num, den, a, b, r, mcd;
+   int a, b, c, d, num, den, x, y, r, mcd;
 
-   scanf("%d %d", &num, &den);
-   a = num;
-   b = den;
-   while (b != 0)
+   scanf("%d %d %d %d", &a, &b, &c, &d);
+   num = a * d + c * b;             /* a/b + c/d con denominatore comune b * d */
+   den = b * d;
+   x = num;
+   y = den;
+   while (y != 0)
    {
-      r = a % b;
-      a = b;
-      b = r;
+      r = x % y;
+      x = y;
+      y = r;
    }
-   mcd = a;
+   mcd = x;
    num = num / mcd;
    den = den / mcd;
    if (den == 1)
