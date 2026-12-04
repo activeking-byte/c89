@@ -151,3 +151,8 @@ Nella scala di una lezione l'esercizio ha `lez` pari alla sola lezione corrente.
 Leggi i file delle lezioni assegnate in site/ch/ per vedere il livello e gli esempi
 già presenti, e il codice esistente in code/ (in particolare pre/, c01…c10)
 per riusarne lo stile e, dove utile, gli algoritmi.
+
+### Prova con per la palestra, con file
+
+Una riga è `<div><code>input</code> (<code>nome</code>: <code>contenuto</code>, …) → <code>uscita</code> (<code>nome</code>: <code>contenuto</code>, …)</div>`: a sinistra l'input da tastiera (`—` = nessun input) e i file che esistono prima; a destra l'uscita su schermo e il contenuto atteso dei file dopo l'esecuzione.
+Il nome speciale `argv` contiene gli argomenti della riga di comando separati da spazi; `↵` è l'a capo; un file non nominato a sinistra non esiste. `code/palestra/test.sh` esegue ogni caso in una cartella vuota e confronta i file byte per byte.
