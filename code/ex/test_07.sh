@@ -30,7 +30,7 @@ t() {
    fi
 }
 
-for f in 07_0_1 07_0_2 07_0_3 07_0_4 07_0_5 07_0_6 07_1_1 07_1_2 07_1_3 07_1_4 07_1_5 07_2_1 07_2_2 07_2_3 07_2_4 07_3_1 07_3_2 07_3_3 07_F_1 ; do compila $f; done
+for f in 07_0_1 07_0_2 07_0_3 07_0_4 07_0_5 07_0_6 07_1_1 07_1_2 07_1_3 07_1_4 07_1_5 07_2_1 07_2_2 07_2_3 07_2_4 07_3_1 07_3_2 07_3_3 07_F_1  07_R_1 07_R_2 07_R_3; do compila $f; done
 
 t 07_0_1 '472' '472↵47↵4'
 t 07_0_1 '7' '7'
@@ -96,6 +96,16 @@ t 07_F_1 'x12.' 'xxxxxxxxxxxx'
 t 07_F_1 'abc.' 'abc'
 t 07_F_1 'a2↵b.' 'aab'
 t 07_F_1 'z!' 'z'
+
+t 07_R_1 '1234567' 'pari: 3, dispari: 4'
+t 07_R_1 '5' 'pari: 0, dispari: 1'
+t 07_R_1 '2000' 'pari: 4, dispari: 0'
+t 07_R_2 '12 18' '2/3'
+t 07_R_2 '10 5' '2'
+t 07_R_2 '7 13' '7/13'
+t 07_R_3 '12321' 'palindromo'
+t 07_R_3 '120' 'non palindromo'
+t 07_R_3 '7' 'palindromo'
 
 # Ogni caso "Prova con" dell'HTML deve comparire, identico, tra quelli provati qui sopra.
 python3 - "$HTML" "$TMP/fatti" <<'PY' || FAIL=1

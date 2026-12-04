@@ -212,3 +212,38 @@
 </div>
 <details><summary>Soluzione</summary><p>Quando si legge una lettera non si sa ancora quante volte stamparla: il numero arriva dopo, e può avere più cifre. Come in 3.3, quindi, un gruppo si stampa solo quando si chiude, cioè quando arriva la lettera successiva o il terminatore. Lo stato è la lettera del gruppo aperto, <code>corr</code>, il numero <code>rip</code> costruito finora con le sue cifre e una variabile <code>aperta</code> che dice se un gruppo è già cominciato (all'inizio no: un gruppo vuoto, chiudendosi, stamperebbe una lettera che non c'è). Ogni cifra si aggiunge a destra del numero come in 1.5: <code>rip = rip * 10 + (c - '0')</code>. Ogni lettera chiude il gruppo precedente, stampandone la lettera rip volte (una volta se rip è rimasto 0, cioè se non c'erano cifre), e ne apre uno nuovo con rip a 0. Il terminatore lascia aperto l'ultimo gruppo, che si stampa dopo il ciclo; se non c'era alcuna lettera, aperta vale 0 e si stampa solo l'a capo. La lettura <code>scanf(" %c", …)</code> con lo spazio salta spazi e a capo, così una cifra dopo un a capo appartiene ancora al gruppo aperto.</p><!--code:ex/07_F_1.c#main--></details>
 </div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="07.R.1" data-g="R" data-usa="07.1.1,04.1.1" data-schemi="cifre,contatore"><div class="et"><span>R1</span>Cifre pari e cifre dispari</div>
+<p class="uses">Ti servono: la <a href="#decisioni">lezione 4</a> (l'<code>if</code> e il resto di un numero), l'<a href="#decisioni/ex-04.1.1">esercizio 1.1 della lezione 4</a>, la <a href="#algoritmi">lezione 7</a>, lo schema <a href="#schema-cifre">cifre di un numero</a> e lo schema <a href="#schema-contatore">contatore</a>, e l'<a href="#algoritmi/ex-07.1.1">esercizio 1.1 della lezione 7</a>.</p>
+<p>Il programma legge un intero n ≥ 1 e stampa quante delle sue cifre decimali sono pari e quante sono dispari, nella forma <code>pari: p, dispari: d</code>. La cifra 0 è pari. Per esempio, 1234567 ha tre cifre pari (2, 4, 6) e quattro dispari (1, 3, 5, 7), e si stampa <code>pari: 3, dispari: 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1234567</code> → <code>pari: 3, dispari: 4</code></div>
+<div><code>5</code> → <code>pari: 0, dispari: 1</code></div>
+<div><code>2000</code> → <code>pari: 4, dispari: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le cifre si estraggono come nello schema delle cifre: <code>n % 10</code> è l'ultima, <code>n / 10</code> toglie l'ultima e il ciclo continua finché resta qualcosa (<code>n &gt; 0</code>), così ogni cifra viene vista una volta sola, anche gli zeri finali. Per ogni cifra la parità si decide come in 1.1 della lezione 4: il resto della divisione per 2, applicato alla cifra, vale 0 se è pari. Poiché <code>%</code> si valuta da sinistra a destra, <code>n % 10 % 2</code> è il resto per 2 di <code>n % 10</code>. Le due risposte sono due contatori, uno per ramo dell'<code>if</code>, che partono da 0 e crescono di uno per cifra.</p><!--code:ex/07_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.R.2" data-g="R" data-usa="07.2.3,02.1.2" data-schemi=""><div class="et"><span>R2</span>Frazione ridotta ai minimi termini</div>
+<p class="uses">Ti servono: la <a href="#programma">lezione 2</a> (divisione intera e resto), l'<a href="#programma/ex-02.1.2">esercizio 1.2 della lezione 2</a>, la <a href="#cicli">lezione 5</a> (il <code>while</code>) e l'<a href="#algoritmi/ex-07.2.3">esercizio 2.3 della lezione 7</a>.</p>
+<p>Il programma legge due interi num e den, entrambi maggiori di 0, che rappresentano la frazione num / den. Stampa la frazione ridotta ai minimi termini nella forma <code>a/b</code>; se il denominatore ridotto è 1 stampa soltanto il numeratore. Per esempio, 12 18 diventa <code>2/3</code> e 10 5 diventa <code>2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12 18</code> → <code>2/3</code></div>
+<div><code>10 5</code> → <code>2</code></div>
+<div><code>7 13</code> → <code>7/13</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una frazione si riduce dividendo numeratore e denominatore per il loro massimo comun divisore. Il MCD si calcola con l'algoritmo di Euclide di 2.3 della lezione 7, nella versione con il resto: si lavora su due copie <code>a</code> e <code>b</code>, perché num e den servono ancora dopo, e a ogni giro la coppia (a, b) diventa (b, a mod b) finché b vale 0; a quel punto il MCD è in a. Poi le due divisioni sono esatte, quindi la divisione intera non perde nulla (lezione 2). Il caso del denominatore 1 si decide dopo la riduzione, non prima: 10 / 5 ha denominatore 5 in ingresso, ma 1 dopo.</p><!--code:ex/07_R_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.R.3" data-g="R" data-usa="07.2.4" data-schemi="cifre"><div class="et"><span>R3</span>Numero palindromo</div>
+<p class="uses">Ti servono: la <a href="#decisioni">lezione 4</a> (<code>if</code> ed <code>else</code>), la <a href="#cicli">lezione 5</a> (il <code>while</code>), lo schema <a href="#schema-cifre">cifre di un numero</a> e l'<a href="#algoritmi/ex-07.2.4">esercizio 2.4 della lezione 7</a>.</p>
+<p>Il programma legge un intero n ≥ 0 e stampa <code>palindromo</code> se le sue cifre decimali si leggono nello stesso modo da sinistra a destra e da destra a sinistra, altrimenti <code>non palindromo</code>. Un numero con una sola cifra è palindromo. Per esempio, 12321 è palindromo, mentre 120 non lo è: al contrario diventa 021, cioè 21.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12321</code> → <code>palindromo</code></div>
+<div><code>120</code> → <code>non palindromo</code></div>
+<div><code>7</code> → <code>palindromo</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un numero è palindromo se coincide con il suo rovesciato, e il rovesciato è già stato costruito in 2.4: si prende l'ultima cifra, la si aggiunge a destra del numero in costruzione (<code>rovesciato * 10 + cifra</code>) e si toglie dall'originale. Quel ciclo consuma il numero, quindi lo si esegue su una copia, <code>resto</code>, e n resta intatto per il confronto finale. Gli zeri finali di n diventano iniziali del rovesciato e spariscono, ed è proprio ciò che rende non palindromo 120 (rovesciato 21): non serve alcun caso a parte. Per n = 0 il ciclo non gira, il rovesciato resta 0 e 0 è palindromo, come richiesto.</p><!--code:ex/07_R_3.c#main--></details>
+</div>

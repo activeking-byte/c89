@@ -114,5 +114,16 @@ if comp 09_F_1.c; then
    caso 09_F_1.c $'2\n1 2\n2\n3 4\n' $'nessuno\n' $'<div><code>2↵1 2↵2↵3 4</code> → <code>nessuno</code></div>'
    caso 09_F_1.c $'3\n4 4 4\n1\n4\n' $'4\n' $'<div><code>3↵4 4 4↵1↵4</code> → <code>4</code></div>'
 fi
+if comp 09_R_1.c; then
+   caso 09_R_1.c $'5\n9 1 5 3 7\n' $'mediana: 5\n' $'<div><code>5↵9 1 5 3 7</code> → <code>mediana: 5</code></div>'
+   caso 09_R_1.c $'4\n4 1 3 2\n' $'mediana: 2.5\n' $'<div><code>4↵4 1 3 2</code> → <code>mediana: 2.5</code></div>'
+   caso 09_R_1.c $'2\n2 4\n' $'mediana: 3.0\n' $'<div><code>2↵2 4</code> → <code>mediana: 3.0</code></div>'
+   caso 09_R_1.c $'1\n-6\n' $'mediana: -6\n' $'<div><code>1↵-6</code> → <code>mediana: -6</code></div>'
+fi
+if comp 09_R_2.c; then
+   caso 09_R_2.c $'7\n4 2 4 5 2 4 9\n' $'2: 2\n4: 3\n' $'<div><code>7↵4 2 4 5 2 4 9</code> → <code>2: 2↵4: 3</code></div>'
+   caso 09_R_2.c $'1\n5\n' $'nessun duplicato\n' $'<div><code>1↵5</code> → <code>nessun duplicato</code></div>'
+   caso 09_R_2.c $'4\n3 3 3 3\n' $'3: 4\n' $'<div><code>4↵3 3 3 3</code> → <code>3: 4</code></div>'
+fi
 rm -rf "$T"
 if [ $fail -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO ERRORI"; exit 1; fi

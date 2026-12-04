@@ -71,6 +71,25 @@ class LoadTest(unittest.TestCase):
             self.assertEqual(ex[-1]["lez"], ["05", "08"])
             self.assertEqual(ex[-1]["ordine"], 2)
 
+    def test_gradino_ripasso(self):
+        with tempfile.TemporaryDirectory() as root:
+            scrivi(root, "site/ch/08_array.html", CH)
+            scrivi(root, "site/ex/08_array.html", EX + '''<h3 class="step">Ripasso</h3>
+<div class="ex" data-id="08.R.1" data-g="R" data-usa="08.1.1" data-schemi="massimo"><div class="et"><span>R1</span>Mescolare</div>
+<p class="uses">Ti servono: <a href="#array/ex-08.1.1">1.1</a>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1↵5</code> → <code>5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>x</p><!--code:ex/08_R_1.c#main--></details>
+</div>
+''')
+            ex = exmeta.load(root)
+            r = ex[-1]
+            self.assertEqual((r["id"], r["g"], r["titolo"]), ("08.R.1", "R", "Mescolare"))
+            self.assertEqual(r["usa"], ["08.1.1"])
+            self.assertEqual(r["prova"], [("1\n5", "5")])
+            self.assertEqual(r["codice"], ["ex/08_R_1.c#main"])
+
     def test_data_id_mancante_e_errore(self):
         with tempfile.TemporaryDirectory() as root:
             scrivi(root, "site/ch/08_array.html", CH)
