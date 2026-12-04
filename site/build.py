@@ -32,7 +32,7 @@ def hl(src):
 _cache = {}
 def snippet(fname, name):
     if fname not in _cache:
-        _cache[fname] = open(os.path.join(CODE, fname), encoding='utf-8').read()
+        with open(os.path.join(CODE, fname), encoding='utf-8') as fh: _cache[fname] = fh.read()
     m = re.search(r'/\*@snip %s\*/\n(.*?)/\*@end\*/' % re.escape(name), _cache[fname], re.S)
     if not m: sys.exit('snippet mancante %s#%s' % (fname, name))
     return re.sub(r'[ \t]*/\*@(snip \w+|end)\*/\n?', '', m.group(1)).rstrip()
@@ -93,7 +93,8 @@ def schemi_parts(pref):
         body = s[s.index('-->') + 3:]
         body = re.sub(r'<!--code:([\w./]+#\w+)(?:\|(.*?))?-->', code_block, body)
         body = re.sub(r'<pre class="c">(.*?)</pre>', inline_c, body, flags=re.S)
-        SCHEMI.append({'id': sid, 'nome': cat[sid]['nome'], 'lez': stem_id[cat[sid]['lez']], 'usatoDa': usato[sid]})
+        if not cat[sid].get('cosa'): sys.exit('scheda %s: manca "cosa"' % sid)
+        SCHEMI.append({'id': sid, 'nome': cat[sid]['nome'], 'cosa': cat[sid]['cosa'], 'lez': stem_id[cat[sid]['lez']], 'usatoDa': usato[sid]})
         out.append('<template id="S-%s">%s</template>' % (sid, body))
     for k in list(EXS):
         if not any(k in x['usatoDa'] for x in SCHEMI): del EXS[k]
@@ -120,27 +121,102 @@ def palestra_parts(pref):
         out.append('<template id="P-%s">%s</template>' % (e['id'], body))
     return out
 
+TAPPE = ('capire', 'vedere', 'allenarsi')
+
+def _fine_div(h, a):
+    """Indice subito dopo il </div> che chiude il <div> aperto in h[a:]."""
+    depth = 0
+    for m in re.finditer(r'<div\b|</div>', h[a:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            return a + m.end()
+    return len(h)
+
+def split_tappe(h):
+    """Divide il corpo di una lezione (scala compresa, segnaposto non ancora espansi) in tre tappe.
+
+    allenarsi: dalla scala (<h2>Esercizi…, o il primo <h3 class="step">) fino alla sintesi;
+    vedere: sezioni <h2> con una traccia o la sezione Verifica; capire: il resto.
+    Il marcatore <!--tappa:N--> in una sezione prevale. La prima sintesi va in fondo a vedere
+    (o a capire se vedere e' vuota). Ritorna {'capire','vedere','allenarsi'} (stringhe, anche vuote)."""
+    sum_html = ''
+    a = h.find('<div class="sum"')
+    if a >= 0:
+        b = _fine_div(h, a)
+        sum_html = h[a:b] + h[b:]
+        h = h[:a]
+    m = re.search(r'<h2[^>]*>\s*Esercizi', h) or re.search(r'<h3 class="step"', h)
+    scala = ''
+    if m:
+        h, scala = h[:m.start()], h[m.start():]
+    out = {t: [] for t in TAPPE}
+    for i, sec in enumerate(re.split(r'(?=<h2[\s>])', h)):
+        if not sec.strip():
+            continue
+        mk = re.search(r'<!--tappa:([123])-->', sec)
+        if mk:
+            t = TAPPE[int(mk.group(1)) - 1]
+        elif i > 0 and ('<!--trace:' in sec or re.match(r'<h2[^>]*>\s*Verifica', sec)):
+            t = 'vedere'
+        else:
+            t = 'capire'
+        out[t].append(sec)
+    out['allenarsi'].append(scala)
+    res = {t: ''.join(v).strip('\n') for t, v in out.items()}
+    if sum_html:
+        t = 'vedere' if res['vedere'] else 'capire'
+        res[t] = (res[t] + '\n\n' + sum_html.strip('\n')).strip('\n')
+    return res
+
+def wrap_gradini(h):
+    """Racchiude ogni gradino (<h3 class="step">…) in <details class="gr">, il primo aperto."""
+    parts = re.split(r'(?=<h3 class="step")', h)
+    out = [parts[0]]
+    for i, p in enumerate(parts[1:]):
+        m = re.match(r'<h3 class="step">(.*?)</h3>\n?', p, re.S)
+        out.append('<details class="gr"%s><summary>%s</summary>\n%s</details>\n'
+                   % (' open' if i == 0 else '', m.group(1), p[m.end():].rstrip('\n')))
+    return ''.join(out)
+
+def expand(body):
+    body = re.sub(r'<!--code:([\w./]+#\w+)(?:\|(.*?))?-->', code_block, body)
+    body = re.sub(r'<pre class="c">(.*?)</pre>', inline_c, body, flags=re.S)
+    body = re.sub(r'<!--trace:(\w+)(?:\|(.*?))?(?:\|(\{.*?\}))?-->', trace_block, body, flags=re.S)
+    return EX_ID.sub(lambda m: '%s id="ex-%s"%s' % (m.group(1), m.group(2), m.group(0)[len(m.group(1)):]), body)
+
+def emit_tappe(t):
+    """Tappe non vuote -> <section data-tappa=…>, con i segnaposto espansi."""
+    out = []
+    for k in TAPPE:
+        if not t[k].strip():
+            continue
+        body = wrap_gradini(t[k]) if k == 'allenarsi' else t[k]
+        out.append('<section data-tappa="%s">\n%s\n</section>' % (k, expand(body)))
+    return '\n'.join(out)
+
+def lesson_body(f):
+    """(meta, corpo) di site/ch/NN_id.html con la scala di site/ex/ gia' inserita."""
+    s = open(f, encoding='utf-8').read()
+    mm = re.match(r'<!--meta (.*?)-->\n', s, re.S)
+    meta = json.loads(mm.group(1)); body = s[mm.end():]
+    exf = os.path.join(R, 'ex', os.path.basename(f))
+    if os.path.exists(exf):
+        fr = open(exf, encoding='utf-8').read()
+        a = body.find('<h2>Esercizi</h2>')
+        b = body.find('<div class="sum">')
+        if b < 0:
+            sys.exit('sintesi non trovata in ' + f)
+        if a < 0 or a > b:
+            a = b
+        body = body[:a] + fr + '\n' + body[b:]
+    return meta, body
+
 def main():
     tpl = open(os.path.join(R, 'template.html'), encoding='utf-8').read()
     metas, parts = [], []
     for f in sorted(glob.glob(os.path.join(R, 'ch', '*.html'))):
-        s = open(f, encoding='utf-8').read()
-        mm = re.match(r'<!--meta (.*?)-->\n', s, re.S)
-        meta = json.loads(mm.group(1)); body = s[mm.end():]
-        exf = os.path.join(R, 'ex', os.path.basename(f))
-        if os.path.exists(exf):
-            fr = open(exf, encoding='utf-8').read()
-            a = body.find('<h2>Esercizi</h2>')
-            b = body.find('<div class="sum">')
-            if b < 0:
-                sys.exit('sintesi non trovata in ' + f)
-            if a < 0 or a > b:
-                a = b
-            body = body[:a] + fr + '\n' + body[b:]
-        body = re.sub(r'<!--code:([\w./]+#\w+)(?:\|(.*?))?-->', code_block, body)
-        body = re.sub(r'<pre class="c">(.*?)</pre>', inline_c, body, flags=re.S)
-        body = re.sub(r'<!--trace:(\w+)(?:\|(.*?))?(?:\|(\{.*?\}))?-->', trace_block, body, flags=re.S)
-        body = EX_ID.sub(lambda m: '%s id="ex-%s"%s' % (m.group(1), m.group(2), m.group(0)[len(m.group(1)):]), body)
+        meta, body = lesson_body(f)
+        body = emit_tappe(split_tappe(body))
         metas.append(meta)
         parts.append('<template id="L-%s">%s</template>' % (meta['id'], body))
     ids = {m['id'] for m in metas}
@@ -164,4 +240,5 @@ def main():
     open(os.path.join(R, '..', 'dist', 'C89_piramide.html'), 'w', encoding='utf-8').write(out)
     print('ok', len(out), 'byte,', len(metas), 'lezioni,', len(PALESTRA), 'esercizi di palestra,', len(traces), 'tracce')
 
-main()
+if __name__ == '__main__':
+    main()
