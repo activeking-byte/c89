@@ -4,7 +4,7 @@
 int main()
 {
    FILE *f;
-   int n, m;
+   int n;
 
    scanf("%d", &n);
    f = fopen("valore.bin", "wb");
@@ -15,15 +15,7 @@ int main()
    }
    fwrite(&n, sizeof(int), 1, f);
    fclose(f);
-   f = fopen("valore.bin", "rb");
-   if (f == NULL)
-   {
-      printf("impossibile aprire valore.bin\n");
-      return 1;
-   }
-   fread(&m, sizeof(int), 1, f);
-   fclose(f);
-   printf("%d\n", m);
+   printf("scritto valore.bin\n");
    return 0;
 }
 /*@end*/

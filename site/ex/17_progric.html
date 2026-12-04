@@ -1,5 +1,5 @@
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il gradino 0 prende un elemento per volta (la parte di array che ogni chiamata vede, la riduzione <code>V + 1, n - 1</code>, una lettura dentro la ricorsione, l'ordine tra chiamata e stampa, un parametro in più, una stringa) con funzioni di poche righe. La scala segue le quattro domande della lezione. Il primo gradino introduce una cosa per volta: la riduzione "primo elemento più resto" con <code>V + 1, n - 1</code>, la scelta della posizione della chiamata rispetto alla stampa, il parametro aggiuntivo che porta informazione su ciò che sta prima della parte ricevuta. Il secondo gradino combina due di queste idee; il terzo prepara i due temi d'esame finali, InvertiCond e AlmenoN, isolandone l'idea difficile.</p>
+<p class="ladder">Il gradino 0 prende un elemento per volta (la parte di array che ogni chiamata vede, la riduzione <code>V + 1, n - 1</code>, una lettura dentro la ricorsione, l'ordine tra chiamata e stampa, un parametro in più, una stringa) con funzioni di poche righe. La scala segue le quattro domande della lezione. Il gradino 1 introduce una cosa per volta: la riduzione "primo elemento più resto" con <code>V + 1, n - 1</code>, la scelta della posizione della chiamata rispetto alla stampa, il parametro aggiuntivo che porta informazione su ciò che sta prima della parte ricevuta. Il secondo gradino combina due di queste idee; il terzo prepara i due temi d'esame finali, InvertiCond e AlmenoN, isolandone l'idea difficile.</p>
 
 <h3 class="step">Gradino 0 · base base</h3>
 
@@ -26,7 +26,7 @@
 </div>
 
 <div class="ex" data-id="17.0.3" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.3</span>Leggere dentro la ricorsione</div>
-<p>Scrivi la procedura ricorsiva <code>void Eco(void)</code>, che legge un intero; se è diverso da −1 lo stampa su una riga e si richiama per leggere il successivo, se è −1 termina senza stampare nulla. Non usa cicli. Il main è già scritto: chiama Eco e poi stampa <code>fine</code>. L'input è una sequenza di interi non negativi terminata da −1. Per esempio, con <code>3 5 -1</code> si stampano le righe <code>3</code>, <code>5</code> e <code>fine</code>. Scrivi la procedura prima del main.</p>
+<p>Scrivi la procedura ricorsiva <code>void Eco(void)</code>, che legge un intero n; se n è diverso da −1 lo stampa su una riga e si richiama per leggere il successivo, se n è −1 termina senza stampare nulla. Non usa cicli. Il main è già scritto: chiama Eco e poi stampa <code>fine</code>. L'input è una sequenza di interi non negativi terminata da −1. Per esempio, con <code>3 5 -1</code> si stampano le righe <code>3</code>, <code>5</code> e <code>fine</code>. Scrivi la procedura prima del main.</p>
 <!--code:ex/17_0_3.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>3 5 -1</code> → <code>3↵5↵fine</code></div>
@@ -37,7 +37,7 @@
 </div>
 
 <div class="ex" data-id="17.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Leggi, chiama, stampa</div>
-<p>Il programma seguente legge interi non negativi terminati da −1. La procedura <code>Inverti</code> legge un intero e, se è diverso da −1, chiama se stessa e solo dopo stampa il dato letto. Prima di eseguirlo, prevedi che cosa stampa con <code>3 5 -1</code>. Poi controlla gli altri casi.</p>
+<p>Il programma seguente legge interi non negativi terminati da −1. La procedura <code>Inverti</code> legge un intero n e, se n è diverso da −1, chiama se stessa e solo dopo stampa n. Prima di eseguirlo, prevedi che cosa stampa con <code>3 5 -1</code>. Poi controlla gli altri casi.</p>
 <!--code:ex/17_0_4.c#dato|Il programma-->
 <div class="prova"><b>Prova con</b>
 <div><code>3 5 -1</code> → <code>5↵3↵fine</code></div>
