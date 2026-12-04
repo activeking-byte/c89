@@ -82,6 +82,7 @@ printf '' | ./contarighe manca.txt > out.txt;  atteso 'impossibile aprire manca.
 nuovo "0.1 a"; esegui 20_0_1 '42\n';  atteso 'scritto numero.txt\n'; file numero.txt '42\n'
 nuovo "0.1 b"; esegui 20_0_1 '0\n';   atteso 'scritto numero.txt\n'; file numero.txt '0\n'
 nuovo "0.1 c"; esegui 20_0_1 '-7\n';  atteso 'scritto numero.txt\n'; file numero.txt '-7\n'
+nuovo "0.1 d"; put numero.txt '123456\n'; esegui 20_0_1 '7\n'; atteso 'scritto numero.txt\n'; file numero.txt '7\n'
 
 nuovo "0.2 a"; put numero.txt '42\n'; esegui 20_0_2 ''; atteso '84\n'
 nuovo "0.2 b"; put numero.txt '0\n';  esegui 20_0_2 ''; atteso '0\n'
@@ -100,10 +101,14 @@ nuovo "0.5 a"; put testo.txt 'ciao\nmondo\n'; esegui 20_0_5 ''; atteso '[ciao\n]
 nuovo "0.5 b"; put testo.txt 'x';            esegui 20_0_5 ''; atteso '[x]\n'
 nuovo "0.5 c"; put testo.txt '';             esegui 20_0_5 ''; atteso 'file vuoto\n'
 
-nuovo "0.6 a"; esegui 20_0_6 '42\n';      atteso '42\n'
-nuovo "0.6 b"; esegui 20_0_6 '0\n';       atteso '0\n'
-nuovo "0.6 c"; esegui 20_0_6 '-7\n';      atteso '-7\n'
-nuovo "0.6 d"; esegui 20_0_6 '1000000\n'; atteso '1000000\n'
+nuovo "0.6 a"; esegui 20_0_6 '42\n'; atteso 'scritto valore.bin\n'; [ "$(wc -c < valore.bin)" -eq 4 ] || { echo "FALLITO [0.6 a] dimensione"; FALLITI=1; }
+nuovo "0.6 b"; esegui 20_0_6 '0\n';  atteso 'scritto valore.bin\n'; [ "$(wc -c < valore.bin)" -eq 4 ] || { echo "FALLITO [0.6 b] dimensione"; FALLITI=1; }
+nuovo "0.6 c"; esegui 20_0_6 '-7\n'; atteso 'scritto valore.bin\n'; [ "$(wc -c < valore.bin)" -eq 4 ] || { echo "FALLITO [0.6 c] dimensione"; FALLITI=1; }
+
+nuovo "0.7 a"; esegui 20_0_6 '42\n'; esegui 20_0_7 ''; atteso '42\n'
+nuovo "0.7 b"; esegui 20_0_6 '0\n';  esegui 20_0_7 ''; atteso '0\n'
+nuovo "0.7 c"; esegui 20_0_6 '-7\n'; esegui 20_0_7 ''; atteso '-7\n'
+nuovo "0.7 d";                        esegui 20_0_7 ''; atteso 'impossibile aprire valore.bin\n'
 
 # ---------------- gradino 1 ----------------
 nuovo "1.1 a"; esegui 20_1_1 '4 7 2 0\n'; atteso 'scritti 3\n'; file numeri.txt '4\n7\n2\n'

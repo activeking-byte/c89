@@ -268,7 +268,7 @@ impossibile aprire manca.txt</pre></figure>
 <p class="qe">Le parole sono tre, compreso il nome del programma. argv contiene solo stringhe: il file b.txt va ancora aperto con fopen(argv[2], …).</p></div>
 
 <h2>Esercizi: la scala</h2>
-<p class="ladder">Il gradino 0 prende una funzione dei file per volta (fprintf, fscanf, il ciclo di lettura con il valore restituito da fscanf, fgetc, fgets, fwrite e fread) con programmi di poche righe che lavorano su un solo file. Il primo gradino esercita una funzione alla volta, nell'ordine della lezione: fprintf, fscanf, fgetc, fgets, fwrite e fread. Il secondo aggiunge una sola novità a quegli esercizi (due file insieme, argv, fseek, il massimo su righe); il terzo porta a file di struct e alla fusione; il problema finale è un tema d'esame che usa tutti i pezzi.</p>
+<p class="ladder">Il gradino 0 prende una funzione dei file per volta (fprintf, fscanf, il ciclo di lettura con il valore restituito da fscanf, fgetc, fgets, fwrite, fread) con programmi di poche righe che lavorano su un solo file. Il gradino 1 esercita una funzione alla volta, nell'ordine della lezione: fprintf, fscanf, fgetc, fgets, fwrite e fread. Il secondo aggiunge una sola novità a quegli esercizi (due file insieme, argv, fseek, il massimo su righe); il terzo porta a file di struct e alla fusione; il problema finale è un tema d'esame che usa tutti i pezzi.</p>
 
 <h3 class="step">Gradino 0 · base base</h3>
 
@@ -278,6 +278,7 @@ impossibile aprire manca.txt</pre></figure>
 <div><code>42</code> → <code>scritto numero.txt; numero.txt: 42↵</code></div>
 <div><code>0</code> → <code>scritto numero.txt; numero.txt: 0↵</code></div>
 <div><code>-7</code> → <code>scritto numero.txt; numero.txt: -7↵</code></div>
+<div><code>7</code> (numero.txt contiene già <code>123456↵</code>) → <code>scritto numero.txt; numero.txt: 7↵</code></div>
 </div>
 <details><summary>Soluzione</summary><p>Il modo <code>"w"</code> crea il file, o lo svuota se esiste già, e fopen restituisce NULL soltanto se non riesce a crearlo: il controllo viene subito dopo. <code>fprintf</code> funziona come printf con il file come primo argomento: il formato <code>"%d\n"</code> scrive il numero e l'a capo. <code>fclose</code> svuota il buffer e chiude il file; senza di essa il numero potrebbe non arrivare nel file.</p><!--code:ex/20_0_1.c#main--></details>
 </div>
@@ -323,15 +324,25 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p><code>fgets(riga, 102, f)</code> legge fino al primo <code>'\n'</code> compreso e lo conserva nella stringa: per questo la parentesi chiusa compare sulla riga dopo. L'array è di 102 caratteri, cioè 100 più l'a capo e il terminatore. Se l'ultima riga del file non finisce con un a capo, fgets la legge lo stesso senza <code>'\n'</code>. Restituisce NULL quando non c'è più nulla da leggere, ed è il controllo per il file vuoto.</p><!--code:ex/20_0_5.c#main--></details>
 </div>
 
-<div class="ex" data-id="20.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Un intero in un file binario</div>
-<p>Scrivi un programma che legge da tastiera un intero n, lo scrive con <code>fwrite</code> nel file binario <code>valore.bin</code>, chiude il file, lo riapre in lettura e rilegge l'intero con <code>fread</code> in una seconda variabile m, che stampa. Se una apertura fallisce stampa <code>impossibile creare valore.bin</code> oppure <code>impossibile aprire valore.bin</code>. Esempio: con <code>42</code> si stampa <code>42</code>.</p>
+<div class="ex" data-id="20.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Scrivere un intero in un file binario</div>
+<p>Scrivi un programma che legge da tastiera un intero n, lo scrive con <code>fwrite</code> nel file binario <code>valore.bin</code> e stampa <code>scritto valore.bin</code>. Se il file non si può creare stampa <code>impossibile creare valore.bin</code>. Esempio: con <code>42</code> si stampa <code>scritto valore.bin</code>, e il file occupa <code>sizeof(int)</code> byte (4 su quasi tutti i calcolatori), qualunque sia il numero.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>42</code> → <code>42</code></div>
-<div><code>0</code> → <code>0</code></div>
-<div><code>-7</code> → <code>-7</code></div>
-<div><code>1000000</code> → <code>1000000</code></div>
+<div><code>42</code> → <code>scritto valore.bin; valore.bin: 4 byte</code></div>
+<div><code>0</code> → <code>scritto valore.bin; valore.bin: 4 byte</code></div>
+<div><code>-7</code> → <code>scritto valore.bin; valore.bin: 4 byte</code></div>
 </div>
-<details><summary>Soluzione</summary><p><code>fwrite(&amp;n, sizeof(int), 1, f)</code> scrive i byte di n così come stanno in memoria: un blocco di <code>sizeof(int)</code> byte. <code>fread(&amp;m, sizeof(int), 1, f)</code> li rilegge dentro m, che è un'altra variabile, e il valore stampato arriva quindi dal file. Il file va chiuso prima di essere riaperto, così il buffer è trasferito sul disco. I modi portano la lettera b, <code>"wb"</code> e <code>"rb"</code>; il file non si legge con un editor.</p><!--code:ex/20_0_6.c#main--></details>
+<details><summary>Soluzione</summary><p><code>fwrite(&amp;n, sizeof(int), 1, f)</code> scrive i byte di n così come stanno in memoria: un blocco di <code>sizeof(int)</code> byte, senza convertire il numero in cifre. Per questo il file ha sempre la stessa dimensione, anche per 0 o per un numero negativo, e non si legge con un editor. Il modo di apertura porta la lettera b, <code>"wb"</code>. <code>fclose</code> trasferisce il buffer sul disco.</p><!--code:ex/20_0_6.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.7" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.7</span>Leggere un intero da un file binario</div>
+<p>Il file binario <code>valore.bin</code> contiene un solo intero, scritto con <code>fwrite</code>. Scrivi un programma che lo rilegge con <code>fread</code> e lo stampa. Se il file non si apre stampa <code>impossibile aprire valore.bin</code>. Esempio: se il file contiene l'int 42, si stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>valore.bin contiene l'int 42</code> → <code>42</code></div>
+<div><code>valore.bin contiene l'int 0</code> → <code>0</code></div>
+<div><code>valore.bin contiene l'int -7</code> → <code>-7</code></div>
+<div><code>valore.bin assente</code> → <code>impossibile aprire valore.bin</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fread(&amp;m, sizeof(int), 1, f)</code> copia i byte letti dentro m, senza alcuna conversione: è l'operazione inversa di fwrite, con gli stessi quattro argomenti. Il modo è <code>"rb"</code>; se il file non esiste fopen restituisce NULL e il controllo va fatto prima della lettura.</p><!--code:ex/20_0_7.c#main--></details>
 </div>
 
 <h3 class="step">Gradino 1 · mattoni</h3>
