@@ -2,16 +2,26 @@
 #include <stdio.h>
 int main()
 {
-   int a, b, k, cont;
+   int n, k, lung, c;
 
-   scanf("%d %d", &a, &b);
-   cont = 0;
-   for (k = a; k <= b; k++)
+   scanf("%d", &n);
+   lung = 1;
+   c = 0;
+   for (k = 1; k <= n; k++)
    {
-      if (k % 3 == 0)
-         cont++;
+      if (c > 0)
+         printf(" ");
+      printf("%d", k);
+      c++;
+      if (c == lung)
+      {
+         printf("\n");
+         lung++;
+         c = 0;
+      }
    }
-   printf("%d\n", cont);
+   if (c > 0)
+      printf("\n");
    return 0;
 }
 /*@end*/
