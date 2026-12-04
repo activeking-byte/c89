@@ -18,7 +18,7 @@
 <!--code:c07_ricorsione.c#hanoi|Torre di Hanoi-->
 
 <h2>Fibonacci: dove la ricorsione ingenua perde</h2>
-<p>fib(n) = fib(n−1) + fib(n−2) ricalcola gli stessi valori moltissime volte: il numero di chiamate cresce esponenzialmente. Le slide propongono la <strong>memorizzazione</strong>: un array conserva i valori già calcolati.</p>
+<p>fib(n) = fib(n−1) + fib(n−2) ricalcola gli stessi valori moltissime volte: il numero di chiamate cresce esponenzialmente. Il rimedio è la <strong>memorizzazione</strong>: un array conserva i valori già calcolati.</p>
 <!--code:c07_ricorsione.c#fibo|Fibonacci ingenuo e con memoria-->
 
 <div class="trap"><b>Errori tipici.</b> Caso base mancante o irraggiungibile (la pila cresce finché il programma crolla). Parametro che non si riduce. Chiamare due volte la ricorsione sullo stesso sottoproblema.</div>

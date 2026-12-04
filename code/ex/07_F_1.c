@@ -3,33 +3,37 @@
 int main()
 {
    char c, corr;
-   int cont;
+   int rip, aperta, i;
 
-   cont = 0;                       /* nessuna corsa aperta */
+   aperta = 0;                     /* nessuna lettera in attesa di essere stampata */
    corr = ' ';
+   rip = 0;                        /* numero costruito con le cifre lette dopo corr */
    scanf(" %c", &c);               /* lo spazio salta spazi e a capo */
-   while (c >= 'a' && c <= 'z')
+   while ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
    {
-      if (cont > 0 && c == corr)
-         cont++;
+      if (c >= '0' && c <= '9')
+         rip = rip * 10 + (c - '0');   /* come in 1.5: una cifra in piu' a destra */
       else
       {
-         if (cont > 0)             /* chiude la corsa precedente, se c'e' */
+         if (aperta)               /* chiude il gruppo precedente */
          {
-            printf("%c", corr);
-            if (cont > 1)
-               printf("%d", cont);
+            if (rip == 0)
+               rip = 1;            /* nessuna cifra: una sola volta */
+            for (i = 0; i < rip; i++)
+               printf("%c", corr);
          }
          corr = c;
-         cont = 1;
+         rip = 0;
+         aperta = 1;
       }
       scanf(" %c", &c);
    }
-   if (cont > 0)                   /* l'ultima corsa non e' ancora stampata */
+   if (aperta)                     /* l'ultimo gruppo non e' ancora stampato */
    {
-      printf("%c", corr);
-      if (cont > 1)
-         printf("%d", cont);
+      if (rip == 0)
+         rip = 1;
+      for (i = 0; i < rip; i++)
+         printf("%c", corr);
    }
    printf("\n");
    return 0;

@@ -156,6 +156,7 @@ Carla 1003 29.25</pre></figure>
 <text x="350" y="116" fill="#a2aabb" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">S = sizeof(Studente); il record k occupa i byte da k·S a (k+1)·S − 1</text>
 </svg></div>
 <p><code>fseek(f, spostamento, origine)</code> porta l'indicatore a <code>spostamento</code> byte dall'origine, che può essere <code>SEEK_SET</code> (l'inizio del file), <code>SEEK_CUR</code> (la posizione attuale) o <code>SEEK_END</code> (la fine). <code>ftell(f)</code> restituisce la posizione attuale, in byte dall'inizio, come <code>long</code>. <code>rewind(f)</code> riporta all'inizio. Combinandole si conta anche quanti record contiene un file: ci si porta alla fine e si divide la posizione per la dimensione di un record.</p>
+<p>Un <code>long</code> è un intero che può contenere valori più grandi di un <code>int</code>, utile per posizioni in file molto lunghi. In printf e scanf il suo formato è <code>%ld</code> (la l sta per long): usare <code>%d</code> per un long fa leggere alla printf un numero di byte sbagliato, con lo stesso effetto visto nella lezione 2 per i float.</p>
 <!--code:ex/20_seek.c#main|Contare i record e leggere direttamente il record k-->
 <figure class="code"><figcaption><span>Terminale (studenti.bin creato al passo 6; il numero dopo la prima riga è digitato)</span></figcaption><pre>$ ./seek
 record nel file: 3
@@ -208,7 +209,7 @@ fwrite(&amp;s, sizeof(Studente), 1, f);</pre>
 <text x="450" y="184" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">"42" è una stringa di due</text>
 <text x="450" y="200" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">caratteri, non il numero 42</text>
 </svg></div>
-<p>Ogni argomento è una stringa, anche se è fatto di cifre. Per ottenere un numero bisogna convertirlo; lo fa <code>sscanf(argv[2], "%d", &amp;n)</code>, che funziona come scanf ma legge da una stringa invece che dalla tastiera. Il primo programma da provare non fa altro che stampare ciò che riceve:</p>
+<p>Ogni argomento è una stringa, anche se è fatto di cifre. Per ottenere un numero bisogna convertirlo; lo fa <code>sscanf(argv[2], "%d", &amp;n)</code>, che funziona come scanf ma legge da una stringa invece che dalla tastiera. Il primo programma da provare non fa altro che stampare ciò che riceve, ciascun argomento tra virgolette per vederne esattamente l'inizio e la fine. Dentro una stringa le virgolette non si possono scrivere direttamente, perché chiuderebbero la stringa: si scrivono <code>\"</code>, così come l'a capo si scrive <code>\n</code>.</p>
 <!--code:ex/20_args.c#main|Stampare i propri argomenti-->
 <figure class="code"><figcaption><span>Terminale</span></figcaption><pre>$ ./args ciao 42 dati.txt
 argc = 4

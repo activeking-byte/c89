@@ -26,6 +26,11 @@
    "f": "lib:NULL",
    "strength": "partial",
    "quote": "oppure `NULL` se la memoria è finita (va controllato)"
+  },
+  {
+   "f": "hdr:stdlib.h",
+   "strength": "full",
+   "quote": "`malloc`, `free` e la costante `NULL` sono dichiarate in `stdlib.h` (standard library)"
   }
  ],
  "19_liste": [
@@ -205,6 +210,21 @@
    "f": "kw:int",
    "strength": "partial",
    "quote": "Un byte può assumere 256 valori, e fgetc li restituisce tutti come numeri da 0 a 255. In più deve poter restituire EOF"
+  },
+  {
+   "f": "fmt:%ld",
+   "strength": "full",
+   "quote": "In printf e scanf il suo formato è `%ld` (la l sta per long)"
+  },
+  {
+   "f": "kw:long",
+   "strength": "full",
+   "quote": "Un `long` è un intero che può contenere valori più grandi di un `int`"
+  },
+  {
+   "f": "esc:\\\"",
+   "strength": "full",
+   "quote": "Dentro una stringa le virgolette non si possono scrivere direttamente, perché chiuderebbero la stringa"
   }
  ],
  "21_esame": [

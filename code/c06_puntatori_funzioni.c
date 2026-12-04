@@ -3,7 +3,7 @@
 #include <string.h>
 
 /*@snip analisi*/
-/* Tema d'esame: cosa stampa? (risposta: 28 e poi 24) */
+/* Tema d'esame: che cosa stampa? */
 void AnalisiPuntatori(void)
 {
    int i;
@@ -11,16 +11,16 @@ void AnalisiPuntatori(void)
    int *parr[5];      /* array di 5 puntatori a int */
 
    for (i = 4; i >= 0; i--)
-      *(parr + i) = arr + 9 - 2 * i;   /* parr[i] = &arr[9 - 2i] */
+      *(parr + i) = arr + 9 - 2 * i;
    for (i = 0; i < 10; i++)
       arr[i] = 20 + i;
-   printf("%d\n", *(*parr - 1));       /* *(&arr[9] - 1) = arr[8] */
+   printf("%d\n", *(*parr - 1));
    for (i = 0; i < 10; i++)
    {
-      i++;                             /* tocca solo gli indici dispari */
+      i++;
       arr[i] = i + arr[i];
    }
-   printf("%d\n", *(*(parr + 3) + 1)); /* *(&arr[3] + 1) = arr[4] */
+   printf("%d\n", *(*(parr + 3) + 1));
 }
 /*@end*/
 

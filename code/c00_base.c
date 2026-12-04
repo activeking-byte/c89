@@ -126,7 +126,6 @@ void Tipi(void)
    /* if (s1 == s2) ...    ERRORE: le struct non si confrontano con == */
    printf("%s %d/%d/%d %.1f %d\n", s2.nome, s2.nascita.giorno,
           s2.nascita.mese, s2.nascita.anno, s2.media, trovato);
-   printf("%d %d\n", (int) sizeof(Data), (int) sizeof(char));
 }
 /*@end*/
 

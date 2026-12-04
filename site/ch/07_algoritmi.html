@@ -20,7 +20,7 @@
 <h2>Esercizi</h2>
 <div class="ex"><div class="et"><span>★</span>Divisione e logaritmo</div><p>Scrivi la divisione intera per sottrazioni ripetute e il logaritmo intero in base B.</p>
 <details><summary>Soluzione</summary><!--code:pre/p_divisione.c#main--><!--code:pre/p_logaritmo.c#main-->
-<div class="note"><b>Nota sul materiale.</b> Negli appunti <code>ALGORITMI.txt</code> il logaritmo divide <code>R / N</code>: va letto <code>R / B</code>. Con N = 1000, B = 10 la versione degli appunti darebbe 1 invece di 3.</div></details></div>
+<div class="note"><b>Attenzione.</b> A ogni giro si divide per la base B, non per il numero N: con <code>R / N</code>, per N = 1000 e B = 10, si otterrebbe 1 invece di 3. È una svista presente nel materiale del corso (tabella nella lezione 21).</div></details></div>
 
 <div class="ex"><div class="et"><span>★★</span>Esercizio 1.8: un numero in base b</div><p>Letto n &gt; 0, stampane le cifre in base b (costante), dalla più significativa, senza array.</p>
 <details><summary>Soluzione</summary><p>Le cifre escono facilmente dalla meno significativa (<code>n % b</code>), ma vanno stampate al contrario. Si cerca prima la massima potenza p di b che non supera n; poi a ogni giro la cifra è <code>n / p</code>. Il ciclo deve continuare finché <strong>p</strong> è positivo, non finché n lo è, altrimenti gli zeri finali spariscono.</p><!--code:pre/p_baseb.c#main-->

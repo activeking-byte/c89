@@ -73,11 +73,11 @@ t 06_3_3 '3 2 5 4 1 7 3 6 -2' 'picchi: 2'
 t 06_3_3 '1 5 2 -1' 'picchi: 1'
 t 06_3_3 '1 2 -1' 'picchi: 0'
 t 06_3_3 '-1' 'picchi: 0'
-t 06_F_1 '3 2 5 4 1 7 3 6 -2' '3↵0↵5↵0↵0↵7↵0↵6'
-t 06_F_1 '4 -1' '4'
-t 06_F_1 '5 5 -1' '0↵0'
-t 06_F_1 '1 2 3 -1' '0↵0↵3'
-t 06_F_1 '-1' ''                                     # nessun dato: nessuna riga
+t 06_F_1 '4 6 2 3 1 5 -1' 'posizione 1: 4↵posizione 3: 2↵posizione 5: 1↵minimi: 3, il minore in posizione 5'
+t 06_F_1 '7 -1' 'posizione 1: 7↵minimi: 1, il minore in posizione 1'
+t 06_F_1 '5 5 -1' 'minimi: 0'
+t 06_F_1 '2 9 2 8 -1' 'posizione 1: 2↵posizione 3: 2↵minimi: 2, il minore in posizione 1'
+t 06_F_1 '-3' 'nessun dato'
 
 # Ogni caso "Prova con" dell'HTML deve comparire, identico, tra quelli provati qui sopra.
 python3 - "$HTML" "$TMP/fatti" <<'PY' || FAIL=1

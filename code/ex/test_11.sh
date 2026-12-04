@@ -80,9 +80,10 @@ if comp 11_3_3.c; then
    caso 11_3_3.c $'1 3\n4 4 1\n' $'1\n' $'<div><code>1 3↵4 4 1</code> → <code>1</code></div>'
 fi
 if comp 11_F_1.c; then
-   caso 11_F_1.c $'3 5\n3 8 1 3 5\n2 3 3 9 1\n4 7 2 3 3\n' $'comune a tutte le colonne: 3\n' $'<div><code>3 5↵3 8 1 3 5↵2 3 3 9 1↵4 7 2 3 3</code> → <code>comune a tutte le colonne: 3</code></div>'
-   caso 11_F_1.c $'2 2\n1 2\n3 4\n' $'nessun valore comune\n' $'<div><code>2 2↵1 2↵3 4</code> → <code>nessun valore comune</code></div>'
-   caso 11_F_1.c $'3 1\n4\n5\n6\n' $'comune a tutte le colonne: 4\n' $'<div><code>3 1↵4↵5↵6</code> → <code>comune a tutte le colonne: 4</code></div>'
+   caso 11_F_1.c $'3 3\n5 1 5\n1 2 3\n3 5 1\n' $'riga 0 contenuta nella riga 2\n' $'<div><code>3 3↵5 1 5↵1 2 3↵3 5 1</code> → <code>riga 0 contenuta nella riga 2</code></div>'
+   caso 11_F_1.c $'2 2\n1 2\n3 4\n' $'nessuna riga contenuta in un\'altra\n' $'<div><code>2 2↵1 2↵3 4</code> → <code>nessuna riga contenuta in un\'altra</code></div>'
+   caso 11_F_1.c $'1 3\n1 2 3\n' $'nessuna riga contenuta in un\'altra\n' $'<div><code>1 3↵1 2 3</code> → <code>nessuna riga contenuta in un\'altra</code></div>'
+   caso 11_F_1.c $'2 3\n7 8 9\n9 9 7\n' $'riga 1 contenuta nella riga 0\n' $'<div><code>2 3↵7 8 9↵9 9 7</code> → <code>riga 1 contenuta nella riga 0</code></div>'
 fi
 rm -rf "$T"
 if [ $fail -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO ERRORI"; exit 1; fi

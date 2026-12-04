@@ -10,14 +10,17 @@
 <h2>Due indici con ruoli diversi: la copia selettiva</h2>
 <p>Per copiare in B i soli elementi pari di A, <code>i</code> scorre A ed avanza sempre, <code>j</code> è la prima posizione libera di B ed avanza solo quando si copia. Alla fine <code>j</code> è anche il numero di elementi copiati.</p>
 <!--code:pre/p_copiapari.c#main|Copia dei pari "senza buchi"-->
-<div class="note"><b>Nota sul materiale.</b> Negli appunti il commento dice "pari" ma la condizione è <code>A[i] % 2 == 1</code>, che copia i dispari.</div>
+<div class="note"><b>Attenzione alla condizione.</b> Un valore è pari quando il resto della divisione per 2 è 0: la condizione giusta è <code>A[i] % 2 == 0</code>, come nel codice qui sopra. Con <code>A[i] % 2 == 1</code>, che si trova per svista nel materiale del corso (tabella nella lezione 21), si copierebbero i dispari.</div>
 
 <h2>Fusione di due array ordinati</h2>
 <p>Stato: C contiene già, ordinati, i k elementi più piccoli; <code>iA</code> e <code>iB</code> indicano i primi non ancora usati. Il prossimo da inserire è il minore tra <code>A[iA]</code> e <code>B[iB]</code>; se uno dei due array è finito, si prende dall'altro.</p>
-<!--code:pre/p_fusione.c#main|Esercizio 2.10-->
+<!--code:pre/p_fusione.c#main|Fusione di due array ordinati-->
 
 <h2>Inserire spostando: l'ordinamento per inserimento</h2>
-<p>Per inserire un valore in una parte ordinata si spostano a destra gli elementi maggiori, <strong>partendo dall'ultimo</strong>: partendo dal primo, ogni spostamento sovrascriverebbe il successivo. Ripetendo l'inserimento per ogni elemento si ordina l'array. Lo stesso spostamento tornerà con le liste sequenziali (lezione 15).</p>
+<p>Per inserire un valore in una parte ordinata si spostano a destra gli elementi maggiori, <strong>partendo dall'ultimo</strong>: partendo dal primo, ogni spostamento sovrascriverebbe il successivo. Ripetendo l'inserimento per ogni elemento si ordina l'array (ordinamento per inserimento). Lo stesso spostamento tornerà con le liste sequenziali (lezione 15).</p>
+<h2>Ordinare per selezione e per scambi adiacenti</h2>
+<p>Il frammento seguente mostra invece altri due ordinamenti, applicati a due copie dello stesso array. L'<strong>ordinamento per selezione</strong> mantiene questo stato: le prime i celle contengono già, in ordine, gli i elementi più piccoli. Il passo cerca la posizione <code>imin</code> del minimo tra <code>V[i]</code> e <code>V[N - 1]</code> e lo scambia con <code>V[i]</code>; ora lo stato vale per i + 1 celle. Ci si ferma a N − 1 perché l'ultimo elemento rimasto è per forza il più grande.</p>
+<p>Il <strong>bubble sort</strong> scorre le coppie adiacenti e scambia quelle fuori ordine. Dopo un passaggio il massimo della parte esaminata è arrivato in fondo, quindi il passaggio successivo può fermarsi una cella prima: è il motivo di <code>fine--</code>. Se un passaggio non scambia nulla, ogni coppia è in ordine e quindi lo è tutto l'array: la variabile <code>scambi</code> rimasta a 0 ferma il ciclo.</p>
 <!--code:pre/p_sort.c#main|Selection sort e bubble sort-->
 
 <h2>Verifica</h2>

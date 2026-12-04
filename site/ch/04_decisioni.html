@@ -17,9 +17,10 @@
 <h2>switch</h2>
 <p>Quando si sceglie in base al valore di un intero o di un carattere tra pochi casi costanti, <code>switch</code> è più leggibile. Il controllo salta al <code>case</code> giusto e prosegue fino al primo <code>break</code>: dimenticarlo fa "cadere" nei casi successivi.</p>
 <!--code:pre/p_switch.c#main|switch: casi raggruppati e break-->
+<p>Il ramo <code>default:</code> si esegue quando il valore non coincide con nessun <code>case</code>; è facoltativo, ma conviene scriverlo sempre, perché altrimenti un valore imprevisto non produce nessun effetto e l'errore passa inosservato. Si mette in fondo e non ha bisogno di <code>break</code>, dato che dopo di lui non c'è altro in cui cadere.</p>
 
 <h2>Il cortocircuito</h2>
-<p>In <code>A &amp;&amp; B</code>, se A è falsa B non viene nemmeno valutata; in <code>A || B</code>, se A è vera neppure. Quindi l'ordine conta: <code>if (n != 0 &amp;&amp; tot / n &gt; 5)</code> non divide mai per zero, l'ordine inverso sì. Con gli array (lezione 7) questa regola diventerà <code>i &lt; DIM &amp;&amp; V[i] …</code>: prima si controlla che l'indice esista, poi lo si usa.</p>
+<p>In <code>A &amp;&amp; B</code>, se A è falsa B non viene nemmeno valutata; in <code>A || B</code>, se A è vera neppure. Quindi l'ordine conta: <code>if (n != 0 &amp;&amp; tot / n &gt; 5)</code> non divide mai per zero, l'ordine inverso sì. Con gli array (lezione 8) questa regola diventerà <code>i &lt; DIM &amp;&amp; V[i] …</code>: prima si controlla che l'indice esista, poi lo si usa.</p>
 
 <div class="trap"><b>Errori tipici.</b> <code>if (x = 0)</code> assegna 0 a x e vale 0, quindi è sempre falso: il confronto è <code>==</code>. Un <code>;</code> dopo la parentesi, <code>if (x &gt; 0);</code>, rende vuoto il ramo. <code>if (0 &lt; x &lt; 10)</code> non significa "x tra 0 e 10": si scrive <code>0 &lt; x &amp;&amp; x &lt; 10</code>.</div>
 
