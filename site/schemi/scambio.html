@@ -1,10 +1,9 @@
 <!--schema {"id": "scambio", "nome": "Scambio con variabile ausiliaria", "lez": "01_macchina"}-->
 <div class="read">
-<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di scambiare due valori, di ordinarne due o tre, di ruotare o invertire variabili o elementi di un array.</div>
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di scambiare due valori, di ordinarne due o tre, di ruotare o invertire l'ordine dei valori di più variabili.</div>
 <table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
 <tr><td>le due variabili e una ausiliaria t</td><td>nessuna</td><td><code>t = a; a = b; b = t;</code></td><td>a e b hanno i valori scambiati</td></tr></table>
 <!--code:schemi/scambio.c#passo|I tre assegnamenti dello scambio-->
-<p>Lo schema torna identico con gli elementi di un array (<code>t = V[i]; V[i] = V[j]; V[j] = t;</code>) e, dalla lezione 13, con due variabili raggiunte attraverso puntatori.</p>
 <div class="pq"><b>PERCHÉ SERVE t</b>Un assegnamento sostituisce il valore della variabile a sinistra: dopo <code>a = b</code> il vecchio valore di a non è più da nessuna parte. Va quindi messo al sicuro prima, e t è il posto dove metterlo.</div>
 <div class="trap"><b>Errori tipici.</b> Scrivere <code>a = b; b = a;</code>: il primo assegnamento copre il valore di a, e alla fine entrambe valgono b. Salvare in t la variabile sbagliata, cioè quella che non viene coperta per prima.</div>
 </div>
