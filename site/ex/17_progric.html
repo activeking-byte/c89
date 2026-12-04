@@ -100,7 +100,7 @@
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex" data-id="17.3.1" data-g="3" data-usa="17.1.1,17.2.4" data-schemi=""><div class="et"><span>3.1</span>Coppie di cifre uguali (esercizio 5.5)</div>
+<div class="ex" data-id="17.3.1" data-g="3" data-usa="17.1.1,17.2.4" data-schemi=""><div class="et"><span>3.1</span>Coppie di cifre uguali</div>
 <p class="uses">Parte da: 1.1, 2.4</p>
 <p>Scrivi la funzione ricorsiva <code>int Coppie(int n, int b)</code>, che con n ≥ 0 e 2 ≤ b ≤ 10 restituisce il numero di coppie di cifre adiacenti uguali nella scrittura di n in base b, contando anche le coppie sovrapposte. Il main legge n e b e stampa il risultato. Esempio: 7732201 in base 10 ha le coppie 77 e 22, e si stampa <code>2</code>; 8883 ha due coppie 88 sovrapposte.</p>
 <div class="prova"><b>Prova con</b>
@@ -136,7 +136,7 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="17.F.1" data-g="F" data-usa="17.2.1,17.3.2" data-schemi=""><div class="et"><span>F1</span>InvertiCond (esercizio 5.6)</div>
+<div class="ex final" data-id="17.F.1" data-g="F" data-usa="17.2.1,17.3.2" data-schemi=""><div class="et"><span>F1</span>InvertiCond</div>
 <p class="uses">Si costruisce con: 2.1, 3.2</p>
 <p>Si legge da tastiera una sequenza di interi non negativi terminata da un numero negativo, che non fa parte della sequenza. Scrivi la funzione ricorsiva <code>int InvertiCond(void)</code> che, senza usare array né altre strutture dati, stampa in ordine inverso rispetto alla lettura, uno per riga, i soli valori <strong>strettamente maggiori</strong> del valore letto subito prima di loro. Il primo valore non ha un precedente e non si stampa mai. La funzione restituisce il valore che essa stessa ha letto. Il main chiama solo <code>InvertiCond()</code>. Esempio: con <code>3 2 5 4 1 7 3 6 -2</code> i valori maggiori del precedente sono 5 (dopo 2), 7 (dopo 1) e 6 (dopo 3), e si stampano le righe 6, 7, 5.</p>
 <div class="prova"><b>Prova con</b>
@@ -147,7 +147,7 @@
 <details><summary>Soluzione</summary><p>Dall'esercizio 2.1 viene lo schema "leggi, chiama, stampa", che produce l'ordine inverso senza array. La difficoltà è che per decidere se stampare un valore bisogna confrontarlo con un altro, e ogni chiamata conosce solo il proprio dato. Dall'esercizio 3.2 viene la soluzione: la chiamata restituisce un'informazione al chiamante, qui il valore che ha letto. Così la chiamata che ha letto n riceve m, il dato letto subito dopo n, e al ritorno stampa m se m &gt; n. Se m è il terminatore (negativo) non si stampa nulla. Il primo valore letto non viene mai confrontato con un precedente, perché è il main a ricevere il suo valore, e lo ignora. Nel terzo caso di prova, 4 4 5, il secondo 4 non si stampa perché non è strettamente maggiore.</p><!--code:ex/17_F_1.c#main--></details>
 </div>
 
-<div class="ex final" data-id="17.F.2" data-g="F" data-usa="17.1.2,17.1.5,17.3.3" data-schemi=""><div class="et"><span>F2</span>Almeno N minuscole consecutive (esercizio 5.8)</div>
+<div class="ex final" data-id="17.F.2" data-g="F" data-usa="17.1.2,17.1.5,17.3.3" data-schemi=""><div class="et"><span>F2</span>Almeno N minuscole consecutive</div>
 <p class="uses">Si costruisce con: 1.2, 1.5, 3.3</p>
 <p>Scrivi la funzione ricorsiva <code>int AlmenoN(char S[], int N, int k)</code> che restituisce 1 se la stringa S contiene almeno N (N ≥ 1) lettere minuscole consecutive, e 0 altrimenti. La funzione scorre la stringa con la riduzione <code>S + 1</code>; il parametro k indica quante minuscole consecutive terminano subito prima di S[0] nella stringa completa, e alla chiamata del main vale 0. Il main legge N e poi una parola di al più 100 caratteri, senza spazi, e stampa <code>si</code> oppure <code>no</code>. Esempio: con N = 4, la parola <code>erAvamobCDf</code> contiene "vamob", che ha 5 minuscole consecutive, e si stampa <code>si</code>; la parola <code>erAvam</code> ha al più 3 minuscole consecutive e si stampa <code>no</code>.</p>
 <div class="prova"><b>Prova con</b>

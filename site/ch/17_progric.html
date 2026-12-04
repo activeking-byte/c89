@@ -8,7 +8,7 @@
 <tr><td>2. Se la chiamata ridotta funziona, come completo?</td><td>lei stampa 2, 0, 1; io devo stampare 9 = 2019 % 10</td></tr>
 <tr><td>3. Prima o dopo la chiamata?</td><td>dopo: le cifre più significative vanno stampate prima</td></tr>
 <tr><td>4. Caso base?</td><td>una cifra sola (N &lt; base): stampala</td></tr></table>
-<!--code:c07_ricorsione.c#cifre|Esercizio 5.4-->
+<!--code:c07_ricorsione.c#cifre|Le cifre di N in base b, dalla più significativa-->
 
 <h2>Dove mettere la chiamata: Inverti</h2>
 <p>Leggere interi fino a −1 e stamparli al contrario, senza array. Tre operazioni da ordinare: leggi, chiama, stampa. "Leggi, stampa, chiama" stampa in ordine; "chiama, leggi, stampa" non termina; <strong>"leggi, chiama, stampa"</strong> funziona: ogni chiamata tiene il suo n mentre le successive leggono il resto, e stampa solo dopo. Le n delle chiamate in attesa fanno da array.</p>
@@ -20,10 +20,10 @@
 <!--code:c07_ricorsione.c#polric|Valore di un polinomio-->
 
 <h2>Quando la parte residua non basta: il parametro in più</h2>
-<p>Esercizio 5.8: la stringa contiene almeno N minuscole consecutive? Se una chiamata riceve solo "mo" di "erAvamo", non sa che prima c'erano già "va". Serve un parametro <code>k</code>: quante minuscole consecutive terminano subito prima della parte ricevuta (0 alla chiamata esterna). I casi base sono due e <strong>l'ordine conta</strong>: prima "k ≥ N → 1" (la sequenza può completarsi sull'ultimo carattere), poi "stringa finita → 0".</p>
-<!--code:c07_ricorsione.c#almenon|Esercizio 5.8-->
+<p>Problema: la stringa contiene almeno N minuscole consecutive? Se una chiamata riceve solo "mo" di "erAvamo", non sa che prima c'erano già "va". Serve un parametro <code>k</code>: quante minuscole consecutive terminano subito prima della parte ricevuta (0 alla chiamata esterna). I casi base sono due e <strong>l'ordine conta</strong>: prima "k ≥ N → 1" (la sequenza può completarsi sull'ultimo carattere), poi "stringa finita → 0".</p>
+<!--code:c07_ricorsione.c#almenon|Almeno N minuscole consecutive-->
 
-<div class="note"><b>Note sul materiale.</b> Nelle slide della lezione 10: il codice riassuntivo di <code>AlmenoNconsecutivi</code> non ha i casi base; nella variante per i negativi c'è <code>if(A &lt; 0)</code> invece di <code>if(*A &lt; 0)</code>; in <code>InvertiCond</code> manca <code>m = InvertiCond();</code>; in <code>MaxLocRic</code> manca <code>successivo = *(S+1);</code>. Le versioni qui sotto sono corrette e verificate.</div>
+<div class="note"><b>Note sul materiale.</b> Nel materiale del corso (tabella nella lezione 21): il codice riassuntivo di <code>AlmenoNconsecutivi</code> non ha i casi base; nella variante per i negativi c'è <code>if(A &lt; 0)</code> invece di <code>if(*A &lt; 0)</code>; in <code>InvertiCond</code> manca <code>m = InvertiCond();</code>; in <code>MaxLocRic</code> manca <code>successivo = *(S+1);</code>. Le versioni qui sotto sono corrette e verificate.</div>
 
 <h2>Verifica</h2>
 <div class="quiz"><p class="qq">In <code>Inverti</code>, che cosa succede scambiando l'ordine in "leggi, stampa, chiama"?</p><div class="opts">

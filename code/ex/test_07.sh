@@ -72,11 +72,12 @@ t 07_3_2 '3 0 5' 'p(3) = 5'
 t 07_3_3 '1 1 0 0 0 1 2' '0↵2↵3↵1'
 t 07_3_3 '0 0 1 5' '2↵1'
 t 07_3_3 '2' '0'
-t 07_F_1 'aaabcc.' 'a3bc2'
-t 07_F_1 'abcab.' 'abcab'
-t 07_F_1 'bbbb.' 'b4'
+
+t 07_F_1 'a3bc2.' 'aaabcc'
+t 07_F_1 'x12.' 'xxxxxxxxxxxx'
+t 07_F_1 'abc.' 'abc'
+t 07_F_1 'a2↵b.' 'aab'
 t 07_F_1 'z!' 'z'
-t 07_F_1 'a a↵b.' 'a2b'                            # spazi e a capo ignorati
 
 # Ogni caso "Prova con" dell'HTML deve comparire, identico, tra quelli provati qui sopra.
 python3 - "$HTML" "$TMP/fatti" <<'PY' || FAIL=1

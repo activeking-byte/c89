@@ -7,6 +7,7 @@
 <div class="pq"><b>PERCHÉ NESSUN CONTROLLO SUGLI INDICI</b>La formula a + i·d dà un indirizzo per qualunque i, anche 10 in un array di 10 o −1. Controllare ogni accesso costerebbe un confronto in più ogni volta, e il C sceglie la velocità: l'indirizzo viene calcolato e usato, anche se cade su altre variabili.</div>
 <h2>Dichiarare e inizializzare</h2>
 <p><code>int V[DIM];</code> con DIM costante (un numero o una <code>#define</code>, mai una variabile letta). Inizializzazione solo nella dichiarazione: <code>int V[5] = {1, 2, 3, 4, 5};</code>; con meno valori i restanti valgono 0, quindi <code>{0}</code> azzera tutto. Se i dati utili sono meno di DIM si tiene a parte un intero con quanti sono.</p>
+<p>Una cella <code>V[i]</code> si usa come una variabile qualsiasi, anche in scanf: <code>scanf("%d", &amp;V[i]);</code> legge un intero e lo scrive nella cella i. La <code>&amp;</code> serve per la stessa ragione della lezione 2: scanf deve sapere <em>dove</em> scrivere, e <code>&amp;V[i]</code> è l'indirizzo di quella cella. Per riempire tutto l'array la lettura sta in un <code>for (i = 0; i &lt; DIM; i++)</code>.</p>
 <div class="trap"><b>Gli array non si assegnano e non si confrontano.</b> <code>A = B;</code> non compila; <code>A == B</code> compila ma confronta indirizzi (lezione 13). Copia e confronto si fanno elemento per elemento con un ciclo.</div>
 
 <h2>Scorrere: il massimo parziale</h2>
@@ -21,6 +22,7 @@ while (i &lt; DIM &amp;&amp; V[i] != x)   /* PRIMA il controllo dell'indice */
 if (i &lt; DIM)  printf("trovato in %d\n", i);
 else          printf("assente\n");</pre>
 <p>Il ciclo ha due uscite, "trovato" e "finito l'array", e dopo il ciclo il valore di <code>i</code> dice quale. L'ordine dentro la condizione è essenziale: quando <code>i</code> vale DIM, il cortocircuito impedisce di leggere <code>V[DIM]</code>, che non esiste.</p>
+<p>Quando ogni elemento va confrontato con tutti gli altri (per esempio per contare i valori ripetuti) servono due cicli <strong>annidati</strong>, uno dentro il corpo dell'altro, con due indici diversi, di solito i e j. Per ogni giro del ciclo esterno il ciclo interno viene eseguito tutto, da capo: con DIM elementi le coppie (i, j) esaminate sono DIM · DIM. Il ciclo interno deve avere un suo indice perché, se usasse i, ne cambierebbe il valore e il ciclo esterno perderebbe il segno.</p>
 
 <h2>Verifica</h2>
 <div class="quiz"><p class="qq">Dopo <code>int V[5] = {7};</code> quanto vale V[3]?</p><div class="opts">

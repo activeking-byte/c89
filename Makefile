@@ -8,7 +8,7 @@ help:
 	@echo "make check-syntax - controlla che il codice mostrato non usi costrutti non ancora spiegati (usa novice-views)"
 	@echo "make check-deps - controlla dipendenze tra esercizi (usa, schemi, codice delle soluzioni; usa novice-views)"
 	@echo "make novice-views - rigenera tools/novice/build (used.json, prose/, student/)"
-	@echo "make all     - test + audit + build"
+	@echo "make all     - test + check-syntax + check-deps + audit + build"
 
 build:
 	python3 site/build.py
@@ -35,4 +35,4 @@ check-syntax: novice-views
 check-deps: novice-views
 	python3 -I tools/novice/check_deps.py --root .
 
-all: test audit build
+all: test check-syntax check-deps audit build

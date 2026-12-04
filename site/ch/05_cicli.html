@@ -16,6 +16,9 @@
                                     i++;
                                  }</pre>
 <!--code:pre/p_dowhile.c#main|do…while: si legge almeno una volta-->
+<h2>Incrementi e decrementi</h2>
+<p>Aggiornare una variabile di controllo è così frequente che il C ha operatori appositi. <code>i++</code> aumenta i di 1 e <code>i--</code> la diminuisce di 1: equivalgono a <code>i = i + 1;</code> e <code>i = i - 1;</code>. Per passi diversi da 1 si scrive <code>i += 3</code>, che equivale a <code>i = i + 3</code>, e <code>i -= 3</code>, che equivale a <code>i = i - 3</code>. Allo stesso modo <code>somma += x</code> aggiunge x alla somma.</p>
+<div class="pq"><b>PERCHÉ i++ E ++i DANNO LO STESSO for</b>Esiste anche la forma <code>++i</code>. Le due forme cambiano i allo stesso modo; differiscono solo nel <em>valore</em> dell'espressione: <code>i++</code> vale il valore di prima, <code>++i</code> quello di dopo. Nel <code>for</code> l'aggiornamento è un'istruzione a sé, il cui valore non viene usato da nessuno: resta solo l'effetto su i, identico. La differenza conta solo se l'espressione è dentro un'altra, come <code>x = i++;</code>; per non doverci pensare, in questo corso <code>++</code> e <code>--</code> si usano sempre da soli.</div>
 
 <h2>Tracciare: l'unico modo per essere sicuri</h2>
 <p>Allo scritto compaiono esercizi "che cosa stampa?". Si risolvono solo con una traccia rigorosa: un giro per riga, con il valore delle variabili all'inizio del giro, l'esito della condizione e ciò che si stampa. Il frammento seguente viene da un tema d'esame del 2011: la variabile di controllo è modificata anche dentro il corpo. Prova a prevedere l'output prima di avviare.</p>

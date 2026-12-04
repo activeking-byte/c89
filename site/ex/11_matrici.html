@@ -122,7 +122,7 @@
 
 <div class="ex" data-id="11.3.3" data-g="3" data-usa="11.2.1,08.1.3" data-schemi=""><div class="et"><span>3.3</span>Massimi che avanzano</div>
 <p class="uses">Parte da: 2.1 e la posizione del massimo della lezione 8 (8.1.3)</p>
-<p>(Esercizio 3.1 della raccolta.) Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Per ogni riga si considera la posizione (colonna) del suo massimo, la prima in caso di parità. Il programma stampa 1 se, per ogni riga dopo la prima, questa posizione è strettamente più a destra di quella della riga precedente; altrimenti stampa 0. Per esempio, con le righe 5 1 0 2, 3 9 1 0, 0 2 8 8 le posizioni sono 0, 1, 2 e si stampa 1.</p>
+<p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Per ogni riga si considera la posizione (colonna) del suo massimo, la prima in caso di parità. Il programma stampa 1 se, per ogni riga dopo la prima, questa posizione è strettamente più a destra di quella della riga precedente; altrimenti stampa 0. Per esempio, con le righe 5 1 0 2, 3 9 1 0, 0 2 8 8 le posizioni sono 0, 1, 2 e si stampa 1.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 4↵5 1 0 2↵3 9 1 0↵0 2 8 8</code> → <code>1</code></div>
 <div><code>2 3↵1 5 2↵7 1 1</code> → <code>0</code></div>
@@ -132,14 +132,15 @@
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="11.F.1" data-g="F" data-usa="11.2.3,11.3.1,11.3.2" data-schemi=""><div class="et"><span>F</span>Tema d'esame: un valore comune a tutte le colonne</div>
+<div class="ex final" data-id="11.F.1" data-g="F" data-usa="11.2.3,11.3.1,11.3.2" data-schemi=""><div class="et"><span>F</span>Una riga contenuta in un'altra</div>
 <p class="uses">Si costruisce con: 2.3, 3.1, 3.2</p>
-<p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Il programma deve stabilire se esiste un valore presente in <em>tutte</em> le colonne della matrice (in una riga qualsiasi di ciascuna colonna). Se esiste stampa <code>comune a tutte le colonne: v</code>, dove v è il primo valore che soddisfa la proprietà tra quelli della colonna 0, presi dall'alto in basso; altrimenti stampa <code>nessun valore comune</code>. Per esempio, con le righe 3 8 1 3 5, 2 3 3 9 1, 4 7 2 3 3 il valore 3 compare in ognuna delle cinque colonne e si stampa <code>comune a tutte le colonne: 3</code>.</p>
+<p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Una riga i è contenuta in una riga k diversa da i se ogni elemento della riga i compare almeno una volta nella riga k, in una colonna qualsiasi. Il programma cerca la prima coppia (i, k) con questa proprietà, provando i in ordine crescente e, per ogni i, k in ordine crescente; se la trova stampa <code>riga i contenuta nella riga k</code>, altrimenti <code>nessuna riga contenuta in un'altra</code>. Per esempio, con le righe 5 1 5, 1 2 3, 3 5 1 la riga 0 non è contenuta nella riga 1 (manca il 5) ma lo è nella riga 2, e si stampa <code>riga 0 contenuta nella riga 2</code>.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>3 5↵3 8 1 3 5↵2 3 3 9 1↵4 7 2 3 3</code> → <code>comune a tutte le colonne: 3</code></div>
-<div><code>2 2↵1 2↵3 4</code> → <code>nessun valore comune</code></div>
-<div><code>3 1↵4↵5↵6</code> → <code>comune a tutte le colonne: 4</code></div>
+<div><code>3 3↵5 1 5↵1 2 3↵3 5 1</code> → <code>riga 0 contenuta nella riga 2</code></div>
+<div><code>2 2↵1 2↵3 4</code> → <code>nessuna riga contenuta in un'altra</code></div>
+<div><code>1 3↵1 2 3</code> → <code>nessuna riga contenuta in un'altra</code></div>
+<div><code>2 3↵7 8 9↵9 9 7</code> → <code>riga 1 contenuta nella riga 0</code></div>
 </div>
-<details><summary>Suggerimento</summary><p>Un valore comune a tutte le colonne sta in particolare nella colonna 0: i candidati sono quindi gli elementi della colonna 0. Per ciascuno, la domanda è quella di 3.1, con le colonne al posto delle righe.</p></details>
-<details><summary>Soluzione</summary><p>La proprietà ha la forma "esiste un valore tale che per ogni colonna esiste una riga che lo contiene", e si scompone in tre cicli annidati, ciascuno con una variabile che lo ferma appena la risposta è nota. Il ciclo più esterno prova i candidati <code>M[i][0]</code> della colonna 0 e si ferma al primo buono (<code>trovato</code>). Per un candidato, la verifica è quella di 3.1 trasposta: per ogni colonna j da 1 in poi (la colonna 0 lo contiene per costruzione) si cerca il candidato scorrendo le righe, come la ricerca di 2.3 lungo una colonna invece che lungo una riga, e ci si ferma alla prima colonna che non lo contiene (<code>inTutte</code>). Il ciclo più interno è la ricerca vera e propria, fermata da <code>presente</code>, con lo stesso stile di 3.2. Con una sola colonna il ciclo su j non esegue nessun giro e il primo candidato è subito valido.</p><!--code:ex/11_F_1.c#main--></details>
+<details><summary>Suggerimento</summary><p>Fissate due righe i e k, la domanda "ogni elemento della riga i sta nella riga k?" è quella di 3.1, con gli elementi della riga i al posto di x e la sola riga k al posto di tutte le righe.</p></details>
+<details><summary>Soluzione</summary><p>La proprietà ha la forma "esistono due righe i e k tali che per ogni elemento della riga i esiste una colonna della riga k che lo contiene". Ogni quantificatore diventa un ciclo con una variabile che lo ferma appena la risposta è nota, come in 3.2. I due cicli esterni provano le coppie (i, k) nell'ordine richiesto, saltando k = i, e si fermano alla prima buona (<code>trovato</code>). Per una coppia, la verifica è quella di 3.1: per ogni colonna j si cerca <code>M[i][j]</code> nella riga k, e ci si ferma al primo elemento che manca (<code>tutti</code>). Il ciclo più interno è la ricerca lungo una riga di 2.3, fermata da <code>presente</code>. Poiché il ciclo for incrementa i e k anche dopo che <code>trovato</code> è diventato 1, la coppia trovata si salva in ri e rk e si stampa dopo i cicli. Con una sola riga non esiste alcun k diverso da i, e la risposta è subito negativa.</p><!--code:ex/11_F_1.c#main--></details>
 </div>

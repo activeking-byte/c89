@@ -30,7 +30,7 @@
 <div><code>999 10</code> → <code>log intero: 2</code></div>
 <div><code>1 2</code> → <code>log intero: 0</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Lo schema è quello di 1.2 con la divisione al posto della sottrazione: R è quanto resta di N, L conta le divisioni per B già fatte. Si divide finché R ≥ B, cioè finché si può dividere ancora ottenendo almeno 1. Il ciclo termina perché R cala a ogni giro (B ≥ 2). Si divide per la base B: negli appunti del corso compare per errore <code>R / N</code>.</p><!--code:ex/07_1_3.c#main--></details>
+<details><summary>Soluzione</summary><p>Lo schema è quello di 1.2 con la divisione al posto della sottrazione: R è quanto resta di N, L conta le divisioni per B già fatte. Si divide finché R ≥ B, cioè finché si può dividere ancora ottenendo almeno 1. Il ciclo termina perché R cala a ogni giro (B ≥ 2). Si divide per la base B, non per N.</p><!--code:ex/07_1_3.c#main--></details>
 </div>
 
 <div class="ex" data-id="07.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>MCD per sottrazioni</div>
@@ -102,7 +102,7 @@
 
 <h3 class="step">Gradino 3 · ragionare</h3>
 
-<div class="ex" data-id="07.3.1" data-g="3" data-usa="07.2.2,05.2.3" data-schemi=""><div class="et"><span>3.1</span>Base b, nell'ordine giusto (esercizio 1.8)</div>
+<div class="ex" data-id="07.3.1" data-g="3" data-usa="07.2.2,05.2.3" data-schemi=""><div class="et"><span>3.1</span>Base b, nell'ordine giusto</div>
 <p class="uses">Parte da: 2.2, e 2.3 della lezione 5</p>
 <p>Leggi due interi n ≥ 0 e b con 2 ≤ b ≤ 10 e stampa su una riga, senza separatori, la scrittura di n in base b, dalla cifra più significativa. Non si possono usare array. Per esempio, 49 in base 7 si scrive <code>100</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -110,10 +110,10 @@
 <div><code>6 2</code> → <code>110</code></div>
 <div><code>0 2</code> → <code>0</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Con il metodo di 2.2 le cifre escono al contrario, e senza array non si possono conservare per stamparle dopo. Serve un'altra strada: la cifra più significativa di n è <code>n / p</code>, dove p è la più grande potenza di b che non supera n. Il primo ciclo trova p come nell'esercizio 2.3 della lezione 5. Il secondo ciclo, a ogni giro, stampa <code>n / p</code>, toglie da n quella parte con <code>n % p</code> e passa alla potenza inferiore. Deve continuare finché <strong>p</strong> è positivo, non finché n lo è: con 49 in base 7, dopo la prima cifra n vale già 0, ma mancano ancora due zeri. Nel file dell'esercizio 1.08 degli appunti la condizione è <code>n &gt; 0</code>, e 49 in base 7 stampa "1".</p><!--code:ex/07_3_1.c#main--></details>
+<details><summary>Soluzione</summary><p>Con il metodo di 2.2 le cifre escono al contrario, e senza array non si possono conservare per stamparle dopo. Serve un'altra strada: la cifra più significativa di n è <code>n / p</code>, dove p è la più grande potenza di b che non supera n. Il primo ciclo trova p come nell'esercizio 2.3 della lezione 5. Il secondo ciclo, a ogni giro, stampa <code>n / p</code>, toglie da n quella parte con <code>n % p</code> e passa alla potenza inferiore. Deve continuare finché <strong>p</strong> è positivo, non finché n lo è: con 49 in base 7, dopo la prima cifra n vale già 0, ma mancano ancora due zeri. Con la condizione <code>n &gt; 0</code>, svista che si trova nel materiale del corso (tabella nella lezione 21), 49 in base 7 stamperebbe "1".</p><!--code:ex/07_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="07.3.2" data-g="3" data-usa="07.1.5" data-schemi=""><div class="et"><span>3.2</span>Horner: valore di un polinomio (esercizio 1.4)</div>
+<div class="ex" data-id="07.3.2" data-g="3" data-usa="07.1.5" data-schemi=""><div class="et"><span>3.2</span>Horner: valore di un polinomio</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Leggi un intero x, poi il grado g ≥ 0 di un polinomio, poi i suoi g + 1 coefficienti interi, dal grado più alto al termine noto. Stampa <code>p(x) = v</code> con il valore del polinomio in x, senza calcolare potenze. Per esempio, con x = 2, g = 2 e coefficienti 1 0 −3 il polinomio è x² − 3 e si stampa <code>p(2) = 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -125,7 +125,7 @@
 <details><summary>Soluzione</summary><p>Un numero scritto in base 10 è un polinomio valutato in x = 10, con le cifre come coefficienti: 472 = 4·10² + 7·10 + 2. Il ciclo di 1.5 valuta quindi già un polinomio; basta sostituire 10 con x e le cifre con i coefficienti. Il ragionamento è lo stesso: se il valore dei coefficienti letti finora è v e arriva il coefficiente a, ogni coefficiente già letto sale di un grado, cioè viene moltiplicato per x, e il nuovo valore è <code>v * x + a</code>. Il secondo caso di prova mostra proprio il legame con 1.5. Poiché il numero di coefficienti è noto (g + 1), il ciclo è un <code>for</code>.</p><!--code:ex/07_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="07.3.3" data-g="3" data-usa="07.1.5,06.2.3" data-schemi=""><div class="et"><span>3.3</span>Run-Length Code (esercizio 1.5)</div>
+<div class="ex" data-id="07.3.3" data-g="3" data-usa="07.1.5,06.2.3" data-schemi=""><div class="et"><span>3.3</span>Run-Length Code</div>
 <p class="uses">Parte da: 1.5 e 2.3 della lezione 6</p>
 <p>Leggi bit (interi 0 o 1) finché non arriva un intero diverso da 0 e da 1, che non fa parte dei dati. Stampa, uno per riga, le lunghezze delle corse di bit uguali, alternando corse di zeri e corse di uni; la prima corsa è sempre di zeri e, se la sequenza comincia con 1, ha lunghezza 0. Per esempio, con 1 1 0 0 0 1 2 le corse sono: nessuno zero, due uni, tre zeri, un uno; si stampano 0, 2, 3, 1.</p>
 <div class="prova"><b>Prova con</b>
@@ -138,14 +138,15 @@
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" data-id="07.F.1" data-g="F" data-usa="07.1.4,06.2.3,07.3.3" data-schemi=""><div class="et"><span>F</span>Compressione di caratteri (esercizio 1.6)</div>
-<p class="uses">Si costruisce con: 1.4 e 2.3 della lezione 6, 3.3</p>
-<p>Scrivi un programma che legge caratteri, ignorando spazi e a capo, finché non arriva un carattere che non è una lettera minuscola, che non fa parte dei dati. Stampa su una riga la versione compressa della sequenza: ogni gruppo di lettere uguali consecutive diventa la lettera seguita dalla lunghezza del gruppo, ma la lunghezza si omette quando vale 1. Se non c'è alcuna lettera si stampa una riga vuota. Per esempio, <code>aaabcc.</code> diventa <code>a3bc2</code>.</p>
+<div class="ex final" data-id="07.F.1" data-g="F" data-usa="07.1.5,07.3.3" data-schemi=""><div class="et"><span>F</span>Decompressione di caratteri</div>
+<p class="uses">Si costruisce con: 1.5, 3.3</p>
+<p>Un testo compresso è fatto di lettere minuscole, ciascuna seguita o no da un numero decimale di una o più cifre: la lettera seguita da un numero k sta per k copie della lettera, una lettera senza numero sta per una sola copia. Scrivi un programma che legge un testo compresso, ignorando spazi e a capo, finché non arriva un carattere che non è né una lettera minuscola né una cifra, che non fa parte dei dati, e stampa su una riga il testo decompresso. Il testo comincia sempre con una lettera e i numeri valgono almeno 2. Se non c'è alcuna lettera si stampa una riga vuota. Non si possono usare array. Per esempio, <code>a3bc2.</code> diventa <code>aaabcc</code>.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>aaabcc.</code> → <code>a3bc2</code></div>
-<div><code>abcab.</code> → <code>abcab</code></div>
-<div><code>bbbb.</code> → <code>b4</code></div>
+<div><code>a3bc2.</code> → <code>aaabcc</code></div>
+<div><code>x12.</code> → <code>xxxxxxxxxxxx</code></div>
+<div><code>abc.</code> → <code>abc</code></div>
+<div><code>a2↵b.</code> → <code>aab</code></div>
 <div><code>z!</code> → <code>z</code></div>
 </div>
-<details><summary>Soluzione</summary><p>È il Run-Length di 3.3 con due differenze: i simboli sono lettere qualsiasi e non solo due bit, e la stampa di una corsa è la lettera seguita dalla lunghezza solo se questa supera 1. Lo stato è quindi la lettera della corsa in corso e la sua lunghezza. Lo stato iniziale non può essere "una corsa di lunghezza 0 di una lettera fissata" come in 3.3, perché quella corsa, chiudendosi, stamperebbe una lettera che non c'è: si usa allora la lunghezza 0 per dire "nessuna corsa aperta", e una corsa si stampa solo se la sua lunghezza è positiva. È la stessa cura per il caso vuoto vista per il massimo nella lezione 6, dove il primo dato costruiva lo stato. Come in 3.3, il terminatore lascia aperta l'ultima corsa, che si stampa dopo il ciclo; se non c'era alcuna lettera la lunghezza è 0 e si stampa solo l'a capo. La lettura <code>scanf(" %c", …)</code> con lo spazio salta spazi e a capo.</p><!--code:ex/07_F_1.c#main--></details>
+<details><summary>Soluzione</summary><p>Quando si legge una lettera non si sa ancora quante volte stamparla: il numero arriva dopo, e può avere più cifre. Come in 3.3, quindi, un gruppo si stampa solo quando si chiude, cioè quando arriva la lettera successiva o il terminatore. Lo stato è la lettera del gruppo aperto, <code>corr</code>, il numero <code>rip</code> costruito finora con le sue cifre e una variabile <code>aperta</code> che dice se un gruppo è già cominciato (all'inizio no: un gruppo vuoto, chiudendosi, stamperebbe una lettera che non c'è). Ogni cifra si aggiunge a destra del numero come in 1.5: <code>rip = rip * 10 + (c - '0')</code>. Ogni lettera chiude il gruppo precedente, stampandone la lettera rip volte (una volta se rip è rimasto 0, cioè se non c'erano cifre), e ne apre uno nuovo con rip a 0. Il terminatore lascia aperto l'ultimo gruppo, che si stampa dopo il ciclo; se non c'era alcuna lettera, aperta vale 0 e si stampa solo l'a capo. La lettura <code>scanf(" %c", …)</code> con lo spazio salta spazi e a capo, così una cifra dopo un a capo appartiene ancora al gruppo aperto.</p><!--code:ex/07_F_1.c#main--></details>
 </div>

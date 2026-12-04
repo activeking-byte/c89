@@ -220,6 +220,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <p>In <code>a = a + 2;</code> il nome <code>a</code> ha due ruoli: a destra significa "il valore che c'è adesso in a", a sinistra significa "la scatola a". La macchina prima calcola il valore di destra, poi lo scrive. Il valore precedente è perso per sempre.</p>
 <p>L'insieme dei valori di tutte le variabili in un certo istante si chiama <strong>stato</strong> del programma. Ogni assegnamento trasforma lo stato in uno nuovo, e il programma è la sequenza di queste trasformazioni. Per questo l'ordine delle istruzioni conta: le stesse istruzioni in un altro ordine producono stati diversi. Questa idea di stato sarà lo strumento principale per progettare i cicli (lezione 6).</p>
 <p>Il problema più semplice che lo mostra è lo <strong>scambio</strong> di due variabili. Scrivere <code>a = b; b = a;</code> non funziona: dopo il primo assegnamento il vecchio valore di a non esiste più. Serve una terza scatola che lo conservi.</p>
+<p>La traccia mostra un programma completo. Le righe intorno allo scambio sono la cornice che ogni programma C deve avere, e la lezione 2 le spiega una per una: <code>#include &lt;stdio.h&gt;</code> rende disponibili le istruzioni di ingresso e uscita, <code>printf("a=%d b=%d\n", a, b);</code> scrive sullo schermo il testo mettendo al posto di ogni <code>%d</code> il valore di una variabile e al posto di <code>\n</code> un a capo, <code>return 0;</code> chiude il programma. Per ora basta guardare le tre righe centrali.</p>
 </div>
 
 <div class="trace" data-t="t01_scambio" data-title="Scambio di due variabili"><script type="application/json">{"5":"Le tre scatole esistono già ma contengono valori casuali: qui sono mostrati come ?.","7":"Prima di sovrascrivere a, ne salviamo il valore in t.","8":"Ora a può essere sovrascritta: il suo vecchio valore è al sicuro in t.","9":"b riceve il vecchio valore di a, preso da t."}</script></div>
@@ -417,6 +418,9 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
    <span class="k_">return</span> <span class="n_">0</span>;             <span class="c_">/* il programma termina senza errori */</span>
 }</code></pre></figure>
 <p>Il corso usa lo standard <strong>C89</strong>: dichiarazioni solo all'inizio di un blocco, commenti solo <code>/* */</code>, niente <code>for (int i = 0; …)</code>, niente tipo <code>bool</code>. Le costanti del problema si chiamano per nome con <code>#define</code>, così chi legge capisce cosa significano e si cambiano in un punto solo.</p>
+<p>La prima riga, <code>#include &lt;stdio.h&gt;</code>, chiede al preprocessore di copiare nel programma il file <code>stdio.h</code> (standard input/output), che descrive le funzioni di ingresso e uscita della libreria standard, fra cui <code>printf</code> e <code>scanf</code>. Ogni programma ne ha bisogno appena legge o stampa qualcosa.</p>
+<div class="pq"><b>PERCHÉ SERVE #include</b>Il compilatore traduce un file dall'alto in basso e, quando incontra <code>printf(…)</code>, deve già sapere che cosa sia quel nome e come si chiama correttamente. Il codice di <code>printf</code> non è nel tuo file: sta nella libreria, già compilata. <code>stdio.h</code> contiene appunto le descrizioni di queste funzioni, e includerlo in cima le rende note prima del loro primo uso.</div>
+<p>L'esecuzione comincia sempre da <code>int main()</code>: è il punto da cui il sistema operativo avvia il programma, e il corpo di main è il blocco tra le graffe. L'ultima istruzione, <code>return 0;</code>, termina main e comunica al sistema operativo che il programma è finito senza errori. La parola <code>int</code> davanti a main dice appunto che main restituisce un intero; che cosa significhi restituire un valore si vedrà con le funzioni (lezione 12).</p>
 
 <h2>Tipi e conversioni</h2>
 <table><tr><th>Tipo</th><th>Contiene</th><th>printf</th><th>scanf</th></tr>
@@ -426,6 +430,9 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <tr><td><code>char</code></td><td>un carattere, cioè un intero piccolo (il suo codice)</td><td><code>%c</code></td><td><code>%c</code></td></tr></table>
 <div class="pq"><b>PERCHÉ 7 / 2 VALE 3</b>Il processore ha istruzioni diverse per dividere interi e per dividere reali, perché lavorano su bit organizzati in modo diverso (lezione 3). Il compilatore sceglie l'istruzione guardando <em>solo i tipi degli operandi</em>, nel punto in cui compare la divisione. Non guarda dove finirà il risultato: quando l'assegnamento a un <code>float</code> arriva, la divisione intera è già stata fatta.</div>
 <p>Quando un'operazione mescola tipi diversi, l'operando "più piccolo" viene convertito nel tipo dell'altro (<code>char &lt; int &lt; float &lt; double</code>) e il calcolo avviene lì. In un assegnamento il risultato viene poi convertito nel tipo della variabile di sinistra; se questa è intera, la parte decimale viene <strong>troncata</strong>. Per forzare una conversione si scrive il tipo tra parentesi: <code>(float) x</code>. La conversione automatica esiste perché un'operazione ha bisogno di due operandi nella stessa rappresentazione; si sceglie quella più ampia per non perdere informazione.</p>
+<p>Accanto a <code>/</code> c'è l'operatore <code>%</code>, il resto della divisione intera: <code>17 % 5</code> vale 2, perché 17 = 3 · 5 + 2. Vale solo tra due interi. Insieme, i due operatori scompongono un numero: <code>n % 10</code> è l'ultima cifra di n, <code>n / 10</code> è n senza l'ultima cifra, e allo stesso modo <code>s % 60</code> e <code>s / 60</code> separano secondi e minuti.</p>
+<div class="pq"><b>PERCHÉ n % 10 È L'ULTIMA CIFRA</b>Un numero in base 10 si scrive n = (n / 10) · 10 + u, dove u è la cifra delle unità, compresa tra 0 e 9. Questa è esattamente la divisione con resto per 10: quoziente n / 10, resto u. Lo stesso vale per qualunque divisore: per interi positivi a è sempre uguale a (a / b) · b + a % b.</div>
+<p>Un carattere scritto tra apici singoli, come <code>'a'</code> o <code>'7'</code>, è un valore di tipo carattere: il <strong>codice</strong> di quel carattere, cioè un intero. Si può quindi usare nei calcoli. Le cifre <code>'0'</code>, <code>'1'</code>, …, <code>'9'</code> hanno codici consecutivi, e così le lettere minuscole e le maiuscole: per questo <code>c - '0'</code> è il valore numerico della cifra contenuta in c, e <code>c - 'a'</code> la posizione della minuscola c nell'alfabeto (la tabella dei codici è nella lezione 3). Non va confuso con <code>"a"</code> tra doppi apici, che è una stringa.</p>
 </div>
 
 <div class="trace" data-t="t02_media" data-title="La media che &quot;perde&quot; mezzo punto"><script type="application/json">{"7":"(x + y) / 2 : tutti int, quindi 11 / 2 = 5. Solo dopo il 5 diventa 5.0 per entrare in m1.","8":"2.0 è un double: la somma 11 viene convertita e la divisione è reale, 5.5."}</script></div>
@@ -1140,9 +1147,10 @@ media: 8.000000</pre>
    }
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure>
+<p>Il ramo <code>default:</code> si esegue quando il valore non coincide con nessun <code>case</code>; è facoltativo, ma conviene scriverlo sempre, perché altrimenti un valore imprevisto non produce nessun effetto e l'errore passa inosservato. Si mette in fondo e non ha bisogno di <code>break</code>, dato che dopo di lui non c'è altro in cui cadere.</p>
 
 <h2>Il cortocircuito</h2>
-<p>In <code>A &amp;&amp; B</code>, se A è falsa B non viene nemmeno valutata; in <code>A || B</code>, se A è vera neppure. Quindi l'ordine conta: <code>if (n != 0 &amp;&amp; tot / n &gt; 5)</code> non divide mai per zero, l'ordine inverso sì. Con gli array (lezione 7) questa regola diventerà <code>i &lt; DIM &amp;&amp; V[i] …</code>: prima si controlla che l'indice esista, poi lo si usa.</p>
+<p>In <code>A &amp;&amp; B</code>, se A è falsa B non viene nemmeno valutata; in <code>A || B</code>, se A è vera neppure. Quindi l'ordine conta: <code>if (n != 0 &amp;&amp; tot / n &gt; 5)</code> non divide mai per zero, l'ordine inverso sì. Con gli array (lezione 8) questa regola diventerà <code>i &lt; DIM &amp;&amp; V[i] …</code>: prima si controlla che l'indice esista, poi lo si usa.</p>
 
 <div class="trap"><b>Errori tipici.</b> <code>if (x = 0)</code> assegna 0 a x e vale 0, quindi è sempre falso: il confronto è <code>==</code>. Un <code>;</code> dopo la parentesi, <code>if (x &gt; 0);</code>, rende vuoto il ramo. <code>if (0 &lt; x &lt; 10)</code> non significa "x tra 0 e 10": si scrive <code>0 &lt; x &amp;&amp; x &lt; 10</code>.</div>
 
@@ -1593,6 +1601,9 @@ media: 8.000000</pre>
    <span class="l_">printf</span>(<span class="s_">&quot;letto %d\n&quot;</span>, v);
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure>
+<h2>Incrementi e decrementi</h2>
+<p>Aggiornare una variabile di controllo è così frequente che il C ha operatori appositi. <code>i++</code> aumenta i di 1 e <code>i--</code> la diminuisce di 1: equivalgono a <code>i = i + 1;</code> e <code>i = i - 1;</code>. Per passi diversi da 1 si scrive <code>i += 3</code>, che equivale a <code>i = i + 3</code>, e <code>i -= 3</code>, che equivale a <code>i = i - 3</code>. Allo stesso modo <code>somma += x</code> aggiunge x alla somma.</p>
+<div class="pq"><b>PERCHÉ i++ E ++i DANNO LO STESSO for</b>Esiste anche la forma <code>++i</code>. Le due forme cambiano i allo stesso modo; differiscono solo nel <em>valore</em> dell'espressione: <code>i++</code> vale il valore di prima, <code>++i</code> quello di dopo. Nel <code>for</code> l'aggiornamento è un'istruzione a sé, il cui valore non viene usato da nessuno: resta solo l'effetto su i, identico. La differenza conta solo se l'espressione è dentro un'altra, come <code>x = i++;</code>; per non doverci pensare, in questo corso <code>++</code> e <code>--</code> si usano sempre da soli.</div>
 
 <h2>Tracciare: l'unico modo per essere sicuri</h2>
 <p>Allo scritto compaiono esercizi "che cosa stampa?". Si risolvono solo con una traccia rigorosa: un giro per riga, con il valore delle variabili all'inizio del giro, l'esito della condizione e ciò che si stampa. Il frammento seguente viene da un tema d'esame del 2011: la variabile di controllo è modificata anche dentro il corpo. Prova a prevedere l'output prima di avviare.</p>
@@ -2408,40 +2419,48 @@ k = <span class="n_">0</span>;
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" data-id="06.F.1" data-g="F" data-usa="06.1.4,06.1.5,06.3.3" data-schemi=""><div class="et"><span>F</span>Massimi locali senza array (dagli appunti del corso)</div>
+<div class="ex final" data-id="06.F.1" data-g="F" data-usa="06.1.4,06.1.5,06.3.3" data-schemi=""><div class="et"><span>F</span>Minimi locali con posizione</div>
 <p class="uses">Si costruisce con: 1.4, 1.5, 3.3</p>
-<p>Scrivi un programma che legge interi positivi finché non arriva un numero negativo o nullo, che non fa parte dei dati. Per ogni dato, nell'ordine di lettura e uno per riga, stampa il dato stesso se è un massimo locale, altrimenti 0. Un dato è massimo locale se è strettamente maggiore di tutti i suoi vicini immediati: i dati interni hanno due vicini, il primo e l'ultimo ne hanno uno solo, un dato unico non ha vicini ed è quindi massimo locale. Se non c'è alcun dato non si stampa nulla. Non si possono usare array. Per esempio, con 3 2 5 4 1 7 3 6 −2 si stampano, su otto righe, 3 0 5 0 0 7 0 6.</p>
+<p>Scrivi un programma che legge interi positivi finché non arriva un numero negativo o nullo, che non fa parte dei dati. Un dato è un minimo locale se è strettamente minore di tutti i suoi vicini immediati: i dati interni hanno due vicini, il primo e l'ultimo ne hanno uno solo, un dato unico non ha vicini ed è quindi minimo locale. La posizione del primo dato è 1. Per ogni minimo locale, nell'ordine di lettura, il programma stampa una riga <code>posizione p: v</code>; alla fine stampa <code>minimi: c, il minore in posizione q</code>, dove c è il numero dei minimi locali e q la posizione di quello con il valore più piccolo (il primo, in caso di parità). Se i minimi locali sono zero stampa solo <code>minimi: 0</code>; se non c'è alcun dato stampa <code>nessun dato</code>. Non si possono usare array. Per esempio, con 4 6 2 3 1 5 −1 i minimi locali sono 4, 2 e 1, nelle posizioni 1, 3 e 5, e il minore è l'1.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>3 2 5 4 1 7 3 6 -2</code> → <code>3↵0↵5↵0↵0↵7↵0↵6</code></div>
-<div><code>4 -1</code> → <code>4</code></div>
-<div><code>5 5 -1</code> → <code>0↵0</code></div>
-<div><code>1 2 3 -1</code> → <code>0↵0↵3</code></div>
+<div><code>4 6 2 3 1 5 -1</code> → <code>posizione 1: 4↵posizione 3: 2↵posizione 5: 1↵minimi: 3, il minore in posizione 5</code></div>
+<div><code>7 -1</code> → <code>posizione 1: 7↵minimi: 1, il minore in posizione 1</code></div>
+<div><code>5 5 -1</code> → <code>minimi: 0</code></div>
+<div><code>2 9 2 8 -1</code> → <code>posizione 1: 2↵posizione 3: 2↵minimi: 2, il minore in posizione 1</code></div>
+<div><code>-3</code> → <code>nessun dato</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Il problema si riduce a 3.3 più la gestione dei bordi. Dalla 3.3 si prende la finestra a, b con il contatore k: quando arriva n si giudica b, che ora conosce il vicino destro, e poi la finestra scorre. A differenza di 3.3, ora ogni dato va giudicato, quindi servono due casi in più. Se k = 1, b è il primo dato e ha solo il vicino destro n. Se k ≥ 2, b è interno e si usa il confronto con a e n di 3.3. Il terminatore chiude la sequenza e lascia un dato non ancora giudicato, l'ultimo, che sta in b: dopo il ciclo, se k = 1 è un dato unico e si stampa, se k ≥ 2 ha solo il vicino sinistro a. Con k = 0 non si stampa nulla. Come in 1.4, lo stato iniziale non è un valore inventato: finché k è piccolo, i valori di a e b non vengono usati nei confronti.</p><figure class="code"><figcaption><span></span><span>ex/06_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Per giudicare un dato serve il successivo, quindi si usa la finestra di 3.3: a è il penultimo dato, b l'ultimo, e quando arriva n si giudica b, che ora conosce il vicino destro. Il contatore k dice quanti dati ci sono già, e quindi anche la posizione di b. A differenza di 3.3 ogni dato va giudicato, bordi compresi: se k = 1, b è il primo dato e ha solo il vicino n; se k ≥ 2 è interno e si confronta con a e con n. Il terminatore lascia l'ultimo dato non giudicato: dopo il ciclo, con k = 1 è un dato unico e quindi minimo, con k ≥ 2 ha solo il vicino a. Accanto alla finestra c'è un secondo stato, quello di 1.4 rovesciato nel confronto: il valore vmin e la posizione pmin del minimo locale più piccolo trovato finora, con il contatore c dei minimi (lo schema di conteggio di 1.5). Lo stato di vmin non ha un valore iniziale sensato, quindi il primo minimo trovato (c = 0) lo costruisce; la disuguaglianza stretta conserva la prima posizione in caso di parità. Poiché il giudizio di b si fa in due punti, dentro e dopo il ciclo, le stesse righe di aggiornamento compaiono due volte: senza funzioni (lezione 12) non c'è modo di scriverle una volta sola.</p><figure class="code"><figcaption><span></span><span>ex/06_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
-   <span class="k_">int</span> n, a, b, k;
+   <span class="k_">int</span> n, a, b, k, c, pmin, vmin, minimo;
 
    a = <span class="n_">0</span>;                          <span class="c_">/* penultimo dato letto */</span>
    b = <span class="n_">0</span>;                          <span class="c_">/* ultimo dato letto: il candidato */</span>
-   k = <span class="n_">0</span>;                          <span class="c_">/* dati validi letti finora */</span>
+   k = <span class="n_">0</span>;                          <span class="c_">/* dati validi letti finora: b e&#x27; il k-esimo */</span>
+   c = <span class="n_">0</span>;                          <span class="c_">/* minimi locali trovati */</span>
+   pmin = <span class="n_">0</span>;                       <span class="c_">/* posizione del minimo locale piu&#x27; basso */</span>
+   vmin = <span class="n_">0</span>;                       <span class="c_">/* il suo valore (usato solo se c &gt; 0) */</span>
    <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
    <span class="k_">while</span> (n &gt; <span class="n_">0</span>)
    {
       <span class="c_">/* arrivato n, si puo&#x27; giudicare b, che ora conosce il vicino destro */</span>
-      <span class="k_">if</span> (k == <span class="n_">1</span>)                  <span class="c_">/* b e&#x27; il primo dato: solo il vicino destro */</span>
+      <span class="k_">if</span> (k &gt;= <span class="n_">1</span>)
       {
-         <span class="k_">if</span> (b &gt; n)
-            <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, b);
-         <span class="k_">else</span>
-            <span class="l_">printf</span>(<span class="s_">&quot;0\n&quot;</span>);
-      }
-      <span class="k_">else</span> <span class="k_">if</span> (k &gt;= <span class="n_">2</span>)             <span class="c_">/* b e&#x27; interno: due vicini, come in 3.3 */</span>
-      {
-         <span class="k_">if</span> (b &gt; a &amp;&amp; b &gt; n)
-            <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, b);
-         <span class="k_">else</span>
-            <span class="l_">printf</span>(<span class="s_">&quot;0\n&quot;</span>);
+         minimo = <span class="n_">0</span>;
+         <span class="k_">if</span> (k == <span class="n_">1</span> &amp;&amp; b &lt; n)      <span class="c_">/* primo dato: solo il vicino destro */</span>
+            minimo = <span class="n_">1</span>;
+         <span class="k_">else</span> <span class="k_">if</span> (k &gt;= <span class="n_">2</span> &amp;&amp; b &lt; a &amp;&amp; b &lt; n)
+            minimo = <span class="n_">1</span>;
+         <span class="k_">if</span> (minimo)
+         {
+            <span class="l_">printf</span>(<span class="s_">&quot;posizione %d: %d\n&quot;</span>, k, b);
+            <span class="k_">if</span> (c == <span class="n_">0</span> || b &lt; vmin)
+            {
+               vmin = b;
+               pmin = k;
+            }
+            c++;
+         }
       }
       a = b;
       b = n;
@@ -2449,14 +2468,29 @@ k = <span class="n_">0</span>;
       <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;n);
    }
    <span class="c_">/* dopo il terminatore resta da giudicare l&#x27;ultimo dato, b */</span>
-   <span class="k_">if</span> (k == <span class="n_">1</span>)
-      <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, b);           <span class="c_">/* unico dato: nessun vicino */</span>
-   <span class="k_">else</span> <span class="k_">if</span> (k &gt;= <span class="n_">2</span>)
+   <span class="k_">if</span> (k == <span class="n_">0</span>)
+      <span class="l_">printf</span>(<span class="s_">&quot;nessun dato\n&quot;</span>);
+   <span class="k_">else</span>
    {
-      <span class="k_">if</span> (b &gt; a)                   <span class="c_">/* ultimo dato: solo il vicino sinistro */</span>
-         <span class="l_">printf</span>(<span class="s_">&quot;%d\n&quot;</span>, b);
+      minimo = <span class="n_">0</span>;
+      <span class="k_">if</span> (k == <span class="n_">1</span>)                  <span class="c_">/* dato unico: nessun vicino */</span>
+         minimo = <span class="n_">1</span>;
+      <span class="k_">else</span> <span class="k_">if</span> (b &lt; a)              <span class="c_">/* ultimo dato: solo il vicino sinistro */</span>
+         minimo = <span class="n_">1</span>;
+      <span class="k_">if</span> (minimo)
+      {
+         <span class="l_">printf</span>(<span class="s_">&quot;posizione %d: %d\n&quot;</span>, k, b);
+         <span class="k_">if</span> (c == <span class="n_">0</span> || b &lt; vmin)
+         {
+            vmin = b;
+            pmin = k;
+         }
+         c++;
+      }
+      <span class="k_">if</span> (c == <span class="n_">0</span>)
+         <span class="l_">printf</span>(<span class="s_">&quot;minimi: 0\n&quot;</span>);
       <span class="k_">else</span>
-         <span class="l_">printf</span>(<span class="s_">&quot;0\n&quot;</span>);
+         <span class="l_">printf</span>(<span class="s_">&quot;minimi: %d, il minore in posizione %d\n&quot;</span>, c, pmin);
    }
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure></details>
@@ -2542,7 +2576,7 @@ k = <span class="n_">0</span>;
 <div><code>999 10</code> → <code>log intero: 2</code></div>
 <div><code>1 2</code> → <code>log intero: 0</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Lo schema è quello di 1.2 con la divisione al posto della sottrazione: R è quanto resta di N, L conta le divisioni per B già fatte. Si divide finché R ≥ B, cioè finché si può dividere ancora ottenendo almeno 1. Il ciclo termina perché R cala a ogni giro (B ≥ 2). Si divide per la base B: negli appunti del corso compare per errore <code>R / N</code>.</p><figure class="code"><figcaption><span></span><span>ex/07_1_3.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Lo schema è quello di 1.2 con la divisione al posto della sottrazione: R è quanto resta di N, L conta le divisioni per B già fatte. Si divide finché R ≥ B, cioè finché si può dividere ancora ottenendo almeno 1. Il ciclo termina perché R cala a ogni giro (B ≥ 2). Si divide per la base B, non per N.</p><figure class="code"><figcaption><span></span><span>ex/07_1_3.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
    <span class="k_">int</span> N, B, R, L;
@@ -2713,7 +2747,7 @@ k = <span class="n_">0</span>;
 
 <h3 class="step">Gradino 3 · ragionare</h3>
 
-<div class="ex" data-id="07.3.1" data-g="3" data-usa="07.2.2,05.2.3" data-schemi=""><div class="et"><span>3.1</span>Base b, nell'ordine giusto (esercizio 1.8)</div>
+<div class="ex" data-id="07.3.1" data-g="3" data-usa="07.2.2,05.2.3" data-schemi=""><div class="et"><span>3.1</span>Base b, nell'ordine giusto</div>
 <p class="uses">Parte da: 2.2, e 2.3 della lezione 5</p>
 <p>Leggi due interi n ≥ 0 e b con 2 ≤ b ≤ 10 e stampa su una riga, senza separatori, la scrittura di n in base b, dalla cifra più significativa. Non si possono usare array. Per esempio, 49 in base 7 si scrive <code>100</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -2721,7 +2755,7 @@ k = <span class="n_">0</span>;
 <div><code>6 2</code> → <code>110</code></div>
 <div><code>0 2</code> → <code>0</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Con il metodo di 2.2 le cifre escono al contrario, e senza array non si possono conservare per stamparle dopo. Serve un'altra strada: la cifra più significativa di n è <code>n / p</code>, dove p è la più grande potenza di b che non supera n. Il primo ciclo trova p come nell'esercizio 2.3 della lezione 5. Il secondo ciclo, a ogni giro, stampa <code>n / p</code>, toglie da n quella parte con <code>n % p</code> e passa alla potenza inferiore. Deve continuare finché <strong>p</strong> è positivo, non finché n lo è: con 49 in base 7, dopo la prima cifra n vale già 0, ma mancano ancora due zeri. Nel file dell'esercizio 1.08 degli appunti la condizione è <code>n &gt; 0</code>, e 49 in base 7 stampa "1".</p><figure class="code"><figcaption><span></span><span>ex/07_3_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Con il metodo di 2.2 le cifre escono al contrario, e senza array non si possono conservare per stamparle dopo. Serve un'altra strada: la cifra più significativa di n è <code>n / p</code>, dove p è la più grande potenza di b che non supera n. Il primo ciclo trova p come nell'esercizio 2.3 della lezione 5. Il secondo ciclo, a ogni giro, stampa <code>n / p</code>, toglie da n quella parte con <code>n % p</code> e passa alla potenza inferiore. Deve continuare finché <strong>p</strong> è positivo, non finché n lo è: con 49 in base 7, dopo la prima cifra n vale già 0, ma mancano ancora due zeri. Con la condizione <code>n &gt; 0</code>, svista che si trova nel materiale del corso (tabella nella lezione 21), 49 in base 7 stamperebbe "1".</p><figure class="code"><figcaption><span></span><span>ex/07_3_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
    <span class="k_">int</span> n, b, p;
@@ -2741,7 +2775,7 @@ k = <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" data-id="07.3.2" data-g="3" data-usa="07.1.5" data-schemi=""><div class="et"><span>3.2</span>Horner: valore di un polinomio (esercizio 1.4)</div>
+<div class="ex" data-id="07.3.2" data-g="3" data-usa="07.1.5" data-schemi=""><div class="et"><span>3.2</span>Horner: valore di un polinomio</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Leggi un intero x, poi il grado g ≥ 0 di un polinomio, poi i suoi g + 1 coefficienti interi, dal grado più alto al termine noto. Stampa <code>p(x) = v</code> con il valore del polinomio in x, senza calcolare potenze. Per esempio, con x = 2, g = 2 e coefficienti 1 0 −3 il polinomio è x² − 3 e si stampa <code>p(2) = 1</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -2767,7 +2801,7 @@ k = <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
 
-<div class="ex" data-id="07.3.3" data-g="3" data-usa="07.1.5,06.2.3" data-schemi=""><div class="et"><span>3.3</span>Run-Length Code (esercizio 1.5)</div>
+<div class="ex" data-id="07.3.3" data-g="3" data-usa="07.1.5,06.2.3" data-schemi=""><div class="et"><span>3.3</span>Run-Length Code</div>
 <p class="uses">Parte da: 1.5 e 2.3 della lezione 6</p>
 <p>Leggi bit (interi 0 o 1) finché non arriva un intero diverso da 0 e da 1, che non fa parte dei dati. Stampa, uno per riga, le lunghezze delle corse di bit uguali, alternando corse di zeri e corse di uni; la prima corsa è sempre di zeri e, se la sequenza comincia con 1, ha lunghezza 0. Per esempio, con 1 1 0 0 0 1 2 le corse sono: nessuno zero, due uni, tre zeri, un uno; si stampano 0, 2, 3, 1.</p>
 <div class="prova"><b>Prova con</b>
@@ -2802,46 +2836,51 @@ k = <span class="n_">0</span>;
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" data-id="07.F.1" data-g="F" data-usa="07.1.4,06.2.3,07.3.3" data-schemi=""><div class="et"><span>F</span>Compressione di caratteri (esercizio 1.6)</div>
-<p class="uses">Si costruisce con: 1.4 e 2.3 della lezione 6, 3.3</p>
-<p>Scrivi un programma che legge caratteri, ignorando spazi e a capo, finché non arriva un carattere che non è una lettera minuscola, che non fa parte dei dati. Stampa su una riga la versione compressa della sequenza: ogni gruppo di lettere uguali consecutive diventa la lettera seguita dalla lunghezza del gruppo, ma la lunghezza si omette quando vale 1. Se non c'è alcuna lettera si stampa una riga vuota. Per esempio, <code>aaabcc.</code> diventa <code>a3bc2</code>.</p>
+<div class="ex final" data-id="07.F.1" data-g="F" data-usa="07.1.5,07.3.3" data-schemi=""><div class="et"><span>F</span>Decompressione di caratteri</div>
+<p class="uses">Si costruisce con: 1.5, 3.3</p>
+<p>Un testo compresso è fatto di lettere minuscole, ciascuna seguita o no da un numero decimale di una o più cifre: la lettera seguita da un numero k sta per k copie della lettera, una lettera senza numero sta per una sola copia. Scrivi un programma che legge un testo compresso, ignorando spazi e a capo, finché non arriva un carattere che non è né una lettera minuscola né una cifra, che non fa parte dei dati, e stampa su una riga il testo decompresso. Il testo comincia sempre con una lettera e i numeri valgono almeno 2. Se non c'è alcuna lettera si stampa una riga vuota. Non si possono usare array. Per esempio, <code>a3bc2.</code> diventa <code>aaabcc</code>.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>aaabcc.</code> → <code>a3bc2</code></div>
-<div><code>abcab.</code> → <code>abcab</code></div>
-<div><code>bbbb.</code> → <code>b4</code></div>
+<div><code>a3bc2.</code> → <code>aaabcc</code></div>
+<div><code>x12.</code> → <code>xxxxxxxxxxxx</code></div>
+<div><code>abc.</code> → <code>abc</code></div>
+<div><code>a2↵b.</code> → <code>aab</code></div>
 <div><code>z!</code> → <code>z</code></div>
 </div>
-<details><summary>Soluzione</summary><p>È il Run-Length di 3.3 con due differenze: i simboli sono lettere qualsiasi e non solo due bit, e la stampa di una corsa è la lettera seguita dalla lunghezza solo se questa supera 1. Lo stato è quindi la lettera della corsa in corso e la sua lunghezza. Lo stato iniziale non può essere "una corsa di lunghezza 0 di una lettera fissata" come in 3.3, perché quella corsa, chiudendosi, stamperebbe una lettera che non c'è: si usa allora la lunghezza 0 per dire "nessuna corsa aperta", e una corsa si stampa solo se la sua lunghezza è positiva. È la stessa cura per il caso vuoto vista per il massimo nella lezione 6, dove il primo dato costruiva lo stato. Come in 3.3, il terminatore lascia aperta l'ultima corsa, che si stampa dopo il ciclo; se non c'era alcuna lettera la lunghezza è 0 e si stampa solo l'a capo. La lettura <code>scanf(" %c", …)</code> con lo spazio salta spazi e a capo.</p><figure class="code"><figcaption><span></span><span>ex/07_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Quando si legge una lettera non si sa ancora quante volte stamparla: il numero arriva dopo, e può avere più cifre. Come in 3.3, quindi, un gruppo si stampa solo quando si chiude, cioè quando arriva la lettera successiva o il terminatore. Lo stato è la lettera del gruppo aperto, <code>corr</code>, il numero <code>rip</code> costruito finora con le sue cifre e una variabile <code>aperta</code> che dice se un gruppo è già cominciato (all'inizio no: un gruppo vuoto, chiudendosi, stamperebbe una lettera che non c'è). Ogni cifra si aggiunge a destra del numero come in 1.5: <code>rip = rip * 10 + (c - '0')</code>. Ogni lettera chiude il gruppo precedente, stampandone la lettera rip volte (una volta se rip è rimasto 0, cioè se non c'erano cifre), e ne apre uno nuovo con rip a 0. Il terminatore lascia aperto l'ultimo gruppo, che si stampa dopo il ciclo; se non c'era alcuna lettera, aperta vale 0 e si stampa solo l'a capo. La lettura <code>scanf(" %c", …)</code> con lo spazio salta spazi e a capo, così una cifra dopo un a capo appartiene ancora al gruppo aperto.</p><figure class="code"><figcaption><span></span><span>ex/07_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
    <span class="k_">char</span> c, corr;
-   <span class="k_">int</span> cont;
+   <span class="k_">int</span> rip, aperta, i;
 
-   cont = <span class="n_">0</span>;                       <span class="c_">/* nessuna corsa aperta */</span>
+   aperta = <span class="n_">0</span>;                     <span class="c_">/* nessuna lettera in attesa di essere stampata */</span>
    corr = <span class="s_">&#x27; &#x27;</span>;
+   rip = <span class="n_">0</span>;                        <span class="c_">/* numero costruito con le cifre lette dopo corr */</span>
    <span class="l_">scanf</span>(<span class="s_">&quot; %c&quot;</span>, &amp;c);               <span class="c_">/* lo spazio salta spazi e a capo */</span>
-   <span class="k_">while</span> (c &gt;= <span class="s_">&#x27;a&#x27;</span> &amp;&amp; c &lt;= <span class="s_">&#x27;z&#x27;</span>)
+   <span class="k_">while</span> ((c &gt;= <span class="s_">&#x27;a&#x27;</span> &amp;&amp; c &lt;= <span class="s_">&#x27;z&#x27;</span>) || (c &gt;= <span class="s_">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="s_">&#x27;9&#x27;</span>))
    {
-      <span class="k_">if</span> (cont &gt; <span class="n_">0</span> &amp;&amp; c == corr)
-         cont++;
+      <span class="k_">if</span> (c &gt;= <span class="s_">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="s_">&#x27;9&#x27;</span>)
+         rip = rip * <span class="n_">10</span> + (c - <span class="s_">&#x27;0&#x27;</span>);   <span class="c_">/* come in 1.5: una cifra in piu&#x27; a destra */</span>
       <span class="k_">else</span>
       {
-         <span class="k_">if</span> (cont &gt; <span class="n_">0</span>)             <span class="c_">/* chiude la corsa precedente, se c&#x27;e&#x27; */</span>
+         <span class="k_">if</span> (aperta)               <span class="c_">/* chiude il gruppo precedente */</span>
          {
-            <span class="l_">printf</span>(<span class="s_">&quot;%c&quot;</span>, corr);
-            <span class="k_">if</span> (cont &gt; <span class="n_">1</span>)
-               <span class="l_">printf</span>(<span class="s_">&quot;%d&quot;</span>, cont);
+            <span class="k_">if</span> (rip == <span class="n_">0</span>)
+               rip = <span class="n_">1</span>;            <span class="c_">/* nessuna cifra: una sola volta */</span>
+            <span class="k_">for</span> (i = <span class="n_">0</span>; i &lt; rip; i++)
+               <span class="l_">printf</span>(<span class="s_">&quot;%c&quot;</span>, corr);
          }
          corr = c;
-         cont = <span class="n_">1</span>;
+         rip = <span class="n_">0</span>;
+         aperta = <span class="n_">1</span>;
       }
       <span class="l_">scanf</span>(<span class="s_">&quot; %c&quot;</span>, &amp;c);
    }
-   <span class="k_">if</span> (cont &gt; <span class="n_">0</span>)                   <span class="c_">/* l&#x27;ultima corsa non e&#x27; ancora stampata */</span>
+   <span class="k_">if</span> (aperta)                     <span class="c_">/* l&#x27;ultimo gruppo non e&#x27; ancora stampato */</span>
    {
-      <span class="l_">printf</span>(<span class="s_">&quot;%c&quot;</span>, corr);
-      <span class="k_">if</span> (cont &gt; <span class="n_">1</span>)
-         <span class="l_">printf</span>(<span class="s_">&quot;%d&quot;</span>, cont);
+      <span class="k_">if</span> (rip == <span class="n_">0</span>)
+         rip = <span class="n_">1</span>;
+      <span class="k_">for</span> (i = <span class="n_">0</span>; i &lt; rip; i++)
+         <span class="l_">printf</span>(<span class="s_">&quot;%c&quot;</span>, corr);
    }
    <span class="l_">printf</span>(<span class="s_">&quot;\n&quot;</span>);
    <span class="k_">return</span> <span class="n_">0</span>;
@@ -2859,6 +2898,7 @@ k = <span class="n_">0</span>;
 <div class="pq"><b>PERCHÉ NESSUN CONTROLLO SUGLI INDICI</b>La formula a + i·d dà un indirizzo per qualunque i, anche 10 in un array di 10 o −1. Controllare ogni accesso costerebbe un confronto in più ogni volta, e il C sceglie la velocità: l'indirizzo viene calcolato e usato, anche se cade su altre variabili.</div>
 <h2>Dichiarare e inizializzare</h2>
 <p><code>int V[DIM];</code> con DIM costante (un numero o una <code>#define</code>, mai una variabile letta). Inizializzazione solo nella dichiarazione: <code>int V[5] = {1, 2, 3, 4, 5};</code>; con meno valori i restanti valgono 0, quindi <code>{0}</code> azzera tutto. Se i dati utili sono meno di DIM si tiene a parte un intero con quanti sono.</p>
+<p>Una cella <code>V[i]</code> si usa come una variabile qualsiasi, anche in scanf: <code>scanf("%d", &amp;V[i]);</code> legge un intero e lo scrive nella cella i. La <code>&amp;</code> serve per la stessa ragione della lezione 2: scanf deve sapere <em>dove</em> scrivere, e <code>&amp;V[i]</code> è l'indirizzo di quella cella. Per riempire tutto l'array la lettura sta in un <code>for (i = 0; i &lt; DIM; i++)</code>.</p>
 <div class="trap"><b>Gli array non si assegnano e non si confrontano.</b> <code>A = B;</code> non compila; <code>A == B</code> compila ma confronta indirizzi (lezione 13). Copia e confronto si fanno elemento per elemento con un ciclo.</div>
 
 <h2>Scorrere: il massimo parziale</h2>
@@ -2873,6 +2913,7 @@ k = <span class="n_">0</span>;
 <span class="k_">if</span> (i &lt; <span class="m_">DIM</span>)  <span class="l_">printf</span>(<span class="s_">&quot;trovato in %d\n&quot;</span>, i);
 <span class="k_">else</span>          <span class="l_">printf</span>(<span class="s_">&quot;assente\n&quot;</span>);</code></pre></figure>
 <p>Il ciclo ha due uscite, "trovato" e "finito l'array", e dopo il ciclo il valore di <code>i</code> dice quale. L'ordine dentro la condizione è essenziale: quando <code>i</code> vale DIM, il cortocircuito impedisce di leggere <code>V[DIM]</code>, che non esiste.</p>
+<p>Quando ogni elemento va confrontato con tutti gli altri (per esempio per contare i valori ripetuti) servono due cicli <strong>annidati</strong>, uno dentro il corpo dell'altro, con due indici diversi, di solito i e j. Per ogni giro del ciclo esterno il ciclo interno viene eseguito tutto, da capo: con DIM elementi le coppie (i, j) esaminate sono DIM · DIM. Il ciclo interno deve avere un suo indice perché, se usasse i, ne cambierebbe il valore e il ciclo esterno perderebbe il segno.</p>
 
 <h2>Verifica</h2>
 <div class="quiz"><p class="qq">Dopo <code>int V[5] = {7};</code> quanto vale V[3]?</p><div class="opts">
@@ -3366,11 +3407,11 @@ k = <span class="n_">0</span>;
    <span class="l_">printf</span>(<span class="s_">&quot;\n&quot;</span>);
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure>
-<div class="note"><b>Nota sul materiale.</b> Negli appunti il commento dice "pari" ma la condizione è <code>A[i] % 2 == 1</code>, che copia i dispari.</div>
+<div class="note"><b>Attenzione alla condizione.</b> Un valore è pari quando il resto della divisione per 2 è 0: la condizione giusta è <code>A[i] % 2 == 0</code>, come nel codice qui sopra. Con <code>A[i] % 2 == 1</code>, che si trova per svista nel materiale del corso (tabella nella lezione 21), si copierebbero i dispari.</div>
 
 <h2>Fusione di due array ordinati</h2>
 <p>Stato: C contiene già, ordinati, i k elementi più piccoli; <code>iA</code> e <code>iB</code> indicano i primi non ancora usati. Il prossimo da inserire è il minore tra <code>A[iA]</code> e <code>B[iB]</code>; se uno dei due array è finito, si prende dall'altro.</p>
-<figure class="code"><figcaption><span>Esercizio 2.10</span><span>pre/p_fusione.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<figure class="code"><figcaption><span>Fusione di due array ordinati</span><span>pre/p_fusione.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#define NA 6</span>
 <span class="p_">#define NB 4</span>
 <span class="k_">int</span> main()
@@ -3405,7 +3446,10 @@ k = <span class="n_">0</span>;
 }</code></pre></figure>
 
 <h2>Inserire spostando: l'ordinamento per inserimento</h2>
-<p>Per inserire un valore in una parte ordinata si spostano a destra gli elementi maggiori, <strong>partendo dall'ultimo</strong>: partendo dal primo, ogni spostamento sovrascriverebbe il successivo. Ripetendo l'inserimento per ogni elemento si ordina l'array. Lo stesso spostamento tornerà con le liste sequenziali (lezione 15).</p>
+<p>Per inserire un valore in una parte ordinata si spostano a destra gli elementi maggiori, <strong>partendo dall'ultimo</strong>: partendo dal primo, ogni spostamento sovrascriverebbe il successivo. Ripetendo l'inserimento per ogni elemento si ordina l'array (ordinamento per inserimento). Lo stesso spostamento tornerà con le liste sequenziali (lezione 15).</p>
+<h2>Ordinare per selezione e per scambi adiacenti</h2>
+<p>Il frammento seguente mostra invece altri due ordinamenti, applicati a due copie dello stesso array. L'<strong>ordinamento per selezione</strong> mantiene questo stato: le prime i celle contengono già, in ordine, gli i elementi più piccoli. Il passo cerca la posizione <code>imin</code> del minimo tra <code>V[i]</code> e <code>V[N - 1]</code> e lo scambia con <code>V[i]</code>; ora lo stato vale per i + 1 celle. Ci si ferma a N − 1 perché l'ultimo elemento rimasto è per forza il più grande.</p>
+<p>Il <strong>bubble sort</strong> scorre le coppie adiacenti e scambia quelle fuori ordine. Dopo un passaggio il massimo della parte esaminata è arrivato in fondo, quindi il passaggio successivo può fermarsi una cella prima: è il motivo di <code>fine--</code>. Se un passaggio non scambia nulla, ogni coppia è in ordine e quindi lo è tutto l'array: la variabile <code>scambi</code> rimasta a 0 ferma il ciclo.</p>
 <figure class="code"><figcaption><span>Selection sort e bubble sort</span><span>pre/p_sort.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#define N 7</span>
 <span class="k_">int</span> main()
@@ -4407,7 +4451,7 @@ k = <span class="n_">0</span>;
 
 <div class="ex" data-id="10.3.2" data-g="3" data-usa="10.1.2,10.2.3" data-schemi=""><div class="et"><span>3.2</span>Parola anche non consecutiva</div>
 <p class="uses">Parte da: 1.2, 2.3</p>
-<p>(Esercizio 2.7 della raccolta.) Il programma legge un testo T e una parola P (due parole senza spazi, al massimo 99 caratteri ciascuna) e stampa quante volte i caratteri di P compaiono in T nello stesso ordine, anche separati da altri caratteri. T si scorre una volta sola da sinistra: ogni carattere di T può servire a una sola copia, e quando una copia di P è completa se ne comincia una nuova con i caratteri successivi. Per esempio, <code>treno</code> compare 3 volte in <code>tratreorenonpartiresenonintreno</code>; <code>ab</code> compare 0 volte in <code>ba</code>, perché l'ordine conta.</p>
+<p>Il programma legge un testo T e una parola P (due parole senza spazi, al massimo 99 caratteri ciascuna) e stampa quante volte i caratteri di P compaiono in T nello stesso ordine, anche separati da altri caratteri. T si scorre una volta sola da sinistra: ogni carattere di T può servire a una sola copia, e quando una copia di P è completa se ne comincia una nuova con i caratteri successivi. Per esempio, <code>treno</code> compare 3 volte in <code>tratreorenonpartiresenonintreno</code>; <code>ab</code> compare 0 volte in <code>ba</code>, perché l'ordine conta.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>tratreorenonpartiresenonintreno treno</code> → <code>3</code></div>
 <div><code>abab ab</code> → <code>2</code></div>
@@ -5010,7 +5054,7 @@ k = <span class="n_">0</span>;
 
 <div class="ex" data-id="11.3.3" data-g="3" data-usa="11.2.1,08.1.3" data-schemi=""><div class="et"><span>3.3</span>Massimi che avanzano</div>
 <p class="uses">Parte da: 2.1 e la posizione del massimo della lezione 8 (8.1.3)</p>
-<p>(Esercizio 3.1 della raccolta.) Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Per ogni riga si considera la posizione (colonna) del suo massimo, la prima in caso di parità. Il programma stampa 1 se, per ogni riga dopo la prima, questa posizione è strettamente più a destra di quella della riga precedente; altrimenti stampa 0. Per esempio, con le righe 5 1 0 2, 3 9 1 0, 0 2 8 8 le posizioni sono 0, 1, 2 e si stampa 1.</p>
+<p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Per ogni riga si considera la posizione (colonna) del suo massimo, la prima in caso di parità. Il programma stampa 1 se, per ogni riga dopo la prima, questa posizione è strettamente più a destra di quella della riga precedente; altrimenti stampa 0. Per esempio, con le righe 5 1 0 2, 3 9 1 0, 0 2 8 8 le posizioni sono 0, 1, 2 e si stampa 1.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 4↵5 1 0 2↵3 9 1 0↵0 2 8 8</code> → <code>1</code></div>
 <div><code>2 3↵1 5 2↵7 1 1</code> → <code>0</code></div>
@@ -5046,21 +5090,22 @@ k = <span class="n_">0</span>;
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="11.F.1" data-g="F" data-usa="11.2.3,11.3.1,11.3.2" data-schemi=""><div class="et"><span>F</span>Tema d'esame: un valore comune a tutte le colonne</div>
+<div class="ex final" data-id="11.F.1" data-g="F" data-usa="11.2.3,11.3.1,11.3.2" data-schemi=""><div class="et"><span>F</span>Una riga contenuta in un'altra</div>
 <p class="uses">Si costruisce con: 2.3, 3.1, 3.2</p>
-<p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Il programma deve stabilire se esiste un valore presente in <em>tutte</em> le colonne della matrice (in una riga qualsiasi di ciascuna colonna). Se esiste stampa <code>comune a tutte le colonne: v</code>, dove v è il primo valore che soddisfa la proprietà tra quelli della colonna 0, presi dall'alto in basso; altrimenti stampa <code>nessun valore comune</code>. Per esempio, con le righe 3 8 1 3 5, 2 3 3 9 1, 4 7 2 3 3 il valore 3 compare in ognuna delle cinque colonne e si stampa <code>comune a tutte le colonne: 3</code>.</p>
+<p>Il programma legge il numero di righe r e di colonne c (1 ≤ r, c ≤ 10), poi gli r·c interi della matrice, riga per riga. Una riga i è contenuta in una riga k diversa da i se ogni elemento della riga i compare almeno una volta nella riga k, in una colonna qualsiasi. Il programma cerca la prima coppia (i, k) con questa proprietà, provando i in ordine crescente e, per ogni i, k in ordine crescente; se la trova stampa <code>riga i contenuta nella riga k</code>, altrimenti <code>nessuna riga contenuta in un'altra</code>. Per esempio, con le righe 5 1 5, 1 2 3, 3 5 1 la riga 0 non è contenuta nella riga 1 (manca il 5) ma lo è nella riga 2, e si stampa <code>riga 0 contenuta nella riga 2</code>.</p>
 <div class="prova"><b>Prova con</b>
-<div><code>3 5↵3 8 1 3 5↵2 3 3 9 1↵4 7 2 3 3</code> → <code>comune a tutte le colonne: 3</code></div>
-<div><code>2 2↵1 2↵3 4</code> → <code>nessun valore comune</code></div>
-<div><code>3 1↵4↵5↵6</code> → <code>comune a tutte le colonne: 4</code></div>
+<div><code>3 3↵5 1 5↵1 2 3↵3 5 1</code> → <code>riga 0 contenuta nella riga 2</code></div>
+<div><code>2 2↵1 2↵3 4</code> → <code>nessuna riga contenuta in un'altra</code></div>
+<div><code>1 3↵1 2 3</code> → <code>nessuna riga contenuta in un'altra</code></div>
+<div><code>2 3↵7 8 9↵9 9 7</code> → <code>riga 1 contenuta nella riga 0</code></div>
 </div>
-<details><summary>Suggerimento</summary><p>Un valore comune a tutte le colonne sta in particolare nella colonna 0: i candidati sono quindi gli elementi della colonna 0. Per ciascuno, la domanda è quella di 3.1, con le colonne al posto delle righe.</p></details>
-<details><summary>Soluzione</summary><p>La proprietà ha la forma "esiste un valore tale che per ogni colonna esiste una riga che lo contiene", e si scompone in tre cicli annidati, ciascuno con una variabile che lo ferma appena la risposta è nota. Il ciclo più esterno prova i candidati <code>M[i][0]</code> della colonna 0 e si ferma al primo buono (<code>trovato</code>). Per un candidato, la verifica è quella di 3.1 trasposta: per ogni colonna j da 1 in poi (la colonna 0 lo contiene per costruzione) si cerca il candidato scorrendo le righe, come la ricerca di 2.3 lungo una colonna invece che lungo una riga, e ci si ferma alla prima colonna che non lo contiene (<code>inTutte</code>). Il ciclo più interno è la ricerca vera e propria, fermata da <code>presente</code>, con lo stesso stile di 3.2. Con una sola colonna il ciclo su j non esegue nessun giro e il primo candidato è subito valido.</p><figure class="code"><figcaption><span></span><span>ex/11_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Suggerimento</summary><p>Fissate due righe i e k, la domanda "ogni elemento della riga i sta nella riga k?" è quella di 3.1, con gli elementi della riga i al posto di x e la sola riga k al posto di tutte le righe.</p></details>
+<details><summary>Soluzione</summary><p>La proprietà ha la forma "esistono due righe i e k tali che per ogni elemento della riga i esiste una colonna della riga k che lo contiene". Ogni quantificatore diventa un ciclo con una variabile che lo ferma appena la risposta è nota, come in 3.2. I due cicli esterni provano le coppie (i, k) nell'ordine richiesto, saltando k = i, e si fermano alla prima buona (<code>trovato</code>). Per una coppia, la verifica è quella di 3.1: per ogni colonna j si cerca <code>M[i][j]</code> nella riga k, e ci si ferma al primo elemento che manca (<code>tutti</code>). Il ciclo più interno è la ricerca lungo una riga di 2.3, fermata da <code>presente</code>. Poiché il ciclo for incrementa i e k anche dopo che <code>trovato</code> è diventato 1, la coppia trovata si salva in ri e rk e si stampa dopo i cicli. Con una sola riga non esiste alcun k diverso da i, e la risposta è subito negativa.</p><figure class="code"><figcaption><span></span><span>ex/11_F_1.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#define MAX 10</span>
 <span class="k_">int</span> main()
 {
    <span class="k_">int</span> M[<span class="m_">MAX</span>][<span class="m_">MAX</span>];
-   <span class="k_">int</span> r, c, i, j, k, presente, inTutte, trovato;
+   <span class="k_">int</span> r, c, i, k, j, h, presente, tutti, trovato, ri, rk;
 
    <span class="l_">scanf</span>(<span class="s_">&quot;%d%d&quot;</span>, &amp;r, &amp;c);
    <span class="k_">for</span> (i = <span class="n_">0</span>; i &lt; r; i++)
@@ -5068,26 +5113,33 @@ k = <span class="n_">0</span>;
          <span class="l_">scanf</span>(<span class="s_">&quot;%d&quot;</span>, &amp;M[i][j]);
 
    trovato = <span class="n_">0</span>;
-   <span class="k_">for</span> (i = <span class="n_">0</span>; i &lt; r &amp;&amp; !trovato; i++)          <span class="c_">/* candidato M[i][0] */</span>
-   {
-      inTutte = <span class="n_">1</span>;
-      <span class="k_">for</span> (j = <span class="n_">1</span>; j &lt; c &amp;&amp; inTutte; j++)        <span class="c_">/* per ogni altra colonna j... */</span>
-      {
-         presente = <span class="n_">0</span>;
-         <span class="k_">for</span> (k = <span class="n_">0</span>; k &lt; r &amp;&amp; !presente; k++)   <span class="c_">/* ...esiste una riga k che lo contiene? */</span>
-            <span class="k_">if</span> (M[k][j] == M[i][<span class="n_">0</span>])
-               presente = <span class="n_">1</span>;
-         <span class="k_">if</span> (!presente)
-            inTutte = <span class="n_">0</span>;
-      }
-      <span class="k_">if</span> (inTutte)
-      {
-         trovato = <span class="n_">1</span>;
-         <span class="l_">printf</span>(<span class="s_">&quot;comune a tutte le colonne: %d\n&quot;</span>, M[i][<span class="n_">0</span>]);
-      }
-   }
-   <span class="k_">if</span> (!trovato)
-      <span class="l_">printf</span>(<span class="s_">&quot;nessun valore comune\n&quot;</span>);
+   ri = <span class="n_">0</span>;
+   rk = <span class="n_">0</span>;
+   <span class="k_">for</span> (i = <span class="n_">0</span>; i &lt; r &amp;&amp; !trovato; i++)             <span class="c_">/* riga candidata i... */</span>
+      <span class="k_">for</span> (k = <span class="n_">0</span>; k &lt; r &amp;&amp; !trovato; k++)          <span class="c_">/* ...contenuta nella riga k? */</span>
+         <span class="k_">if</span> (k != i)
+         {
+            tutti = <span class="n_">1</span>;
+            <span class="k_">for</span> (j = <span class="n_">0</span>; j &lt; c &amp;&amp; tutti; j++)       <span class="c_">/* per ogni elemento M[i][j]... */</span>
+            {
+               presente = <span class="n_">0</span>;
+               <span class="k_">for</span> (h = <span class="n_">0</span>; h &lt; c &amp;&amp; !presente; h++)   <span class="c_">/* ...esiste nella riga k? */</span>
+                  <span class="k_">if</span> (M[k][h] == M[i][j])
+                     presente = <span class="n_">1</span>;
+               <span class="k_">if</span> (!presente)
+                  tutti = <span class="n_">0</span>;
+            }
+            <span class="k_">if</span> (tutti)
+            {
+               trovato = <span class="n_">1</span>;
+               ri = i;
+               rk = k;
+            }
+         }
+   <span class="k_">if</span> (trovato)
+      <span class="l_">printf</span>(<span class="s_">&quot;riga %d contenuta nella riga %d\n&quot;</span>, ri, rk);
+   <span class="k_">else</span>
+      <span class="l_">printf</span>(<span class="s_">&quot;nessuna riga contenuta in un&#x27;altra\n&quot;</span>);
    <span class="k_">return</span> <span class="n_">0</span>;
 }</code></pre></figure></details>
 </div>
@@ -6399,7 +6451,6 @@ k = <span class="n_">0</span>;
    <span class="c_">/* if (s1 == s2) ...    ERRORE: le struct non si confrontano con == */</span>
    <span class="l_">printf</span>(<span class="s_">&quot;%s %d/%d/%d %.1f %d\n&quot;</span>, s2.nome, s2.nascita.giorno,
           s2.nascita.mese, s2.nascita.anno, s2.media, trovato);
-   <span class="l_">printf</span>(<span class="s_">&quot;%d %d\n&quot;</span>, (<span class="k_">int</span>) <span class="k_">sizeof</span>(Data), (<span class="k_">int</span>) <span class="k_">sizeof</span>(<span class="k_">char</span>));
 }</code></pre></figure>
 
 <h2>Struct e puntatori: la freccia <code>-&gt;</code></h2>
@@ -7027,7 +7078,7 @@ TipoElenco Comprimi(TipoElenco Orig)
 }</code></pre></figure>
 
 <h2>Fibonacci: dove la ricorsione ingenua perde</h2>
-<p>fib(n) = fib(n−1) + fib(n−2) ricalcola gli stessi valori moltissime volte: il numero di chiamate cresce esponenzialmente. Le slide propongono la <strong>memorizzazione</strong>: un array conserva i valori già calcolati.</p>
+<p>fib(n) = fib(n−1) + fib(n−2) ricalcola gli stessi valori moltissime volte: il numero di chiamate cresce esponenzialmente. Il rimedio è la <strong>memorizzazione</strong>: un array conserva i valori già calcolati.</p>
 <figure class="code"><figcaption><span>Fibonacci ingenuo e con memoria</span><span>c07_ricorsione.c</span></figcaption><pre><code><span class="c_">/* Fibonacci: la versione ingenua ricalcola gli stessi valori
    un numero esponenziale di volte; con la memorizzazione ogni valore
    si calcola una volta sola. */</span>
@@ -7361,7 +7412,7 @@ TipoElenco Comprimi(TipoElenco Orig)
 <tr><td>2. Se la chiamata ridotta funziona, come completo?</td><td>lei stampa 2, 0, 1; io devo stampare 9 = 2019 % 10</td></tr>
 <tr><td>3. Prima o dopo la chiamata?</td><td>dopo: le cifre più significative vanno stampate prima</td></tr>
 <tr><td>4. Caso base?</td><td>una cifra sola (N &lt; base): stampala</td></tr></table>
-<figure class="code"><figcaption><span>Esercizio 5.4</span><span>c07_ricorsione.c</span></figcaption><pre><code><span class="c_">/* 5.4 Stampa delle cifre di N in base b, dalla piu&#x27; significativa */</span>
+<figure class="code"><figcaption><span>Le cifre di N in base b, dalla più significativa</span><span>c07_ricorsione.c</span></figcaption><pre><code><span class="c_">/* 5.4 Stampa delle cifre di N in base b, dalla piu&#x27; significativa */</span>
 <span class="k_">void</span> StampaCifreRic(<span class="k_">int</span> N, <span class="k_">int</span> base)
 {
    <span class="k_">if</span> (N &lt; base)
@@ -7390,8 +7441,8 @@ TipoElenco Comprimi(TipoElenco Orig)
 }</code></pre></figure>
 
 <h2>Quando la parte residua non basta: il parametro in più</h2>
-<p>Esercizio 5.8: la stringa contiene almeno N minuscole consecutive? Se una chiamata riceve solo "mo" di "erAvamo", non sa che prima c'erano già "va". Serve un parametro <code>k</code>: quante minuscole consecutive terminano subito prima della parte ricevuta (0 alla chiamata esterna). I casi base sono due e <strong>l'ordine conta</strong>: prima "k ≥ N → 1" (la sequenza può completarsi sull'ultimo carattere), poi "stringa finita → 0".</p>
-<figure class="code"><figcaption><span>Esercizio 5.8</span><span>c07_ricorsione.c</span></figcaption><pre><code><span class="c_">/* 5.8 Almeno NC caratteri minuscoli consecutivi.
+<p>Problema: la stringa contiene almeno N minuscole consecutive? Se una chiamata riceve solo "mo" di "erAvamo", non sa che prima c'erano già "va". Serve un parametro <code>k</code>: quante minuscole consecutive terminano subito prima della parte ricevuta (0 alla chiamata esterna). I casi base sono due e <strong>l'ordine conta</strong>: prima "k ≥ N → 1" (la sequenza può completarsi sull'ultimo carattere), poi "stringa finita → 0".</p>
+<figure class="code"><figcaption><span>Almeno N minuscole consecutive</span><span>c07_ricorsione.c</span></figcaption><pre><code><span class="c_">/* 5.8 Almeno NC caratteri minuscoli consecutivi.
    k = lunghezza della sequenza attiva di minuscole che termina
    subito prima di S (alla chiamata esterna vale 0). */</span>
 <span class="p_">#define NC 4</span>
@@ -7406,7 +7457,7 @@ TipoElenco Comprimi(TipoElenco Orig)
    <span class="k_">return</span> AlmenoN(S + <span class="n_">1</span>, <span class="n_">0</span>);              <span class="c_">/* si interrompe: riparte da 0 */</span>
 }</code></pre></figure>
 
-<div class="note"><b>Note sul materiale.</b> Nelle slide della lezione 10: il codice riassuntivo di <code>AlmenoNconsecutivi</code> non ha i casi base; nella variante per i negativi c'è <code>if(A &lt; 0)</code> invece di <code>if(*A &lt; 0)</code>; in <code>InvertiCond</code> manca <code>m = InvertiCond();</code>; in <code>MaxLocRic</code> manca <code>successivo = *(S+1);</code>. Le versioni qui sotto sono corrette e verificate.</div>
+<div class="note"><b>Note sul materiale.</b> Nel materiale del corso (tabella nella lezione 21): il codice riassuntivo di <code>AlmenoNconsecutivi</code> non ha i casi base; nella variante per i negativi c'è <code>if(A &lt; 0)</code> invece di <code>if(*A &lt; 0)</code>; in <code>InvertiCond</code> manca <code>m = InvertiCond();</code>; in <code>MaxLocRic</code> manca <code>successivo = *(S+1);</code>. Le versioni qui sotto sono corrette e verificate.</div>
 
 <h2>Verifica</h2>
 <div class="quiz"><p class="qq">In <code>Inverti</code>, che cosa succede scambiando l'ordine in "leggi, stampa, chiama"?</p><div class="opts">
@@ -7589,7 +7640,7 @@ TipoElenco Comprimi(TipoElenco Orig)
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>
-<div class="ex" data-id="17.3.1" data-g="3" data-usa="17.1.1,17.2.4" data-schemi=""><div class="et"><span>3.1</span>Coppie di cifre uguali (esercizio 5.5)</div>
+<div class="ex" data-id="17.3.1" data-g="3" data-usa="17.1.1,17.2.4" data-schemi=""><div class="et"><span>3.1</span>Coppie di cifre uguali</div>
 <p class="uses">Parte da: 1.1, 2.4</p>
 <p>Scrivi la funzione ricorsiva <code>int Coppie(int n, int b)</code>, che con n ≥ 0 e 2 ≤ b ≤ 10 restituisce il numero di coppie di cifre adiacenti uguali nella scrittura di n in base b, contando anche le coppie sovrapposte. Il main legge n e b e stampa il risultato. Esempio: 7732201 in base 10 ha le coppie 77 e 22, e si stampa <code>2</code>; 8883 ha due coppie 88 sovrapposte.</p>
 <div class="prova"><b>Prova con</b>
@@ -7653,7 +7704,7 @@ TipoElenco Comprimi(TipoElenco Orig)
 </div>
 
 <h3 class="step">Problema finale</h3>
-<div class="ex final" data-id="17.F.1" data-g="F" data-usa="17.2.1,17.3.2" data-schemi=""><div class="et"><span>F1</span>InvertiCond (esercizio 5.6)</div>
+<div class="ex final" data-id="17.F.1" data-g="F" data-usa="17.2.1,17.3.2" data-schemi=""><div class="et"><span>F1</span>InvertiCond</div>
 <p class="uses">Si costruisce con: 2.1, 3.2</p>
 <p>Si legge da tastiera una sequenza di interi non negativi terminata da un numero negativo, che non fa parte della sequenza. Scrivi la funzione ricorsiva <code>int InvertiCond(void)</code> che, senza usare array né altre strutture dati, stampa in ordine inverso rispetto alla lettura, uno per riga, i soli valori <strong>strettamente maggiori</strong> del valore letto subito prima di loro. Il primo valore non ha un precedente e non si stampa mai. La funzione restituisce il valore che essa stessa ha letto. Il main chiama solo <code>InvertiCond()</code>. Esempio: con <code>3 2 5 4 1 7 3 6 -2</code> i valori maggiori del precedente sono 5 (dopo 2), 7 (dopo 1) e 6 (dopo 3), e si stampano le righe 6, 7, 5.</p>
 <div class="prova"><b>Prova con</b>
@@ -7678,7 +7729,7 @@ TipoElenco Comprimi(TipoElenco Orig)
 }</code></pre></figure></details>
 </div>
 
-<div class="ex final" data-id="17.F.2" data-g="F" data-usa="17.1.2,17.1.5,17.3.3" data-schemi=""><div class="et"><span>F2</span>Almeno N minuscole consecutive (esercizio 5.8)</div>
+<div class="ex final" data-id="17.F.2" data-g="F" data-usa="17.1.2,17.1.5,17.3.3" data-schemi=""><div class="et"><span>F2</span>Almeno N minuscole consecutive</div>
 <p class="uses">Si costruisce con: 1.2, 1.5, 3.3</p>
 <p>Scrivi la funzione ricorsiva <code>int AlmenoN(char S[], int N, int k)</code> che restituisce 1 se la stringa S contiene almeno N (N ≥ 1) lettere minuscole consecutive, e 0 altrimenti. La funzione scorre la stringa con la riduzione <code>S + 1</code>; il parametro k indica quante minuscole consecutive terminano subito prima di S[0] nella stringa completa, e alla chiamata del main vale 0. Il main legge N e poi una parola di al più 100 caratteri, senza spazi, e stampa <code>si</code> oppure <code>no</code>. Esempio: con N = 4, la parola <code>erAvamobCDf</code> contiene "vamob", che ha 5 minuscole consecutive, e si stampa <code>si</code>; la parola <code>erAvam</code> ha al più 3 minuscole consecutive e si stampa <code>no</code>.</p>
 <div class="prova"><b>Prova con</b>
@@ -7710,6 +7761,9 @@ TipoElenco Comprimi(TipoElenco Orig)
 <h2>Pila e heap</h2>
 <div class="pq"><b>PERCHÉ SERVE UNO HEAP</b>La pila funziona perché i record nascono e muoiono in ordine rigoroso: l'ultimo creato è il primo distrutto. Ma certi dati devono vivere più a lungo della funzione che li crea (il nodo aggiunto a una lista deve esistere anche dopo il ritorno da <code>InsInTesta</code>). Per loro serve una zona separata, dove creazione e distruzione avvengono quando lo decide il programmatore.</div>
 <p>Le variabili locali vivono nella pila (stack) e spariscono con la loro funzione. <code>p = malloc(sizeof(Tipo));</code> riserva nello heap lo spazio per un dato di quel tipo e ne restituisce l'indirizzo, oppure <code>NULL</code> se la memoria è finita (va controllato). <code>free(p);</code> lo restituisce. Nella memoria qui sotto i blocchi dello heap sono N1, N2…</p>
+<p><code>malloc</code>, <code>free</code> e la costante <code>NULL</code> sono dichiarate in <code>stdlib.h</code> (standard library): un programma che le usa comincia con <code>#include &lt;stdlib.h&gt;</code> accanto a <code>#include &lt;stdio.h&gt;</code>, per la stessa ragione vista nella lezione 2 per printf.</p>
+<p>Lo stesso meccanismo crea un array la cui dimensione si conosce solo durante l'esecuzione. <code>V = malloc(n * sizeof(int));</code>, con <code>V</code> dichiarato <code>int *V;</code>, riserva n celle intere consecutive e ne restituisce l'indirizzo della prima. Da quel momento si scrive <code>V[i]</code> esattamente come per un array dichiarato, con i da 0 a n − 1, e alla fine si libera tutto con un solo <code>free(V);</code>.</p>
+<div class="pq"><b>PERCHÉ V[i] FUNZIONA ANCHE SU UN BLOCCO DELLO HEAP</b>Nella lezione 13 si è visto che <code>V[i]</code> significa <code>*(V + i)</code>: l'indirizzo di partenza più i celle. Per calcolarlo servono solo l'indirizzo della prima cella e il tipo degli elementi, e un puntatore <code>int *</code> che punta a n interi consecutivi li fornisce entrambi. Il calcolo non sa, e non ha bisogno di sapere, se quelle celle stanno nella pila o nello heap; per questo nessuno controlla che i sia minore di n, e superarlo è un errore come negli array normali.</div>
 </div>
 <div class="trace" data-t="t17_malloc" data-title="Due puntatori, un blocco"><script type="application/json">{"7":"malloc crea un blocco senza nome nello heap: lo si raggiunge solo tramite p.","9":"q = p copia l'indirizzo: ora due puntatori indicano lo STESSO blocco.","10":"Modificare attraverso q cambia anche ciò che si legge con p.","12":"Il blocco viene liberato…","13":"…p torna sicuro (NULL), ma q punta ancora a memoria liberata: riferimento fluttuante."}</script></div>
 <div class="read">
@@ -7718,7 +7772,7 @@ TipoElenco Comprimi(TipoElenco Orig)
 <tr><td>Che cos'è</td><td>memoria allocata che nessun puntatore raggiunge più</td><td>puntatore a memoria già liberata</td></tr>
 <tr><td>Come nasce</td><td><code>p = malloc(…); p = q;</code> senza liberare prima</td><td><code>q = p; free(p);</code> e poi si usa q</td></tr>
 <tr><td>Conseguenza</td><td>spreco; nei programmi lunghi la memoria finisce</td><td>errore: si legge o scrive memoria che può essere di altri</td></tr></table>
-<p>Abitudine consigliata dalle slide: <code>free(p); p = NULL;</code>, e non tenere altri puntatori al blocco liberato.</p>
+<p>Un'abitudine prudente: <code>free(p); p = NULL;</code>, e non tenere altri puntatori al blocco liberato.</p>
 
 <h2>Verifica</h2>
 <div class="quiz"><p class="qq">Una funzione esegue <code>int *p = malloc(sizeof(int)); *p = 5; return p;</code>. Il chiamante può usare il valore?</p><div class="opts">
@@ -9230,6 +9284,7 @@ Carla 1003 29.25</pre></figure>
 <text x="350" y="116" fill="#a2aabb" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">S = sizeof(Studente); il record k occupa i byte da k·S a (k+1)·S − 1</text>
 </svg></div>
 <p><code>fseek(f, spostamento, origine)</code> porta l'indicatore a <code>spostamento</code> byte dall'origine, che può essere <code>SEEK_SET</code> (l'inizio del file), <code>SEEK_CUR</code> (la posizione attuale) o <code>SEEK_END</code> (la fine). <code>ftell(f)</code> restituisce la posizione attuale, in byte dall'inizio, come <code>long</code>. <code>rewind(f)</code> riporta all'inizio. Combinandole si conta anche quanti record contiene un file: ci si porta alla fine e si divide la posizione per la dimensione di un record.</p>
+<p>Un <code>long</code> è un intero che può contenere valori più grandi di un <code>int</code>, utile per posizioni in file molto lunghi. In printf e scanf il suo formato è <code>%ld</code> (la l sta per long): usare <code>%d</code> per un long fa leggere alla printf un numero di byte sbagliato, con lo stesso effetto visto nella lezione 2 per i float.</p>
 <figure class="code"><figcaption><span>Contare i record e leggere direttamente il record k</span><span>ex/20_seek.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 
 <span class="k_">typedef</span> <span class="k_">struct</span> {
@@ -9318,7 +9373,7 @@ s.media = <span class="n_">30.0f</span>;
 <text x="450" y="184" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">"42" è una stringa di due</text>
 <text x="450" y="200" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">caratteri, non il numero 42</text>
 </svg></div>
-<p>Ogni argomento è una stringa, anche se è fatto di cifre. Per ottenere un numero bisogna convertirlo; lo fa <code>sscanf(argv[2], "%d", &amp;n)</code>, che funziona come scanf ma legge da una stringa invece che dalla tastiera. Il primo programma da provare non fa altro che stampare ciò che riceve:</p>
+<p>Ogni argomento è una stringa, anche se è fatto di cifre. Per ottenere un numero bisogna convertirlo; lo fa <code>sscanf(argv[2], "%d", &amp;n)</code>, che funziona come scanf ma legge da una stringa invece che dalla tastiera. Il primo programma da provare non fa altro che stampare ciò che riceve, ciascun argomento tra virgolette per vederne esattamente l'inizio e la fine. Dentro una stringa le virgolette non si possono scrivere direttamente, perché chiuderebbero la stringa: si scrivono <code>\"</code>, così come l'a capo si scrive <code>\n</code>.</p>
 <figure class="code"><figcaption><span>Stampare i propri argomenti</span><span>ex/20_args.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 
 <span class="k_">int</span> main(<span class="k_">int</span> argc, <span class="k_">char</span> *argv[])
@@ -10061,7 +10116,7 @@ impossibile aprire manca.txt</pre></figure>
 <div class="key"><b>IDEA CHIAVE</b>Allo scritto non c'è il compilatore. Un programma è giusto perché il ragionamento è giusto: stato, passaggio, inizio, fine. E perché lo hai eseguito a mano sui casi limite.</div>
 
 <h2>Simulazione</h2>
-<p>Cinque esercizi, carta e penna, soluzioni chiuse fino alla fine. Ognuno rimanda alla lezione in cui trovi la soluzione.</p>
+<p>Cinque esercizi, carta e penna, soluzioni chiuse fino alla fine. Ognuno rimanda alla lezione in cui trovi la soluzione. Fonte: testi d'esame del corso di Fondamenti di Informatica, Politecnico di Milano.</p>
 <table><tr><th>#</th><th>Esercizio</th><th>Lezione</th></tr>
 <tr><td>1</td><td>Che cosa stampa: l'array di puntatori <code>parr</code></td><td><span class="chip" data-go="puntatori">13</span></td></tr>
 <tr><td>2</td><td>La più lunga sequenza comune a due testi</td><td><span class="chip" data-go="stringhe">10</span></td></tr>
@@ -10085,15 +10140,16 @@ impossibile aprire manca.txt</pre></figure>
 <tr><td>Esecuzione a mano: caso normale, caso vuoto, elemento critico in prima e ultima posizione</td><td>quasi tutto il resto</td></tr></table>
 
 <h2>Sviste nel materiale del corso</h2>
-<table><tr><th>Dove</th><th>C'è scritto</th><th>Corretto</th></tr>
-<tr><td>ALGORITMI.txt, logaritmo</td><td><code>R &lt;-- R / N</code></td><td><code>R / B</code></td></tr>
-<tr><td>ALGORITMI.txt, primo e secondo</td><td>il secondo dato è elaborato due volte, manca la stampa</td><td>versione dell'esercizio 1.03 (lezione 6)</td></tr>
+<p>La colonna "Dove" usa i nomi dei file e la numerazione di lezioni ed esercizi <strong>del corso</strong>, non quella di questo sito; l'ultima colonna rimanda invece alle lezioni di questo sito.</p>
+<table><tr><th>Dove (numerazione del corso)</th><th>C'è scritto</th><th>Corretto (lezioni di questo sito)</th></tr>
+<tr><td>ALGORITMI.txt, logaritmo</td><td><code>R &lt;-- R / N</code></td><td><code>R / B</code> (lezione 7)</td></tr>
+<tr><td>ALGORITMI.txt, primo e secondo</td><td>il secondo dato è elaborato due volte, manca la stampa</td><td>il primo e secondo massimo della lezione 6</td></tr>
 <tr><td>ALGORITMI.txt, massimi locali</td><td><code>printf("\n %d" 0)</code></td><td><code>printf("\n %d", 0)</code></td></tr>
-<tr><td>ALGORITMI.txt, copia dei pari</td><td><code>A[i] % 2 == 1</code></td><td><code>A[i] % 2 == 0</code></td></tr>
+<tr><td>ALGORITMI.txt, copia dei pari</td><td><code>A[i] % 2 == 1</code></td><td><code>A[i] % 2 == 0</code> (lezione 9)</td></tr>
 <tr><td>ALGORITMI.txt, palindrome</td><td><code>printf("… %s …")</code> senza argomento; <code>inizio</code> non dichiarata</td><td>aggiungere <code>Parola</code>; dichiarare <code>int inizio;</code></td></tr>
-<tr><td>Esercizio 1.08</td><td><code>while(n &gt; 0)</code></td><td><code>while(p &gt; 0)</code></td></tr>
+<tr><td>Esercizio 1.08</td><td><code>while(n &gt; 0)</code></td><td><code>while(p &gt; 0)</code> (lezione 7, esercizio 7.3.1)</td></tr>
 <tr><td>Lezione 3</td><td><code>int main{</code>, virgolette «…»</td><td><code>int main()</code>, virgolette dritte</td></tr>
-<tr><td>Lezione 4, massimi locali</td><td>manca il corpo del ciclo degli elementi intermedi</td><td>lezione 9</td></tr>
+<tr><td>Lezione 4, massimi locali</td><td>manca il corpo del ciclo degli elementi intermedi</td><td>lezione 6</td></tr>
 <tr><td>Lezione 10, ricorsione</td><td>AlmenoN senza casi base, <code>if(A &lt; 0)</code>; InvertiCond senza chiamata; MaxLocRic senza <code>successivo</code></td><td>lezione 17</td></tr>
 <tr><td>Dispensa scanf</td><td><code>%s</code> si ferma a <code>'\n'</code></td><td>si ferma al primo spazio bianco qualunque</td></tr></table>
 

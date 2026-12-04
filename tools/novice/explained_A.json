@@ -29,6 +29,31 @@
    "f": "lib:printf",
    "strength": "partial",
    "quote": "schermoprintf scrive qui"
+  },
+  {
+   "f": "pp:#include",
+   "strength": "partial",
+   "quote": "`#include <stdio.h>` rende disponibili le istruzioni di ingresso e uscita"
+  },
+  {
+   "f": "hdr:stdio.h",
+   "strength": "partial",
+   "quote": "`#include <stdio.h>` rende disponibili le istruzioni di ingresso e uscita"
+  },
+  {
+   "f": "fmt:%d",
+   "strength": "partial",
+   "quote": "al posto di ogni `%d` il valore di una variabile e al posto di `\\n` un a capo"
+  },
+  {
+   "f": "esc:\\n",
+   "strength": "partial",
+   "quote": "al posto di ogni `%d` il valore di una variabile e al posto di `\\n` un a capo"
+  },
+  {
+   "f": "kw:return",
+   "strength": "partial",
+   "quote": "`return 0;` chiude il programma"
   }
  ],
  "02_programma": [
@@ -111,6 +136,31 @@
    "f": "esc:\\n",
    "strength": "partial",
    "quote": "Che cosa c'è in c?\n`'x'`l'a capo `'\\n'``'4'`"
+  },
+  {
+   "f": "pp:#include",
+   "strength": "full",
+   "quote": "La prima riga, `#include <stdio.h>`, chiede al preprocessore di copiare nel programma il file `stdio.h` (standard input/output)"
+  },
+  {
+   "f": "hdr:stdio.h",
+   "strength": "full",
+   "quote": "La prima riga, `#include <stdio.h>`, chiede al preprocessore di copiare nel programma il file `stdio.h` (standard input/output)"
+  },
+  {
+   "f": "kw:return",
+   "strength": "full",
+   "quote": "L'ultima istruzione, `return 0;`, termina main e comunica al sistema operativo che il programma è finito senza errori."
+  },
+  {
+   "f": "op:%",
+   "strength": "full",
+   "quote": "c'è l'operatore `%`, il resto della divisione intera: `17 % 5` vale 2"
+  },
+  {
+   "f": "lit:char",
+   "strength": "full",
+   "quote": "Un carattere scritto tra apici singoli, come `'a'` o `'7'`, è un valore di tipo carattere"
   }
  ],
  "03_bit": [
@@ -257,6 +307,11 @@
    "f": "op:=",
    "strength": "partial",
    "quote": "`if (x = 0)` assegna 0 a x e vale 0, quindi è sempre falso: il confronto è `==`."
+  },
+  {
+   "f": "kw:default",
+   "strength": "full",
+   "quote": "Il ramo `default:` si esegue quando il valore non coincide con nessun `case`"
   }
  ],
  "05_cicli": [
@@ -284,6 +339,21 @@
    "f": "op:++",
    "strength": "partial",
    "quote": "nel `for (i = 0; i < n; i++)` è la distanza n − i, che cala di 1 a ogni giro"
+  },
+  {
+   "f": "op:++",
+   "strength": "full",
+   "quote": "`i++` aumenta i di 1 e `i--` la diminuisce di 1"
+  },
+  {
+   "f": "op:--",
+   "strength": "full",
+   "quote": "`i++` aumenta i di 1 e `i--` la diminuisce di 1"
+  },
+  {
+   "f": "op:-=",
+   "strength": "full",
+   "quote": "`i -= 3`, che equivale a `i = i - 3`"
   }
  ]
 }
