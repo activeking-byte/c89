@@ -6,11 +6,13 @@ cd "$(dirname "$0")" || exit 1
 CC="gcc -std=c89 -pedantic -Wall -Wextra -Werror"
 TMP=$(mktemp -d)
 ok=1
+: > "$TMP/fatti"
 compila() {
    if ! $CC -o "$TMP/$1" "$1.c"; then echo "ERRORE di compilazione: $1.c"; ok=0; return 1; fi
 }
 prova() {   # prova FILE INPUT ATTESO  (nelle stringhe \n separa le righe)
    local out exp
+   printf '%s\t%s\t%s\n' "$1" "${2//$'\n'/\\n}" "${3//$'\n'/\\n}" >> "$TMP/fatti"
    [ -x "$TMP/$1" ] || return
    out=$(printf '%b' "$2" | "$TMP/$1")
    exp=$(printf '%b' "$3")
@@ -142,5 +144,7 @@ compila 13_R_3 && {
    nellhtml '<div><code>5 0</code> → <code>servono almeno due numeri</code></div>'
 }
 
+# Ogni caso "Prova con" dell'HTML deve comparire tra quelli provati qui sopra.
+python3 -I "$ROOT/code/ex/copertura_html.py" "$HTML" "$TMP/fatti" || ok=0
 rm -rf "$TMP"
 if [ $ok -eq 1 ]; then echo "TUTTI I TEST PASSATI"; else echo "CI SONO TEST FALLITI"; exit 1; fi

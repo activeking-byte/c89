@@ -7,6 +7,7 @@ SRC=$(cd "$(dirname "$0")" && pwd)
 BIN=$(mktemp -d)
 trap 'rm -rf "$BIN"' EXIT
 FALLITI=0
+: > "$BIN/fatti"
 
 for f in "$SRC"/20_*.c; do
    n=$(basename "$f" .c)
@@ -26,11 +27,13 @@ put() { printf '%b' "$2" > "$1"; }                  # put file contenuto
 # esegui prog input [argomenti...]: lancia il programma copiato come ./nome
 esegui() {
    local p=$1 in=$2; shift 2
+   ULTIMO="$p"; ULTIMO_IN="$in"; ULTIMO_ARGS="$*"
    cp "$BIN/$p" "./$p"
    printf '%b' "$in" | "./$p" "$@" > out.txt 2>&1
 }
 # atteso testo: confronta lo stdout dell'ultima esecuzione
 atteso() {
+   printf '%s\t%s\t%s\t%s\n' "$ULTIMO" "$ULTIMO_IN" "$ULTIMO_ARGS" "$1" >> "$BIN/fatti"
    printf '%b' "$1" > exp.txt
    if ! diff exp.txt out.txt > /dev/null; then
       echo "FALLITO [$CASO] output"; echo "--- atteso"; cat exp.txt; echo "--- ottenuto"; cat out.txt
@@ -138,9 +141,9 @@ nuovo "2.1 c"; put numeri.txt '-4\n0\n';   esegui 20_2_1 ''; atteso 'copiati 2 s
 
 nuovo "2.2"; put testo.txt 'banana\nananas\n'
 cp "$BIN/20_2_2" ./conta
-printf '' | ./conta a testo.txt > out.txt; atteso '6\n'
-printf '' | ./conta a > out.txt;           atteso 'uso: conta carattere file\n'
-printf '' | ./conta a manca.txt > out.txt; atteso 'impossibile aprire manca.txt\n'
+ULTIMO=20_2_2 ULTIMO_IN='' ULTIMO_ARGS='a testo.txt'; printf '' | ./conta a testo.txt > out.txt; atteso '6\n'
+ULTIMO=20_2_2 ULTIMO_IN='' ULTIMO_ARGS='a'; printf '' | ./conta a > out.txt;           atteso 'uso: conta carattere file\n'
+ULTIMO=20_2_2 ULTIMO_IN='' ULTIMO_ARGS='a manca.txt'; printf '' | ./conta a manca.txt > out.txt; atteso 'impossibile aprire manca.txt\n'
 
 nuovo "2.3"; esegui 20_1_5 '4 7 2 0\n'
 esegui 20_2_3 '0\n'; atteso 'elementi: 3\nposizione 0: 4\n'
@@ -201,4 +204,6 @@ nellhtml '<div>testo.txt vuoto → <code>palindrome 0 su 0</code>; palindrome.tx
 nuovo "R.2 d"; esegui 20_R_2 ''; atteso 'impossibile aprire testo.txt\n'
 nellhtml '<div>testo.txt assente → <code>impossibile aprire testo.txt</code></div>'
 
+# Ogni caso "Prova con" dell'HTML deve comparire tra quelli provati qui sopra (programma, input, argomenti, uscita).
+python3 -I "$ROOT/code/ex/copertura_html.py" --lez20 "$HTML" "$BIN/fatti" || FALLITI=1
 if [ $FALLITI -eq 0 ]; then echo "TUTTI I TEST PASSATI"; else echo "TEST FALLITI"; exit 1; fi

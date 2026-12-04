@@ -98,6 +98,21 @@ class LoadTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 exmeta.load(root)
 
+    def test_bin_esplicito_non_salta_chi_scrive_il_file(self):
+        def es(attr):
+            return ('<div class="ex" data-id="P.086" data-g="2" data-lez="20"%s><div class="et"><span>P.086</span>A</div>\n'
+                    '<div class="prova"><b>Prova con</b>\n<div><code>4 7 2 0</code> → <code>2 7 4</code></div>\n'
+                    '<div><code>0</code> → <code>nessun valore</code></div>\n</div>\n'
+                    '<p>Scrive <code>numeri.bin</code> con fwrite.</p></div>') % attr
+        with tempfile.TemporaryDirectory() as root:
+            scrivi(root, "site/palestra/086_x.html", es(""))
+            casi = exmeta.load(root)[0]["casi"]
+            self.assertEqual([("saltato" in c) for c in casi], [False, False])
+            self.assertEqual(casi[0]["inp"], "4 7 2 0")
+            self.assertEqual(casi[0]["out"], "2 7 4")
+            scrivi(root, "site/palestra/086_x.html", es(' data-bin="1"'))
+            self.assertEqual([("saltato" in c) for c in exmeta.load(root)[0]["casi"]], [True, True])
+
     def test_carta_e_controllo_senza_codice(self):
         ex = ('<div class="ex" data-id="08.0.1" data-g="0" data-carta="1"><div class="et"><span>0.1</span>A</div></div>\n'
               '<div class="ex" data-id="08.0.2" data-g="0"><div class="et"><span>0.2</span>B</div></div>\n')

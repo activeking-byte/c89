@@ -61,7 +61,7 @@ I workflow GitHub (`.github/workflows/pages.yml`) eseguono `make all` e pubblica
   spiegato); `dictionary.py` con `explained_*.json` e `vocab.json`.
 - `check.py` (make check-syntax): esce con 1 se il codice mostrato usa feature `MAI` o `DOPO` spiegate.
 - `check_deps.py` (make check-deps): coerenza di `usa`, schemi e codice di soluzioni e schede.
-- `exmeta.py`: metadati degli esercizi (id, gradino, `usa`, `schemi`, lezione, prova) per scale e palestra.
+- `exmeta.py`: metadati degli esercizi (id, gradino, `usa`, `schemi`, lezione, prova) per scale e palestra; è anche l'unico parser dei casi "Prova con" della palestra (`code/palestra/test.sh` lo importa). `data-bin="1"` segna gli esercizi che partono da un file binario prodotto altrove (il cancello ne salta i casi).
 - `schemi.py`: lettura delle schede degli schemi.
 - `gate.py ID SOL.c` (es. `08.2.1`, `20.0.3`, `P.017`): trova l'esercizio con `exmeta.load` (scale, lezione 20, palestra: la
   lezione è il massimo di `data-lez`), rifiuta soluzioni con costrutti non spiegati, compila in C89 e prova i casi
@@ -76,7 +76,7 @@ confrontano carattere per carattere con l'uscita. Una riga è
 `<div><code>input</code> (<code>nome</code>: <code>contenuto</code>, …) → <code>uscita</code> (<code>nome</code>: <code>contenuto</code>)</div>`:
 `—` = nessun input, `↵` = a capo, il nome `argv` contiene gli argomenti, un file non nominato non esiste;
 ogni caso gira in una cartella vuota e i file sono confrontati byte per byte. Un `.c` senza casi fa fallire
-il test. Dettagli in `site/SPEC_esercizi.md`.
+il test, e ogni caso dell'HTML deve essere provato dallo script (controllo inverso, `code/ex/copertura_html.py`). Dettagli in `site/SPEC_esercizi.md`.
 
 ## Regole del contenuto (richieste esplicite dello studente)
 

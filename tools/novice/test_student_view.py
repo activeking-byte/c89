@@ -31,8 +31,10 @@ class VistaTest(unittest.TestCase):
                    '<div class="ind1"><p>Indizio uno.</p></div>\n'
                    '<details class="sol"><summary>Soluzione</summary><p>SEGRETO</p></details>\n</div>\n')
             self.assertEqual(student_view.render(root, out), 2)
-            t05 = open(os.path.join(out, "05_cicli.txt"), encoding="utf-8").read()
-            t08 = open(os.path.join(out, "08_array.txt"), encoding="utf-8").read()
+            with open(os.path.join(out, "05_cicli.txt"), encoding="utf-8") as f:
+                t05 = f.read()
+            with open(os.path.join(out, "08_array.txt"), encoding="utf-8") as f:
+                t08 = f.read()
             self.assertIn("SCHEDA DELLO SCHEMA: Accumulatore", t05)
             self.assertIn("QUANDO RICONOSCERLO", t05)
             self.assertNotIn("Somma lenta", t05)

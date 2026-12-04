@@ -334,7 +334,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p><code>fwrite(&amp;n, sizeof(int), 1, f)</code> scrive i byte di n così come stanno in memoria: un blocco di <code>sizeof(int)</code> byte, senza convertire il numero in cifre. Per questo il file ha sempre la stessa dimensione, anche per 0 o per un numero negativo, e non si legge con un editor. Il modo di apertura porta la lettera b, <code>"wb"</code>. <code>fclose</code> trasferisce il buffer sul disco.</p><!--code:ex/20_0_6.c#main--></details>
 </div>
 
-<div class="ex" data-id="20.0.7" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.7</span>Leggere un intero da un file binario</div>
+<div class="ex" data-id="20.0.7" data-bin="1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.7</span>Leggere un intero da un file binario</div>
 <p>Il file binario <code>valore.bin</code> contiene un solo intero, scritto con <code>fwrite</code>. Scrivi un programma che lo rilegge con <code>fread</code> e lo stampa. Se il file non si apre stampa <code>impossibile aprire valore.bin</code>. Esempio: se il file contiene l'int 42, si stampa <code>42</code>. Per provarlo crea prima <code>valore.bin</code> con il programma di 0.6, eseguito con il numero che vuoi rileggere.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>valore.bin contiene l'int 42</code> → <code>42</code></div>
@@ -419,7 +419,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il conteggio è identico a 1.3; cambia solo da dove arrivano i dati. Per prima cosa si controlla che argc valga 3 (il nome del programma più due parole), altrimenti <code>argv[1]</code> o <code>argv[2]</code> potrebbero non esistere. Il carattere cercato è il primo carattere della stringa <code>argv[1]</code>, cioè <code>argv[1][0]</code>; <code>argv[2]</code> si passa direttamente a fopen come nome del file.</p><!--code:ex/20_2_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="20.2.3" data-g="2" data-usa="20.1.5" data-schemi=""><div class="et"><span>2.3</span>Leggere direttamente l'elemento k</div>
+<div class="ex" data-id="20.2.3" data-bin="1" data-g="2" data-usa="20.1.5" data-schemi=""><div class="et"><span>2.3</span>Leggere direttamente l'elemento k</div>
 <p class="uses">Parte da: 1.5</p>
 <p>Il file <code>numeri.bin</code> è stato prodotto da 1.5. Scrivi un programma che stampa <code>elementi: N</code>, dove N è il numero di interi nel file, calcolato senza leggerli; poi legge da tastiera una posizione k (contando da 0) e stampa <code>posizione k: v</code> leggendo solo l'intero in quella posizione, oppure <code>posizione k inesistente</code> se k non è tra 0 e N − 1.</p>
 <div class="prova"><b>Prova con</b> (numeri.bin prodotto da 1.5 con <code>4 7 2 0</code>)
@@ -453,7 +453,7 @@ impossibile aprire manca.txt</pre></figure>
 <details><summary>Soluzione</summary><p>Il ciclo è quello di 1.2, ma fscanf riempie direttamente i due campi di una struct: <code>a.nome</code> è già un indirizzo (è un array) e non vuole &amp;, <code>&amp;a.qta</code> sì. Il limite <code>%19s</code> impedisce di scrivere oltre i 20 caratteri del campo. Il ciclo prosegue finché fscanf restituisce 2; ogni struct letta viene scritta con una sola fwrite, come in 1.5. La parte di controllo è la rilettura di 1.5 con <code>sizeof(Articolo)</code> al posto di <code>sizeof(int)</code>.</p><!--code:ex/20_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="20.3.2" data-g="3" data-usa="20.3.1,20.2.3" data-schemi="ricerca"><div class="et"><span>3.2</span>Aggiornare un articolo sul posto</div>
+<div class="ex" data-id="20.3.2" data-bin="1" data-g="3" data-usa="20.3.1,20.2.3" data-schemi="ricerca"><div class="et"><span>3.2</span>Aggiornare un articolo sul posto</div>
 <p class="uses">Parte da: 3.1, 2.3</p>
 <p>Il file <code>magazzino.bin</code> è stato prodotto da 3.1. Scrivi un programma che legge da tastiera un nome e una variazione intera, per esempio <code>dado -5</code>, cerca l'articolo con quel nome e aggiunge la variazione alla sua quantità, <strong>modificando il file senza riscriverlo tutto</strong>. Stampa <code>nome: nuovaqta</code>, oppure <code>nome non trovato</code> se l'articolo non c'è (in quel caso il file non cambia). Poi, per controllo, stampa tutto il magazzino come in 3.1. Se più articoli hanno lo stesso nome si modifica solo il primo.</p>
 <div class="prova"><b>Prova con</b> (magazzino.bin prodotto da 3.1 con <code>vite 120↵dado 75↵rondella 300↵</code>)
