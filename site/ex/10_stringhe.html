@@ -30,7 +30,7 @@
 <div><code>x</code> → <code>1</code></div>
 <div><code>precipitevolissimevolmente</code> → <code>26</code></div>
 </div>
-<details><summary>Soluzione</summary><p><code>strlen(S)</code> conta i caratteri che precedono il terminatore, che non è compreso nel conto. Il risultato ha un tipo senza segno, diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast <code>(int)</code>. L'array ha 100 celle e la lettura con <code>%99s</code> lascia sempre posto al terminatore.</p><!--code:ex/10_0_3.c#main--></details>
+<details><summary>Soluzione</summary><p><code>strlen(S)</code> conta i caratteri che precedono il terminatore, che non è compreso nel conto. Per stamparlo con <code>%d</code> si usa il cast <code>(int)</code> spiegato nella lezione, sotto la tabella di string.h. L'array ha 100 celle e la lettura con <code>%99s</code> lascia sempre posto al terminatore.</p><!--code:ex/10_0_3.c#main--></details>
 </div>
 
 <div class="ex" data-id="10.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il carattere in una posizione</div>
@@ -156,7 +156,7 @@
 <div><code>Al Bo</code> → <code>Bo, Al↵6</code></div>
 <div><code>X Y</code> → <code>Y, X↵4</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Le funzioni di string.h fanno ciò che si è fatto a mano: <code>strlen</code> è il conteggio di 1.1, <code>strcpy</code> è la copia di 1.4 (senza raddoppio, terminatore compreso), <code>strcat</code> copia la seconda stringa a partire dal terminatore della prima. Si copia il cognome, si accoda <code>", "</code> (una stringa di due caratteri, non un carattere), poi il nome. Nessuna delle tre controlla lo spazio disponibile: con parole di al massimo 40 caratteri servono 40 + 2 + 40 + 1 = 83 celle, e T ne ha 100.</p><!--code:ex/10_2_4.c#main--></details>
+<details><summary>Soluzione</summary><p>Le funzioni di string.h fanno ciò che si è fatto a mano: <code>strlen</code> è il conteggio di 1.1 (con il cast <code>(int)</code> della lezione per stamparlo), <code>strcpy</code> è la copia di 1.4 (senza raddoppio, terminatore compreso), <code>strcat</code> copia la seconda stringa a partire dal terminatore della prima. Si copia il cognome, si accoda <code>", "</code> (una stringa di due caratteri, non un carattere), poi il nome. Nessuna delle tre controlla lo spazio disponibile: con parole di al massimo 40 caratteri servono 40 + 2 + 40 + 1 = 83 celle, e T ne ha 100.</p><!--code:ex/10_2_4.c#main--></details>
 </div>
 
 <h3 class="step">Gradino 3 · ragionare</h3>

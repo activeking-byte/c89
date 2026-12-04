@@ -33,6 +33,8 @@ compila 14_0_3 && {
    prova 14_0_3 'Ciao' '1'
    prova 14_0_3 'ciao' '0'
    prova 14_0_3 'Z' '1'
+   prova 14_0_3 '@' '0'
+   prova 14_0_3 '[' '0'
 }
 compila 14_0_4 && {
    prova 14_0_4 '2 1 2 3 4 5 6' '6'
