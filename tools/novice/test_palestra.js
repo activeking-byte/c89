@@ -46,10 +46,18 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     ok(await visibile(p, '.pli .chip'), 'chip di lezione/schema nella lista');
 
     /* 2. filtro che non trova nulla */
+    await p.selectOption('#f-lez', 'bit');
     await p.selectOption('#f-g', '3');
     ok((await p.locator('#pl-list').textContent()).includes('nessun esercizio con questi filtri'),
-       'filtro difficoltà senza risultati: messaggio');
+       'filtro senza risultati (lezione 3, difficoltà 3): messaggio');
     ok(await p.locator('.pli').count() === 0, 'nessuna voce con il filtro vuoto');
+    /* Azzera filtri: link visibile, rimette tutto a posto */
+    ok(await visibile(p, '#f-reset'), '"Azzera filtri" visibile');
+    await btn(p, 'Azzera filtri').click();
+    ok(await p.locator('.pli').count() === voci, 'Azzera filtri: tornano tutte le voci');
+    ok(await p.locator('#f-lez').inputValue() === '' && await p.locator('#f-g').inputValue() === '' &&
+       await p.locator('#f-sch').inputValue() === '' && await p.locator('#f-st').inputValue() === '',
+       'Azzera filtri: i quattro filtri tornano su "tutti"');
     await p.selectOption('#f-g', '');
     ok(await p.locator('.pli').count() === voci, 'azzerato il filtro tornano le voci');
     await p.selectOption('#f-st', 'fatti');
@@ -58,14 +66,16 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     ok(await p.locator('.pli').count() === voci, 'filtro "da fare" mostra tutto all\'inizio');
     await p.selectOption('#f-st', '');
     await p.selectOption('#f-lez', 'cicli');
-    ok(await p.locator('.pli').count() === 1, 'filtro per lezione (cicli) trova P.000');
-    ok(await p.locator('#f-lez option').count() === 2, 'il filtro lezione offre solo le lezioni presenti (tutti + 1)');
+    const atteso = (campo, v) => p.evaluate(([c, x]) => PALESTRA.filter(e => c === 'g' ? e.g === x : e[c].indexOf(x) >= 0).length, [campo, v]);
+    ok(await p.locator('.pli').count() === await atteso('lez', 'cicli'), 'filtro per lezione (cicli)');
+    ok(await p.locator('#f-lez option').count() >= 7, 'il filtro lezione offre le lezioni 2-7 (tutti + almeno 6)');
     await p.selectOption('#f-lez', '');
     await p.selectOption('#f-sch', 'contatore');
-    ok(await p.locator('.pli').count() === 1, 'filtro per schema (contatore) trova P.000');
+    ok(await p.locator('.pli').count() === await atteso('schemi', 'contatore'), 'filtro per schema (contatore)');
     await p.selectOption('#f-sch', '');
     await p.selectOption('#f-g', '1');
-    ok(await p.locator('.pli').count() === 1, 'filtro difficoltà 1 trova P.000');
+    ok(await p.locator('.pli').count() === await atteso('g', '1'), 'filtro difficoltà 1');
+    ok(await p.locator('.pli').count() < voci, 'il filtro difficoltà 1 restringe la lista');
     await p.selectOption('#f-g', '');
     ok(p.errori.length === 0, 'nessun errore in console (lista)', p.errori.join(' | '));
     await p.context().close();
@@ -106,7 +116,7 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     await p.selectOption('#f-st', 'fatti');
     ok(await p.locator('.pli').count() >= 1, 'filtro "fatti" lo trova');
     await p.selectOption('#f-st', 'dafare');
-    ok((await p.locator('#pl-list').textContent()).includes('nessun esercizio con questi filtri'),
+    ok(await p.locator('.pli.fatto').count() === 0 && await p.locator('.pli').count() === (await p.evaluate(() => PALESTRA.length)) - 1,
        'fatto: il filtro "da fare" non lo mostra più');
     ok(p.errori.length === 0, 'nessun errore in console (esercizio)', p.errori.join(' | '));
 
@@ -126,6 +136,31 @@ const btn = (page, nome) => page.getByRole('button', { name: nome, exact: true }
     await p.goto(URL + '#schema-contatore');
     ok(await visibile(p, '#sch h1'), '#schema-ID aperto da zero');
     await p.context().close();
+
+    /* 6b. precedente / successivo seguono la lista filtrata */
+    p = await pagina(browser, '#palestra');
+    await p.selectOption('#f-lez', 'decisioni');
+    const ids = await p.locator('.pli a.t').evaluateAll(a => a.map(x => x.getAttribute('data-go')));
+    ok(ids.length >= 3, 'lezione 4: almeno 3 esercizi nella lista filtrata', ids.join(','));
+    await p.locator('.pli a.t').first().click();
+    ok(await p.locator('#pex .nav2 .pv').count() === 0, 'il primo della lista non ha "Precedente"');
+    await p.getByRole('button', { name: /^Successivo/ }).click();
+    ok(p.url().endsWith('#' + ids[1]), '"Successivo" porta al secondo della lista filtrata', p.url() + ' vs ' + ids[1]);
+    await p.getByRole('button', { name: /^Successivo/ }).click();
+    ok(p.url().endsWith('#' + ids[2]), '"Successivo" porta al terzo della lista filtrata', p.url());
+    await p.getByRole('button', { name: /^Precedente/ }).click();
+    ok(p.url().endsWith('#' + ids[1]), '"Precedente" torna al secondo', p.url());
+    await p.goto(URL + '#' + ids[ids.length - 1]);
+    ok(await p.locator('#pex .nav2 .nx').count() === 0 && await p.locator('#pex .nav2 .pv').count() === 1, 'l\'ultimo della lista filtrata non ha "Successivo"');
+    await p.context().close();
+
+    /* 6c. hash "pericolosi" non rompono la pagina */
+    for (const h of ['#constructor', '#__proto__', '#toString', '#schema-constructor', '#hasOwnProperty/x']) {
+      p = await pagina(browser, h);
+      await p.waitForTimeout(100);
+      ok(await visibile(p, '#v-map.on') && p.errori.length === 0, 'hash ' + h + ' apre la mappa senza errori', p.errori.join(' | '));
+      await p.context().close();
+    }
 
     /* 7. localStorage che lancia eccezioni */
     const rotto = () => {

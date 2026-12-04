@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.012" data-g="1" data-lez="04,05" data-schemi="contatore" data-usa=""><div class="et"><span>P.012</span>Multipli di 3 in un intervallo</div>
+<p>Leggi due interi <code>a</code> e <code>b</code>, con <code>a &lt;= b</code>, che possono essere anche negativi. Stampa quanti sono gli interi <code>k</code> con <code>a &lt;= k &lt;= b</code> divisibili per 3. Lo 0 e i multipli negativi di 3 (come -3) contano. Per esempio con <code>a = 4</code> e <code>b = 10</code> i multipli sono 6 e 9, quindi si stampa <code>2</code>. Il calcolo va fatto con un ciclo, provando ogni intero dell'intervallo.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 10</code> → <code>2</code></div>
+<div><code>3 3</code> → <code>1</code></div>
+<div><code>4 5</code> → <code>0</code></div>
+<div><code>-4 4</code> → <code>3</code></div>
+</div>
+<div class="ind1"><p>Il testo chiede «quanti»: è lo schema <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>. Rileggi la scheda e chiediti quali valori il ciclo deve esaminare e quale proprietà deve avere un valore per essere contato.</p></div>
+<div class="ind2"><p>Stato: <code>cont</code> = quanti multipli di 3 ci sono tra <code>a</code> e i numeri già esaminati. Inizio: <code>cont = 0</code>. Passo: la variabile del ciclo <code>k</code> scorre da <code>a</code> a <code>b</code>; per ogni <code>k</code>, solo se è divisibile per 3, <code>cont</code> aumenta di 1. Fine: dopo <code>k = b</code> il contatore è la risposta.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Si esaminano uno alla volta tutti gli interi da <code>a</code> a <code>b</code>, estremi inclusi. Un intero è divisibile per 3 se il resto della divisione per 3 è 0; questo vale anche per 0 e per i negativi, perché in C89 il resto di un multiplo è sempre 0. Il contatore parte da 0 fuori dal ciclo e aumenta solo quando la proprietà vale. Con <code>-4 4</code> il ciclo esamina -4, -3, …, 4 e conta -3, 0 e 3. Se <code>a = b</code> il ciclo gira una volta sola.</p><!--code:palestra/012.c#main--></details>
+</div>
