@@ -1,32 +1,29 @@
 /*@snip main*/
 #include <stdio.h>
 
-int Appendi(char D[], char S[])
+int Distanza(char A[], char B[])
 {
-   int k, i;
+   int i, k;
 
-   k = 0;
-   while (D[k] != '\0')       /* k = lunghezza di D: D[k] e' il terminatore */
-      k++;
    i = 0;
-   while (S[i] != '\0')
+   k = 0;
+   while (A[i] != '\0' && B[i] != '\0')
    {
-      D[k] = S[i];
-      k++;
+      if (A[i] != B[i])
+         k++;
       i++;
    }
-   D[k] = '\0';               /* il vecchio terminatore e' stato coperto */
+   if (A[i] != B[i])             /* una e' finita e l'altra no */
+      return -1;
    return k;
 }
 
 int main()
 {
-   char A[200], B[100];
-   int L;
+   char A[100], B[100];
 
    scanf("%99s %99s", A, B);
-   L = Appendi(A, B);
-   printf("%s %d\n", A, L);
+   printf("%d\n", Distanza(A, B));
    return 0;
 }
 /*@end*/
