@@ -3,22 +3,15 @@
 Uso: python3 -I student_view.py [--root PROJECT_DIR] [--out OUTDIR]
 Default: root = due livelli sopra lo script, out = tools/novice/build/student
 Serve a rileggere una lezione come la vedrebbe chi la studia, senza le soluzioni.
+Ogni file NN_nome.txt contiene la lezione con la sua scala (gradino 0, 1-3, F, R), le schede degli schemi
+introdotti dalla lezione e gli esercizi della palestra il cui massimo data-lez e' quella lezione
+(testo, prove e indizi; la soluzione e' omessa). API: render(root, out) -> numero di file scritti.
 """
-import argparse, html, json, os, re, sys
+import argparse, glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dictionary import build_dir, DEFAULT_ROOT
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--root", default=DEFAULT_ROOT)
-ap.add_argument("--out", default=None)
-ARGS = ap.parse_args()
-ROOT = os.path.abspath(ARGS.root)
-OUT = ARGS.out or os.path.join(build_dir(ROOT), "student")
-SITE = os.path.join(ROOT, "site")
-os.makedirs(OUT, exist_ok=True)
-for _f in os.listdir(OUT):
-    if _f.endswith(".txt"):
-        os.remove(os.path.join(OUT, _f))
+ROOT = SITE = None
 
 
 def _splice(s, lad):
@@ -47,7 +40,7 @@ def trace(m):
 
 
 def to_text(h):
-    h = re.sub(r"<details>.*?</details>", " [SOLUZIONE OMESSA] ", h, flags=re.S)
+    h = re.sub(r"<details[^>]*>.*?</details>", " [SOLUZIONE OMESSA] ", h, flags=re.S)
     h = re.sub(r"<!--code:([\w./]+)#(\w+)(?:\|(.*?))?-->", code, h)
     h = re.sub(r"<!--trace:(\w+).*?-->", trace, h, flags=re.S)
     h = re.sub(r"<!--.*?-->", " ", h, flags=re.S)
@@ -67,13 +60,53 @@ def to_text(h):
     return "\n".join(r for r in res if r)
 
 
-for chfile in sorted(os.listdir(os.path.join(SITE, "ch"))):
-    s = open(os.path.join(SITE, "ch", chfile), encoding="utf-8").read()
-    exf = os.path.join(SITE, "ex", chfile)
-    if os.path.exists(exf):
-        lad = open(exf, encoding="utf-8").read()
-        s = _splice(s, lad)
-    meta = json.loads(re.match(r"<!--meta (.*?)-->\n", s, re.S).group(1))
-    txt = "LEZIONE %s — %s\n\n%s\n" % (meta["n"], meta["t"], to_text(s))
-    open(os.path.join(OUT, chfile.replace(".html", ".txt")), "w", encoding="utf-8").write(txt)
-print("ok")
+def _meta(s, tag):
+    m = re.match(r"<!--%s (.*?)-->\n" % tag, s, re.S)
+    return json.loads(m.group(1)) if m else {}
+
+
+def _leggi(*p):
+    with open(os.path.join(*p), encoding="utf-8") as f:
+        return f.read()
+
+
+def render(root, out):
+    global ROOT, SITE
+    ROOT, SITE = os.path.abspath(root), os.path.join(os.path.abspath(root), "site")
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        if f.endswith(".txt"):
+            os.remove(os.path.join(out, f))
+    extra = {}  # nome file della lezione -> sezioni aggiuntive
+    for f in sorted(glob.glob(os.path.join(SITE, "schemi", "*.html"))):
+        s = _leggi(f)
+        m = _meta(s, "schema")
+        extra.setdefault(m["lez"] + ".html", []).append(
+            "\nSCHEDA DELLO SCHEMA: %s\n%s" % (m["nome"], to_text(re.sub(r"^<!--schema .*?-->\n", "", s))))
+    chs = sorted(os.listdir(os.path.join(SITE, "ch")))
+    for f in sorted(glob.glob(os.path.join(SITE, "palestra", "*.html"))):
+        s = _leggi(f)
+        lez = max(re.search(r'data-lez="([^"]*)"', s).group(1).split(","))
+        ch = next(c for c in chs if c.split("_")[0] == lez)
+        extra.setdefault(ch, []).append("\nPALESTRA (esercizio fino alla lezione %s)\n%s" % (lez, to_text(s)))
+    n = 0
+    for chfile in chs:
+        s = _leggi(SITE, "ch", chfile)
+        exf = os.path.join(SITE, "ex", chfile)
+        if os.path.exists(exf):
+            s = _splice(s, _leggi(exf))
+        meta = _meta(s, "meta")
+        txt = "LEZIONE %s — %s\n\n%s\n%s" % (meta["n"], meta["t"], to_text(s), "\n".join(extra.get(chfile, [])))
+        with open(os.path.join(out, chfile.replace(".html", ".txt")), "w", encoding="utf-8") as f:
+            f.write(txt.rstrip("\n") + "\n")
+        n += 1
+    return n
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--out", default=None)
+    ARGS = ap.parse_args()
+    render(ARGS.root, ARGS.out or os.path.join(build_dir(os.path.abspath(ARGS.root)), "student"))
+    print("ok")
