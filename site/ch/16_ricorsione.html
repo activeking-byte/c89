@@ -8,6 +8,7 @@
 <!--trace:t15_fatt|Fatt(4)|{"7":"Non è il caso base: serve prima Fatt(n - 1). Questa chiamata resta in attesa.","6":"Caso base: risponde subito, senza altre chiamate.","8":"Al ritorno: si moltiplica il risultato ricevuto per il proprio n."}-->
 <div class="read">
 <div class="pq"><b>PERCHÉ È CORRETTA E PERCHÉ TERMINA</b>Se la funzione dà la risposta giusta nel caso base, e dà la risposta giusta ogni volta che la chiamata sul caso più piccolo l'ha data, allora è giusta per ogni n: per 1 direttamente, per 2 perché lo è per 1, per 3 perché lo è per 2, e così via. È il principio di induzione. Termina perché il parametro diminuisce a ogni chiamata e non può farlo per sempre senza raggiungere il caso base.</div>
+<p class="schref">Scheda dello schema: <a href="#schema-ricorsione" data-go="schema-ricorsione">Caso base e passo ricorsivo</a>.</p>
 <h2>I classici</h2>
 <!--code:c07_ricorsione.c#base|Fattoriale, MCD, potenza in log(e) chiamate-->
 <p>La potenza riduce l'esponente da e a e/2 e <strong>riusa</strong> il risultato elevandolo al quadrato. Chiamare due volte <code>Potenza(b, e/2)</code> darebbe lo stesso risultato con un numero di chiamate enormemente maggiore.</p>

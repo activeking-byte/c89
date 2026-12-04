@@ -3,9 +3,11 @@
 <div class="key"><b>IDEA CHIAVE</b>Una lista è il puntatore al primo nodo; ogni nodo contiene un dato e il puntatore al successivo; l'ultimo punta a NULL. Ogni operazione è una manipolazione di frecce, e l'ordine in cui le sposti decide se perdi pezzi di lista.</div>
 <!--code:c08_listedinamiche.c#tipi|I tipi (con i nomi delle lezioni)-->
 <p>Scorrere: <code>p = p-&gt;prox</code> sostituisce <code>i++</code>. Fino alla fine: <code>while (p != NULL)</code>. Fermarsi <em>sull'ultimo</em> nodo: <code>while (p-&gt;prox != NULL)</code>, solo se la lista non è vuota. Ogni funzione si scrive anche in ricorsione, perché una lista è vuota oppure "un nodo + una lista".</p>
+<p class="schref">Scheda dello schema: <a href="#schema-scorrilista" data-go="schema-scorrilista">Scorrimento di una lista</a>.</p>
 
 <h2>Inserimento in ordine</h2>
 <p>Due casi. Lista vuota o elemento minore del primo: inserimento in testa, e il nuovo nodo diventa la lista. Altrimenti si scorre con <code>prec</code> e <code>curs</code> fino al primo nodo maggiore, poi <strong>prima</strong> il nuovo nodo punta a <code>curs</code>, <strong>poi</strong> <code>prec</code> punta al nuovo nodo. Invertendo i due passi si perde il resto della lista.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-modlista" data-go="schema-modlista">Inserimento e cancellazione in una lista</a>.</p>
 </div>
 <!--trace:t18_insord|Inserimenti in ordine: 5, 9, 2, 7|{"13":"Lista vuota o elemento più piccolo del primo: va in testa.","20":"Si scorre finché il nodo corrente non supera Elem.","25":"1. il nuovo nodo punta al successivo…","26":"2. …poi il precedente punta al nuovo nodo."}-->
 <div class="read">

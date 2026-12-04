@@ -13,14 +13,18 @@
 <text x="120" y="158" fill="#a2aabb" font-size="12" text-anchor="middle">all'inizio: soluzione del problema vuoto</text><text x="640" y="158" fill="#a2aabb" font-size="12" text-anchor="middle">alla fine: è il risultato</text>
 </svg></div>
 <p>Restano due bordi. Lo <strong>stato iniziale</strong> è la soluzione quando non hai ancora esaminato nulla: 0 per una somma, 1 per un prodotto, 0 per un conteggio, il primo dato per un massimo. Lo <strong>stato finale</strong> è quello in cui la condizione del ciclo diventa falsa: lì la soluzione parziale è il risultato, o va completata dopo il ciclo.</p>
+<p class="schref">Schede degli schemi: <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>, <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore: somma e prodotto</a>, <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a>.</p>
 
 <h2>Leggere fino a un terminatore</h2>
 <p>Problema: sommare interi positivi letti finché arriva un negativo. Lo stato è "somma dei dati validi letti finora". Un giro deve (a) leggere un dato e (b) sommarlo, ma solo se non è il terminatore. Con l'ordine (a)(b) la condizione cadrebbe in mezzo al corpo. La soluzione standard: <strong>una lettura prima del ciclo, e nel corpo prima elabori, poi leggi il successivo</strong>. Così la condizione del <code>while</code> controlla sempre il dato appena letto.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-terminatore" data-go="schema-terminatore">Lettura fino a un terminatore</a>.</p>
 </div>
 <!--trace:t05_somma|Somma fino al terminatore|{"5":"Stato iniziale: nessun dato sommato, somma 0.","6":"Prima lettura, fuori dal ciclo.","7":"La condizione controlla il dato appena letto.","9":"Elabora il dato già letto…","10":"…poi leggi il successivo, che verrà controllato dalla condizione.","12":"Letto -1: si esce senza sommarlo."}-->
 <div class="read">
 <h2>Più valori nello stato: oro e argento</h2>
 <p>Per trovare i due valori più grandi lo stato contiene due cose: il primo e il secondo massimo dei dati letti finora. Arriva n: se supera il primo, il vecchio primo scala al secondo posto; altrimenti, se supera il secondo, prende il suo posto; altrimenti nulla cambia. Lo stato iniziale si costruisce con i primi due dati messi in ordine.</p>
+<p>Un altro stato con due valori serve quando conta l'ordine dei dati: salite, corse di valori uguali, sequenze crescenti. Lo stato contiene il dato precedente, che il primo dato inizializza prima del ciclo; a ogni giro si confronta il dato nuovo con il precedente e solo dopo il nuovo diventa il precedente.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-precedente" data-go="schema-precedente">Confronto con il precedente</a>.</p>
 </div>
 <!--trace:t05_oro|I due valori più grandi|{"6":"Stato iniziale: i primi due dati, messi in ordine.","17":"n supera il primo: il vecchio primo diventa secondo.","21":"n sta tra secondo e primo: sostituisce solo il secondo."}-->
 <div class="read">

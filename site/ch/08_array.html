@@ -22,6 +22,8 @@ while (i &lt; DIM &amp;&amp; V[i] != x)   /* PRIMA il controllo dell'indice */
 if (i &lt; DIM)  printf("trovato in %d\n", i);
 else          printf("assente\n");</pre>
 <p>Il ciclo ha due uscite, "trovato" e "finito l'array", e dopo il ciclo il valore di <code>i</code> dice quale. L'ordine dentro la condizione è essenziale: quando <code>i</code> vale DIM, il cortocircuito impedisce di leggere <code>V[DIM]</code>, che non esiste.</p>
+<p>La stessa forma risponde alle domande "tutti gli elementi hanno la proprietà?" ed "esiste un elemento che la ha?". Si tiene una variabile di esito, per esempio <code>uguali = 1</code> finché non si trova un controesempio, e la si mette nella condizione del ciclo: al primo controesempio diventa 0 e il ciclo si ferma, perché la risposta è già nota.</p>
+<p class="schref">Schede degli schemi: <a href="#schema-ricerca" data-go="schema-ricerca">Ricerca lineare</a>, <a href="#schema-flag" data-go="schema-flag">Verifica "per ogni" ed "esiste"</a>.</p>
 <p>Quando ogni elemento va confrontato con tutti gli altri (per esempio per contare i valori ripetuti) servono due cicli <strong>annidati</strong>, uno dentro il corpo dell'altro, con due indici diversi, di solito i e j. Per ogni giro del ciclo esterno il ciclo interno viene eseguito tutto, da capo: con DIM elementi le coppie (i, j) esaminate sono DIM · DIM. Il ciclo interno deve avere un suo indice perché, se usasse i, ne cambierebbe il valore e il ciclo esterno perderebbe il segno.</p>
 
 <h2>Verifica</h2>
