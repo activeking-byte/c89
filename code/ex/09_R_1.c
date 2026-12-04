@@ -24,7 +24,7 @@ int main()
    if (n % 2 == 1)
       printf("mediana: %d\n", V[n / 2]);
    else
-      printf("mediana: %.1f\n", (V[n / 2 - 1] + V[n / 2]) / 2.0);
+      printf("mediana: %.2f\n", (V[n / 2 - 1] + V[n / 2]) / 2.0);
    return 0;
 }
 /*@end*/

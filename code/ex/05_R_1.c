@@ -9,7 +9,7 @@ int main()
    for (c = a; c <= b; c = c + passo)
    {
       f = c * 9.0 / 5 + 32;         /* 9.0 rende reale tutta l'espressione */
-      printf("%d %.1f\n", c, f);
+      printf("%d %.2f\n", c, f);
    }
    return 0;
 }
