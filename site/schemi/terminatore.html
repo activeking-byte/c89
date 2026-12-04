@@ -1,6 +1,6 @@
 <!--schema {"id": "terminatore", "nome": "Lettura fino a un terminatore", "lez": "06_metodo"}-->
 <div class="read">
-<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo dice "si leggono interi finché non arriva…", "terminati da", "il valore … non fa parte dei dati"; oppure si scorre una stringa fino a <code>'\0'</code>.</div>
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo dice "si leggono interi finché non arriva…", "terminati da", "il valore … non fa parte dei dati".</div>
 <table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
 <tr><td>il dato appena letto, più lo stato del problema</td><td>una lettura prima del ciclo</td><td>elabora il dato, poi leggi il successivo, in fondo al corpo</td><td>la condizione del ciclo vede il terminatore e si esce senza elaborarlo</td></tr></table>
 <!--code:schemi/terminatore.c#main|Somma fino a un negativo-->

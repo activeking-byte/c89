@@ -23,8 +23,8 @@ memoria() {   # file: nessuna perdita sotto valgrind, se c'e'
 }
 
 comp scambio.c && caso scambio.c '' $'3 8\n'
-comp contatore.c && { caso contatore.c $'4 7 2 10 -1\n' $'pari: 3\n'; caso contatore.c $'-1\n' $'pari: 0\n'; }
-comp accumulatore.c && { caso accumulatore.c $'2 3 4 0\n' $'somma 9 prodotto 24\n'; caso accumulatore.c $'0\n' $'somma 0 prodotto 1\n'; }
+comp contatore.c && { caso contatore.c $'4\n4 7 2 10\n' $'pari: 3\n'; caso contatore.c $'0\n' $'pari: 0\n'; }
+comp accumulatore.c && { caso accumulatore.c $'3\n2 3 4\n' $'somma 9 prodotto 24\n'; caso accumulatore.c $'0\n' $'somma 0 prodotto 1\n'; }
 comp massimo.c && { caso massimo.c $'-3 -7 -1 -9 0\n' $'max -1 min -9\n'; caso massimo.c $'0\n' $'nessun dato\n'; caso massimo.c $'5 0\n' $'max 5 min 5\n'; }
 comp terminatore.c && { caso terminatore.c $'4 7 2 -1\n' $'somma: 13\n'; caso terminatore.c $'-5\n' $'somma: 0\n'; }
 comp precedente.c && { caso precedente.c $'3 5 2 4 6 0\n' $'salite: 3\n'; caso precedente.c $'0\n' $'salite: 0\n'; caso precedente.c $'7 0\n' $'salite: 0\n'; }

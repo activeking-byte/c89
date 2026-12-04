@@ -13,7 +13,7 @@
 <text x="120" y="158" fill="#a2aabb" font-size="12" text-anchor="middle">all'inizio: soluzione del problema vuoto</text><text x="640" y="158" fill="#a2aabb" font-size="12" text-anchor="middle">alla fine: è il risultato</text>
 </svg></div>
 <p>Restano due bordi. Lo <strong>stato iniziale</strong> è la soluzione quando non hai ancora esaminato nulla: 0 per una somma, 1 per un prodotto, 0 per un conteggio, il primo dato per un massimo. Lo <strong>stato finale</strong> è quello in cui la condizione del ciclo diventa falsa: lì la soluzione parziale è il risultato, o va completata dopo il ciclo.</p>
-<p class="schref">Schede degli schemi: <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>, <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore: somma e prodotto</a>, <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a>.</p>
+<p class="schref">Schede degli schemi: <a href="#schema-contatore" data-go="schema-contatore">Contatore</a> e <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore</a> (lezione 5), <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a>.</p>
 
 <h2>Leggere fino a un terminatore</h2>
 <p>Problema: sommare interi positivi letti finché arriva un negativo. Lo stato è "somma dei dati validi letti finora". Un giro deve (a) leggere un dato e (b) sommarlo, ma solo se non è il terminatore. Con l'ordine (a)(b) la condizione cadrebbe in mezzo al corpo. La soluzione standard: <strong>una lettura prima del ciclo, e nel corpo prima elabori, poi leggi il successivo</strong>. Così la condizione del <code>while</code> controlla sempre il dato appena letto.</p>

@@ -1,16 +1,16 @@
-/* Schema: contatore (lezione 6). Conta i dati pari, fino a un negativo escluso. */
+/* Schema: contatore (lezione 5). Legge n e poi n interi; conta i pari. */
 #include <stdio.h>
 
 /*@snip main*/
 int main()
 {
-   int n, c;
-   c = 0;                    /* nessun dato esaminato: nessun pari */
+   int n, i, x, c;
    scanf("%d", &n);
-   while (n >= 0) {
-      if (n % 2 == 0)
-         c = c + 1;          /* il dato ha la proprieta': uno in piu' */
-      scanf("%d", &n);
+   c = 0;                    /* nessun dato esaminato: nessun pari */
+   for (i = 0; i < n; i++) {
+      scanf("%d", &x);
+      if (x % 2 == 0)
+         c++;                /* il dato ha la proprieta': uno in piu' */
    }
    printf("pari: %d\n", c);
    return 0;

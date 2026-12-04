@@ -21,7 +21,7 @@
 <details><summary>Soluzione</summary><p>Cambiano solo due ingredienti rispetto a 1.1: si parte da n e l'aggiornamento è <code>i--</code>. La condizione <code>i &gt;= 0</code> include lo zero; con <code>i &gt; 0</code> lo zero non verrebbe stampato. La parola finale sta fuori dal ciclo, quindi si stampa una volta sola.</p><!--code:ex/05_1_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="05.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Quanti raddoppi</div>
+<div class="ex" data-id="05.1.3" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.3</span>Quanti raddoppi</div>
 <p>Leggi due interi x &gt; 0 e L. Raddoppiando x più volte, quanti raddoppi servono perché x superi strettamente L? Stampa il numero di raddoppi. Per esempio, con x = 3 e L = 20 si ottiene 3 → 6 → 12 → 24: servono 3 raddoppi. Se x supera già L, la risposta è 0.</p>
 <div class="prova"><b>Prova con</b>
 <div><code>3 20</code> → <code>3</code></div>
@@ -41,7 +41,7 @@
 <details><summary>Soluzione</summary><p>Prima di poter controllare un dato bisogna averlo letto, quindi il corpo (la lettura) va eseguito almeno una volta: è il caso del <code>do…while</code>. La condizione descrive il dato da scartare, <code>k &lt; 1 || k &gt; 10</code>; quando diventa falsa k è valido e si esce. Attenzione al punto e virgola dopo il <code>while</code> finale, obbligatorio in questa forma.</p><!--code:ex/05_1_4.c#main--></details>
 </div>
 
-<div class="ex" data-id="05.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Cosa stampa? Un for con accumulo</div>
+<div class="ex" data-id="05.1.5" data-g="1" data-usa="" data-schemi="accumulatore"><div class="et"><span>1.5</span>Cosa stampa? Un for con accumulo</div>
 <p>Senza eseguirlo, scrivi che cosa stampa il programma seguente quando l'input è 4. Fai la traccia su carta: una riga per giro, con i valori di i e s all'inizio del giro, l'esito della condizione e la riga stampata. Fai attenzione all'ultima riga.</p>
 <pre class="c">scanf("%d", &amp;n);
 s = 0;
@@ -89,7 +89,7 @@ printf("fine %d %d\n", i, s);</pre>
 <details><summary>Soluzione</summary><p>Il ciclo è quello di 1.1: la variabile d scorre i candidati da 1 a n. Il corpo, invece di stampare sempre, stampa d solo se divide n, cioè se il resto <code>n % d</code> è zero. I divisori escono in ordine crescente perché i candidati sono esaminati in ordine crescente.</p><!--code:ex/05_2_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="05.2.3" data-g="2" data-usa="05.1.3" data-schemi=""><div class="et"><span>2.3</span>Massima potenza sotto un limite</div>
+<div class="ex" data-id="05.2.3" data-g="2" data-usa="05.1.3" data-schemi="accumulatore"><div class="et"><span>2.3</span>Massima potenza sotto un limite</div>
 <p class="uses">Parte da: 1.3</p>
 <p>Leggi due interi B &gt; 1 e L ≥ 1 e stampa la più grande potenza di B (1, B, B², …) che non supera L, usando solo moltiplicazioni. Per esempio, con B = 3 e L = 100 si stampa 81, perché 3⁴ = 81 ≤ 100 e 3⁵ = 243 &gt; 100.</p>
 <div class="prova"><b>Prova con</b>
@@ -131,7 +131,7 @@ for (i = n; i &gt;= 1; i--)
 <details><summary>Soluzione</summary><p>In 2.2 il ciclo esaminava tutti i candidati; qui ci si ferma al primo divisore, quindi il numero di giri non è noto e si passa a un <code>while</code> la cui condizione è "d non divide n". Partendo da d = 2, il ciclo termina sicuramente, perché al più tardi d arriva a n, che divide sé stesso. Il ragionamento importante è sullo stato all'uscita: d è il più piccolo divisore di n maggiore di 1, e n è primo esattamente quando questo divisore è n stesso. Il caso n = 2 non entra mai nel ciclo ed è riconosciuto come primo.</p><!--code:ex/05_3_1.c#main--></details>
 </div>
 
-<div class="ex" data-id="05.3.2" data-g="3" data-usa="05.1.3,05.2.2" data-schemi=""><div class="et"><span>3.2</span>La successione di Collatz</div>
+<div class="ex" data-id="05.3.2" data-g="3" data-usa="05.1.3,05.2.2" data-schemi="contatore"><div class="et"><span>3.2</span>La successione di Collatz</div>
 <p class="uses">Parte da: 1.3, 2.2</p>
 <p>Leggi un intero n ≥ 1 e applica ripetutamente questa regola: se n è pari diventa n / 2, se è dispari diventa 3n + 1. Ci si ferma quando n vale 1. Stampa, uno per riga, il valore iniziale e tutti quelli successivi fino a 1 compreso, e infine la riga <code>passi: k</code>, dove k è il numero di volte che la regola è stata applicata. Per esempio, con n = 3 la successione è 3, 10, 5, 16, 8, 4, 2, 1 e i passi sono 7.</p>
 <div class="prova"><b>Prova con</b>
@@ -141,7 +141,7 @@ for (i = n; i &gt;= 1; i--)
 <details><summary>Soluzione</summary><p>Lo stato è il valore corrente di n e il numero di passi. Come in 1.3 si continua finché non succede un evento (n diventa 1), quindi si usa un <code>while</code>; il valore iniziale si stampa prima del ciclo, così ogni giro applica la regola, conta il passo e stampa il nuovo valore. Il test di parità è quello di divisibilità di 2.2 con d = 2. Con n = 1 il corpo non si esegue e i passi restano 0. Qui l'argomento di terminazione della lezione non funziona: n non diminuisce a ogni giro (con un dispari cresce). È un fatto noto che nessuno ha mai dimostrato che il ciclo termini per ogni n di partenza (è la congettura di Collatz), anche se è stato verificato per tutti i numeri che si riescono a provare.</p><!--code:ex/05_3_2.c#main--></details>
 </div>
 
-<div class="ex" data-id="05.3.3" data-g="3" data-usa="05.1.4,05.1.5" data-schemi=""><div class="et"><span>3.3</span>Che cosa calcola?</div>
+<div class="ex" data-id="05.3.3" data-g="3" data-usa="05.1.4,05.1.5" data-schemi="contatore,accumulatore"><div class="et"><span>3.3</span>Che cosa calcola?</div>
 <p class="uses">Parte da: 1.4, 1.5</p>
 <p>Considera il programma seguente. Scrivi che cosa stampa con input 10, poi spiega in generale che cosa rappresenta il valore di k stampato alla fine, per n ≥ 1, e che cosa succede con n ≤ 0.</p>
 <pre class="c">scanf("%d", &amp;n);
@@ -167,7 +167,7 @@ printf("%d\n", k);</pre>
 
 <h3 class="step">Problema finale</h3>
 
-<div class="ex final" data-id="05.F.1" data-g="F" data-usa="05.1.4,05.2.3,05.3.3" data-schemi=""><div class="et"><span>F</span>Radice quadrata intera senza moltiplicazioni</div>
+<div class="ex final" data-id="05.F.1" data-g="F" data-usa="05.1.4,05.2.3,05.3.3" data-schemi="contatore,accumulatore"><div class="et"><span>F</span>Radice quadrata intera senza moltiplicazioni</div>
 <p class="uses">Si costruisce con: 1.4, 2.3, 3.3</p>
 <p>Scrivi un programma che legge interi finché non ne arriva uno n ≥ 0, scartando i negativi senza stampare nulla. Poi calcola la radice quadrata intera r di n, cioè il più grande intero tale che r² ≤ n, e il resto n − r². Stampa una riga nel formato <code>radice r resto q</code>. Nel calcolo puoi usare solo somme e sottrazioni: niente moltiplicazioni, divisioni o funzioni di libreria. Per esempio, con n = 19 si ha r = 4 (perché 16 ≤ 19 &lt; 25) e si stampa <code>radice 4 resto 3</code>.</p>
 <div class="prova"><b>Prova con</b>

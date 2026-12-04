@@ -6,5 +6,5 @@
 <!--code:schemi/cifre.c#main|Quante cifre e loro somma-->
 <p>In base b si sostituisce 10 con b. Il procedimento inverso, costruire un numero dalle sue cifre, è l'accumulatore <code>v = v * 10 + cifra</code>.</p>
 <div class="pq"><b>PERCHÉ % E /</b>Nella scrittura decimale n = 10·q + r con 0 ≤ r &lt; 10: r è l'ultima cifra e q è il numero formato dalle altre. La divisione intera dà proprio q, e il resto dà r.</div>
-<div class="trap"><b>Errori tipici.</b> Usare un <code>while (n &gt; 0)</code> e dimenticare che 0 ha una cifra. Aspettarsi le cifre dalla più significativa: questo schema le dà al contrario; per l'ordine giusto serve la potenza di 10 più grande, o la ricorsione (lezione 17).</div>
+<div class="trap"><b>Errori tipici.</b> Usare un <code>while (n &gt; 0)</code> e dimenticare che 0 ha una cifra. Aspettarsi le cifre dalla più significativa: questo schema le dà al contrario; per l'ordine giusto serve partire dalla potenza di 10 più grande.</div>
 </div>

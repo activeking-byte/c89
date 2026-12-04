@@ -4,6 +4,6 @@
 <table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
 <tr><td>il dato precedente prec, più ciò che si sta contando o verificando</td><td>il primo dato diventa prec, prima del ciclo (non ha un precedente)</td><td>confronta n con prec, poi <code>prec = n</code></td><td>lo stato contiene la risposta; con meno di due dati non c'è alcuna coppia</td></tr></table>
 <!--code:schemi/precedente.c#main|Quante salite, dati fino a 0-->
-<p>Quando conta anche il successivo (picchi, minimi locali) lo stato diventa una finestra di tre valori che scorre di una posizione a ogni giro. Negli array la stessa idea si scrive confrontando <code>V[i]</code> con <code>V[i-1]</code>, partendo da i = 1.</p>
+<p>Quando conta anche il successivo (picchi, minimi locali) lo stato diventa una finestra di tre valori che scorre di una posizione a ogni giro.</p>
 <div class="trap"><b>Errori tipici.</b> Aggiornare prec prima del confronto: si confronta il dato con se stesso. Dimenticare l'aggiornamento. Contare una salita anche sul primo dato, che non ha un precedente.</div>
 </div>
