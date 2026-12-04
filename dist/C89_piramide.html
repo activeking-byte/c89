@@ -2684,7 +2684,7 @@ k = <span class="n_">0</span>;
 <div><code>4 4 4</code> → <code>non su↵non su</code></div>
 <div><code>1 2 3</code> → <code>su↵su</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Lo stato è il dato precedente, che il primo dato inizializza. Ogni nuovo dato si confronta con <code>prec</code> e solo dopo diventa a sua volta il precedente: se l'assegnamento <code>prec = x;</code> venisse prima del confronto, si confronterebbe il dato con se stesso e si stamperebbe sempre <code>non su</code>. Con tre numeri uguali con tre numeri uguali non c'è nessuna salita.</p><figure class="code"><figcaption><span></span><span>ex/06_0_5.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Lo stato è il dato precedente, che il primo dato inizializza. Ogni nuovo dato si confronta con <code>prec</code> e solo dopo diventa a sua volta il precedente: se l'assegnamento <code>prec = x;</code> venisse prima del confronto, si confronterebbe il dato con se stesso e si stamperebbe sempre <code>non su</code>. Con tre numeri uguali non c'è nessuna salita.</p><figure class="code"><figcaption><span></span><span>ex/06_0_5.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
    <span class="k_">int</span> prec, x;
@@ -5237,6 +5237,7 @@ k = <span class="n_">0</span>;
 <tr><td><code>strcpy(d, s)</code></td><td>copia s in d, terminatore compreso</td><td>d deve essere abbastanza grande</td></tr>
 <tr><td><code>strcat(d, s)</code></td><td>accoda s a d</td><td>idem</td></tr>
 <tr><td><code>strcmp(a, b)</code></td><td>&lt;0, 0, &gt;0 in ordine di codice</td><td>uguali solo se restituisce 0</td></tr></table>
+<p><code>strlen</code> restituisce un numero senza segno, di un tipo diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast della lezione 2, <code>(int) strlen(s)</code>.</p>
 <figure class="code"><figcaption><span>Rifatte a mano, per capirle davvero</span><span>pre/p_strlib.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#define DIM 50</span>
 <span class="k_">int</span> main()
@@ -5339,7 +5340,7 @@ k = <span class="n_">0</span>;
 <div><code>x</code> → <code>1</code></div>
 <div><code>precipitevolissimevolmente</code> → <code>26</code></div>
 </div>
-<details><summary>Soluzione</summary><p><code>strlen(S)</code> conta i caratteri che precedono il terminatore, che non è compreso nel conto. Il risultato ha un tipo senza segno, diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast <code>(int)</code>. L'array ha 100 celle e la lettura con <code>%99s</code> lascia sempre posto al terminatore.</p><figure class="code"><figcaption><span></span><span>ex/10_0_3.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p><code>strlen(S)</code> conta i caratteri che precedono il terminatore, che non è compreso nel conto. Per stamparlo con <code>%d</code> si usa il cast <code>(int)</code> spiegato nella lezione, sotto la tabella di string.h. L'array ha 100 celle e la lettura con <code>%99s</code> lascia sempre posto al terminatore.</p><figure class="code"><figcaption><span></span><span>ex/10_0_3.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#include &lt;string.h&gt;</span>
 <span class="p_">#define DIM 100</span>
 <span class="k_">int</span> main()
@@ -5646,7 +5647,7 @@ k = <span class="n_">0</span>;
 <div><code>Al Bo</code> → <code>Bo, Al↵6</code></div>
 <div><code>X Y</code> → <code>Y, X↵4</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Le funzioni di string.h fanno ciò che si è fatto a mano: <code>strlen</code> è il conteggio di 1.1, <code>strcpy</code> è la copia di 1.4 (senza raddoppio, terminatore compreso), <code>strcat</code> copia la seconda stringa a partire dal terminatore della prima. Si copia il cognome, si accoda <code>", "</code> (una stringa di due caratteri, non un carattere), poi il nome. Nessuna delle tre controlla lo spazio disponibile: con parole di al massimo 40 caratteri servono 40 + 2 + 40 + 1 = 83 celle, e T ne ha 100.</p><figure class="code"><figcaption><span></span><span>ex/10_2_4.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Le funzioni di string.h fanno ciò che si è fatto a mano: <code>strlen</code> è il conteggio di 1.1 (con il cast <code>(int)</code> della lezione per stamparlo), <code>strcpy</code> è la copia di 1.4 (senza raddoppio, terminatore compreso), <code>strcat</code> copia la seconda stringa a partire dal terminatore della prima. Si copia il cognome, si accoda <code>", "</code> (una stringa di due caratteri, non un carattere), poi il nome. Nessuna delle tre controlla lo spazio disponibile: con parole di al massimo 40 caratteri servono 40 + 2 + 40 + 1 = 83 celle, e T ne ha 100.</p><figure class="code"><figcaption><span></span><span>ex/10_2_4.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="p_">#include &lt;string.h&gt;</span>
 <span class="p_">#define DIM 100</span>
 <span class="k_">int</span> main()
@@ -5997,7 +5998,7 @@ k = <span class="n_">0</span>;
 <div><code>0</code> → <code>12</code></div>
 <div><code>1</code> → <code>15</code></div>
 </div>
-<details><summary>Soluzione</summary><p>Questa volta la colonna è fissata e varia la riga: il ciclo è sull'indice di riga i e l'elemento da sommare è <code>M[i][k]</code>. Per k = 2 si sommano 3, 6 e 9. Rispetto alla somma di una riga, a cambiare è quale dei due indici resta fermo; le righe sono contigue in memoria, le colonne no, ma per il programma scritto così non fa differenza.</p><figure class="code"><figcaption><span></span><span>ex/11_0_5.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
+<details><summary>Soluzione</summary><p>Questa volta la colonna è fissata e varia la riga: il ciclo è sull'indice di riga i e l'elemento da sommare è <code>M[i][k]</code>. Per k = 2 si sommano 3, 6 e 9. Rispetto alla somma di una riga, a cambiare è quale dei due indici resta fermo.</p><figure class="code"><figcaption><span></span><span>ex/11_0_5.c</span></figcaption><pre><code><span class="p_">#include &lt;stdio.h&gt;</span>
 <span class="k_">int</span> main()
 {
    <span class="k_">int</span> M[<span class="n_">3</span>][<span class="n_">3</span>] = {{<span class="n_">1</span>, <span class="n_">2</span>, <span class="n_">3</span>}, {<span class="n_">4</span>, <span class="n_">5</span>, <span class="n_">6</span>}, {<span class="n_">7</span>, <span class="n_">8</span>, <span class="n_">9</span>}};
@@ -6595,7 +6596,7 @@ k = <span class="n_">0</span>;
 <h3 class="step">Gradino 0 · base base</h3>
 
 <div class="ex" id="ex-12.0.1" data-id="12.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Una funzione che restituisce un valore</div>
-<p>Scrivi la funzione <code>int Quadrato(int x)</code>, che restituisce il quadrato di x. Il main è già scritto: legge un intero e stampa il valore restituito dalla funzione. Per esempio, con <code>5</code> si stampa <code>25</code>.</p>
+<p>Scrivi la funzione <code>int Quadrato(int x)</code>, che restituisce il quadrato di x. Il main è già scritto: legge un intero e stampa il valore restituito dalla funzione. Per esempio, con <code>5</code> si stampa <code>25</code>. Scrivi la funzione prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/12_0_1.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> n;
@@ -6616,7 +6617,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-12.0.2" data-id="12.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Due parametri: conta l'ordine</div>
-<p>Scrivi la funzione <code>int Differenza(int a, int b)</code>, che restituisce a − b. Il main è già scritto: legge due interi x e y e stampa <code>Differenza(x, y)</code>. Per esempio, con <code>7 3</code> si stampa <code>4</code>.</p>
+<p>Scrivi la funzione <code>int Differenza(int a, int b)</code>, che restituisce a − b. Il main è già scritto: legge due interi x e y e stampa <code>Differenza(x, y)</code>. Per esempio, con <code>7 3</code> si stampa <code>4</code>. Scrivi la funzione prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/12_0_2.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> x, y;
@@ -6637,7 +6638,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-12.0.3" data-id="12.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Una procedura</div>
-<p>Scrivi la procedura <code>void StampaSegno(int x)</code>, che stampa <code>positivo</code>, <code>negativo</code> o <code>zero</code>, secondo il segno di x, e va a capo. Il main è già scritto: legge un intero e chiama la procedura. Per esempio, con <code>5</code> si stampa <code>positivo</code>.</p>
+<p>Scrivi la procedura <code>void StampaSegno(int x)</code>, che stampa <code>positivo</code>, <code>negativo</code> o <code>zero</code>, secondo il segno di x, e va a capo. Il main è già scritto: legge un intero e chiama la procedura. Per esempio, con <code>5</code> si stampa <code>positivo</code>. Scrivi la procedura prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/12_0_3.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> n;
@@ -7251,7 +7252,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-13.0.5" data-id="13.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Passare un indirizzo a una funzione</div>
-<p>Scrivi la procedura <code>void Incrementa(int *p)</code>, che aumenta di 1 la variabile puntata da p. Il main è già scritto: legge a, chiama <code>Incrementa(&amp;a)</code> e stampa a. Per esempio, con <code>5</code> si stampa <code>6</code>.</p>
+<p>Scrivi la procedura <code>void Incrementa(int *p)</code>, che aumenta di 1 la variabile puntata da p. Il main è già scritto: legge a, chiama <code>Incrementa(&amp;a)</code> e stampa a. Per esempio, con <code>5</code> si stampa <code>6</code>. Scrivi la procedura prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/13_0_5.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> a;
@@ -7701,7 +7702,7 @@ k = <span class="n_">0</span>;
 <h3 class="step">Gradino 0 · base base</h3>
 
 <div class="ex" id="ex-14.0.1" data-id="14.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Un array modificato dalla funzione</div>
-<p>Scrivi la procedura <code>void Azzera(int V[])</code>, che scrive 0 nel primo elemento dell'array. Il main è già scritto: legge tre interi in un array, chiama <code>Azzera(A)</code> e stampa i tre elementi, separati da uno spazio. Per esempio, con <code>5 6 7</code> si stampa <code>0 6 7</code>.</p>
+<p>Scrivi la procedura <code>void Azzera(int V[])</code>, che scrive 0 nel primo elemento dell'array. Il main è già scritto: legge tre interi in un array, chiama <code>Azzera(A)</code> e stampa i tre elementi, separati da uno spazio. Per esempio, con <code>5 6 7</code> si stampa <code>0 6 7</code>. Scrivi la procedura prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/14_0_1.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> A[<span class="n_">3</span>];
@@ -7725,7 +7726,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-14.0.2" data-id="14.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Quanti elementi: il parametro n</div>
-<p>Scrivi la funzione <code>int Ultimo(int V[], int n)</code>, che restituisce l'ultimo dei primi n elementi di V, cioè <code>V[n-1]</code> (n almeno 1). Il main è già scritto: legge n (da 1 a 100) e n interi, e stampa il risultato. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>.</p>
+<p>Scrivi la funzione <code>int Ultimo(int V[], int n)</code>, che restituisce l'ultimo dei primi n elementi di V, cioè <code>V[n-1]</code> (n almeno 1). Il main è già scritto: legge n (da 1 a 100) e n interi, e stampa il risultato. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/14_0_2.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> A[<span class="m_">MAXN</span>];
@@ -7749,7 +7750,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-14.0.3" data-id="14.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Una stringa come parametro</div>
-<p>Scrivi la funzione <code>int Iniziale(char S[])</code>, che restituisce 1 se il primo carattere di S è una lettera maiuscola (da <code>'A'</code> a <code>'Z'</code>) e 0 altrimenti. Il main è già scritto: legge una parola di al massimo 49 caratteri e stampa il risultato. Per esempio, con <code>Ciao</code> si stampa <code>1</code>.</p>
+<p>Scrivi la funzione <code>int Iniziale(char S[])</code>, che restituisce 1 se il primo carattere di S è una lettera maiuscola (da <code>'A'</code> a <code>'Z'</code>) e 0 altrimenti. Il main è già scritto: legge una parola di al massimo 49 caratteri e stampa il risultato. Per esempio, con <code>Ciao</code> si stampa <code>1</code>. Scrivi la funzione prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/14_0_3.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">char</span> S[<span class="n_">50</span>];
@@ -7762,6 +7763,8 @@ k = <span class="n_">0</span>;
 <div><code>Ciao</code> → <code>1</code></div>
 <div><code>ciao</code> → <code>0</code></div>
 <div><code>Z</code> → <code>1</code></div>
+<div><code>@</code> → <code>0</code></div>
+<div><code>[</code> → <code>0</code></div>
 </div>
 <details><summary>Soluzione</summary><p>Una stringa si passa come un array di <code>char</code>, senza parametro con la lunghezza: la fine del testo è data dal terminatore, e qui basta comunque il primo carattere, che esiste sempre perché la parola letta con <code>%s</code> ha almeno un carattere. Nel codice ASCII le maiuscole sono consecutive, quindi <code>'A' &lt;= S[0] &amp;&amp; S[0] &lt;= 'Z'</code> le riconosce tutte; le due condizioni vanno unite con <code>&amp;&amp;</code>.</p><figure class="code"><figcaption><span></span><span>ex/14_0_3.c</span></figcaption><pre><code><span class="k_">int</span> Iniziale(<span class="k_">char</span> S[])
 {
@@ -7772,7 +7775,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-14.0.4" data-id="14.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una matrice come parametro</div>
-<p>Con <code>#define C 3</code>, scrivi la funzione <code>int UltimoElemento(int M[][C], int righe)</code>, che restituisce l'elemento dell'ultima delle prime <code>righe</code> righe, nell'ultima colonna (righe almeno 1). Il main è già scritto: legge il numero di righe r (da 1 a 10) e poi r·3 interi, riga per riga, e stampa il risultato. Per esempio, con <code>2 1 2 3 4 5 6</code> (due righe: 1 2 3 e 4 5 6) si stampa <code>6</code>.</p>
+<p>Con <code>#define C 3</code>, scrivi la funzione <code>int UltimoElemento(int M[][C], int righe)</code>, che restituisce l'elemento dell'ultima delle prime <code>righe</code> righe, nell'ultima colonna (righe almeno 1). Il main è già scritto: legge il numero di righe r (da 1 a 10) e poi r·3 interi, riga per riga, e stampa il risultato. Per esempio, con <code>2 1 2 3 4 5 6</code> (due righe: 1 2 3 e 4 5 6) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/14_0_4.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> M[<span class="m_">MAXR</span>][C];
@@ -7797,7 +7800,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-14.0.5" data-id="14.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un risultato attraverso un puntatore</div>
-<p>Scrivi la procedura <code>void Quadrato(int x, int *ris)</code>, che scrive in <code>*ris</code> il quadrato di x. Il main è già scritto: legge n, dichiara una variabile intera q, chiama <code>Quadrato(n, &amp;q)</code> e stampa q. Per esempio, con <code>5</code> si stampa <code>25</code>.</p>
+<p>Scrivi la procedura <code>void Quadrato(int x, int *ris)</code>, che scrive in <code>*ris</code> il quadrato di x. Il main è già scritto: legge n, dichiara una variabile intera q, chiama <code>Quadrato(n, &amp;q)</code> e stampa q. Per esempio, con <code>5</code> si stampa <code>25</code>. Scrivi la procedura prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/14_0_5.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> n, q;
@@ -7819,7 +7822,7 @@ k = <span class="n_">0</span>;
 </div>
 
 <div class="ex" id="ex-14.0.6" data-id="14.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due risultati</div>
-<p>Scrivi la procedura <code>void MinMax(int a, int b, int *pmin, int *pmax)</code>, che scrive in <code>*pmin</code> il minore tra a e b e in <code>*pmax</code> il maggiore (se sono uguali, entrambi valgono quel numero). Il main è già scritto: legge a e b, chiama la procedura e stampa il minimo e il massimo separati da uno spazio. Per esempio, con <code>8 3</code> si stampa <code>3 8</code>.</p>
+<p>Scrivi la procedura <code>void MinMax(int a, int b, int *pmin, int *pmax)</code>, che scrive in <code>*pmin</code> il minore tra a e b e in <code>*pmax</code> il maggiore (se sono uguali, entrambi valgono quel numero). Il main è già scritto: legge a e b, chiama la procedura e stampa il minimo e il massimo separati da uno spazio. Per esempio, con <code>8 3</code> si stampa <code>3 8</code>. Scrivi la procedura prima del main.</p>
 <figure class="code"><figcaption><span>Il main fornito</span><span>ex/14_0_6.c</span></figcaption><pre><code><span class="k_">int</span> main()
 {
    <span class="k_">int</span> a, b, mn, mx;

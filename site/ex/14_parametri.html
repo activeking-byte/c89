@@ -4,7 +4,7 @@
 <h3 class="step">Gradino 0 · base base</h3>
 
 <div class="ex" data-id="14.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Un array modificato dalla funzione</div>
-<p>Scrivi la procedura <code>void Azzera(int V[])</code>, che scrive 0 nel primo elemento dell'array. Il main è già scritto: legge tre interi in un array, chiama <code>Azzera(A)</code> e stampa i tre elementi, separati da uno spazio. Per esempio, con <code>5 6 7</code> si stampa <code>0 6 7</code>.</p>
+<p>Scrivi la procedura <code>void Azzera(int V[])</code>, che scrive 0 nel primo elemento dell'array. Il main è già scritto: legge tre interi in un array, chiama <code>Azzera(A)</code> e stampa i tre elementi, separati da uno spazio. Per esempio, con <code>5 6 7</code> si stampa <code>0 6 7</code>. Scrivi la procedura prima del main.</p>
 <!--code:ex/14_0_1.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>5 6 7</code> → <code>0 6 7</code></div>
@@ -15,7 +15,7 @@
 </div>
 
 <div class="ex" data-id="14.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Quanti elementi: il parametro n</div>
-<p>Scrivi la funzione <code>int Ultimo(int V[], int n)</code>, che restituisce l'ultimo dei primi n elementi di V, cioè <code>V[n-1]</code> (n almeno 1). Il main è già scritto: legge n (da 1 a 100) e n interi, e stampa il risultato. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>.</p>
+<p>Scrivi la funzione <code>int Ultimo(int V[], int n)</code>, che restituisce l'ultimo dei primi n elementi di V, cioè <code>V[n-1]</code> (n almeno 1). Il main è già scritto: legge n (da 1 a 100) e n interi, e stampa il risultato. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
 <!--code:ex/14_0_2.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>3 4 5 6</code> → <code>6</code></div>
@@ -26,18 +26,20 @@
 </div>
 
 <div class="ex" data-id="14.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Una stringa come parametro</div>
-<p>Scrivi la funzione <code>int Iniziale(char S[])</code>, che restituisce 1 se il primo carattere di S è una lettera maiuscola (da <code>'A'</code> a <code>'Z'</code>) e 0 altrimenti. Il main è già scritto: legge una parola di al massimo 49 caratteri e stampa il risultato. Per esempio, con <code>Ciao</code> si stampa <code>1</code>.</p>
+<p>Scrivi la funzione <code>int Iniziale(char S[])</code>, che restituisce 1 se il primo carattere di S è una lettera maiuscola (da <code>'A'</code> a <code>'Z'</code>) e 0 altrimenti. Il main è già scritto: legge una parola di al massimo 49 caratteri e stampa il risultato. Per esempio, con <code>Ciao</code> si stampa <code>1</code>. Scrivi la funzione prima del main.</p>
 <!--code:ex/14_0_3.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>Ciao</code> → <code>1</code></div>
 <div><code>ciao</code> → <code>0</code></div>
 <div><code>Z</code> → <code>1</code></div>
+<div><code>@</code> → <code>0</code></div>
+<div><code>[</code> → <code>0</code></div>
 </div>
 <details><summary>Soluzione</summary><p>Una stringa si passa come un array di <code>char</code>, senza parametro con la lunghezza: la fine del testo è data dal terminatore, e qui basta comunque il primo carattere, che esiste sempre perché la parola letta con <code>%s</code> ha almeno un carattere. Nel codice ASCII le maiuscole sono consecutive, quindi <code>'A' &lt;= S[0] &amp;&amp; S[0] &lt;= 'Z'</code> le riconosce tutte; le due condizioni vanno unite con <code>&amp;&amp;</code>.</p><!--code:ex/14_0_3.c#main--></details>
 </div>
 
 <div class="ex" data-id="14.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una matrice come parametro</div>
-<p>Con <code>#define C 3</code>, scrivi la funzione <code>int UltimoElemento(int M[][C], int righe)</code>, che restituisce l'elemento dell'ultima delle prime <code>righe</code> righe, nell'ultima colonna (righe almeno 1). Il main è già scritto: legge il numero di righe r (da 1 a 10) e poi r·3 interi, riga per riga, e stampa il risultato. Per esempio, con <code>2 1 2 3 4 5 6</code> (due righe: 1 2 3 e 4 5 6) si stampa <code>6</code>.</p>
+<p>Con <code>#define C 3</code>, scrivi la funzione <code>int UltimoElemento(int M[][C], int righe)</code>, che restituisce l'elemento dell'ultima delle prime <code>righe</code> righe, nell'ultima colonna (righe almeno 1). Il main è già scritto: legge il numero di righe r (da 1 a 10) e poi r·3 interi, riga per riga, e stampa il risultato. Per esempio, con <code>2 1 2 3 4 5 6</code> (due righe: 1 2 3 e 4 5 6) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
 <!--code:ex/14_0_4.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>2 1 2 3 4 5 6</code> → <code>6</code></div>
@@ -48,7 +50,7 @@
 </div>
 
 <div class="ex" data-id="14.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un risultato attraverso un puntatore</div>
-<p>Scrivi la procedura <code>void Quadrato(int x, int *ris)</code>, che scrive in <code>*ris</code> il quadrato di x. Il main è già scritto: legge n, dichiara una variabile intera q, chiama <code>Quadrato(n, &amp;q)</code> e stampa q. Per esempio, con <code>5</code> si stampa <code>25</code>.</p>
+<p>Scrivi la procedura <code>void Quadrato(int x, int *ris)</code>, che scrive in <code>*ris</code> il quadrato di x. Il main è già scritto: legge n, dichiara una variabile intera q, chiama <code>Quadrato(n, &amp;q)</code> e stampa q. Per esempio, con <code>5</code> si stampa <code>25</code>. Scrivi la procedura prima del main.</p>
 <!--code:ex/14_0_5.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>5</code> → <code>25</code></div>
@@ -59,7 +61,7 @@
 </div>
 
 <div class="ex" data-id="14.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due risultati</div>
-<p>Scrivi la procedura <code>void MinMax(int a, int b, int *pmin, int *pmax)</code>, che scrive in <code>*pmin</code> il minore tra a e b e in <code>*pmax</code> il maggiore (se sono uguali, entrambi valgono quel numero). Il main è già scritto: legge a e b, chiama la procedura e stampa il minimo e il massimo separati da uno spazio. Per esempio, con <code>8 3</code> si stampa <code>3 8</code>.</p>
+<p>Scrivi la procedura <code>void MinMax(int a, int b, int *pmin, int *pmax)</code>, che scrive in <code>*pmin</code> il minore tra a e b e in <code>*pmax</code> il maggiore (se sono uguali, entrambi valgono quel numero). Il main è già scritto: legge a e b, chiama la procedura e stampa il minimo e il massimo separati da uno spazio. Per esempio, con <code>8 3</code> si stampa <code>3 8</code>. Scrivi la procedura prima del main.</p>
 <!--code:ex/14_0_6.c#dato|Il main fornito-->
 <div class="prova"><b>Prova con</b>
 <div><code>3 8</code> → <code>3 8</code></div>

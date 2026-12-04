@@ -21,6 +21,7 @@
 <tr><td><code>strcpy(d, s)</code></td><td>copia s in d, terminatore compreso</td><td>d deve essere abbastanza grande</td></tr>
 <tr><td><code>strcat(d, s)</code></td><td>accoda s a d</td><td>idem</td></tr>
 <tr><td><code>strcmp(a, b)</code></td><td>&lt;0, 0, &gt;0 in ordine di codice</td><td>uguali solo se restituisce 0</td></tr></table>
+<p><code>strlen</code> restituisce un numero senza segno, di un tipo diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast della lezione 2, <code>(int) strlen(s)</code>.</p>
 <!--code:pre/p_strlib.c#main|Rifatte a mano, per capirle davvero-->
 <div class="trap"><b>Errori tipici.</b> <code>s1 == s2</code> confronta indirizzi: si usa <code>strcmp(s1, s2) == 0</code>. Dimenticare di scrivere <code>'\0'</code> alla fine di una stringa costruita a mano. Leggere con <code>%s</code> senza limite di lunghezza.</div>
 
