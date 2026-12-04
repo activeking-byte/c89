@@ -24,21 +24,6 @@ void Conversioni(void)
 }
 /*@end*/
 
-/*@snip incrementi*/
-void Incrementi(void)
-{
-   int i = 5, j;
-
-   j = i++;    /* j = 5, poi i = 6 (post-incremento) */
-   printf("%d %d\n", i, j);
-   j = ++i;    /* i = 7, poi j = 7 (pre-incremento) */
-   printf("%d %d\n", i, j);
-   i += 3;     /* abbreviazione di i = i + 3 */
-   i *= 2;     /* i = i * 2 */
-   printf("%d\n", i);
-}
-/*@end*/
-
 /*@snip cortocircuito*/
 void Cortocircuito(void)
 {
@@ -152,7 +137,6 @@ int main(void)
    if (s == 1)
    {
       Conversioni();
-      Incrementi();
       Cortocircuito();
       Menu(1); Menu(3); Menu(7);
       Tipi();
