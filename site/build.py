@@ -90,6 +90,30 @@ def schemi_parts(metas):
         if not any(k in x['usatoDa'] for x in SCHEMI): del EXS[k]
     return out
 
+PALESTRA = []
+
+def palestra_parts(metas):
+    """Esercizi della palestra: <template id="P-ID">, PALESTRA = [{id, titolo, g, lez: [id lezione], schemi}]."""
+    sys.path.insert(0, os.path.join(R, '..', 'tools', 'novice'))
+    import exmeta
+    root = os.path.join(R, '..')
+    pref = {}
+    for f in sorted(glob.glob(os.path.join(R, 'ch', '*.html'))):
+        pref[os.path.basename(f)[:-5].split('_')[0]] = metas[len(pref)]['id']
+    out = []
+    for e in exmeta.load(root):
+        if not e['file'].replace(os.sep, '/').startswith('site/palestra/'):
+            continue
+        for l in e['lez']:
+            if l not in pref: sys.exit('lezione sconosciuta %s in %s' % (l, e['id']))
+        body = open(os.path.join(root, e['file']), encoding='utf-8').read()
+        body = re.sub(r'<!--code:([\w./]+#\w+)(?:\|(.*?))?-->', code_block, body)
+        body = re.sub(r'<pre class="c">(.*?)</pre>', inline_c, body, flags=re.S)
+        PALESTRA.append({'id': e['id'], 'titolo': e['titolo'], 'g': e['g'],
+                         'lez': [pref[l] for l in e['lez']], 'schemi': e['schemi']})
+        out.append('<template id="P-%s">%s</template>' % (e['id'], body))
+    return out
+
 def main():
     tpl = open(os.path.join(R, 'template.html'), encoding='utf-8').read()
     metas, parts = [], []
@@ -118,6 +142,7 @@ def main():
         for r in m['req']:
             if r not in ids: sys.exit('prerequisito sconosciuto %s in %s' % (r, m['id']))
     parts += schemi_parts(metas)
+    parts += palestra_parts(metas)
     traces = {}
     for name in sorted(used):
         d = json.load(open(os.path.join(R, 'tr', name + '.c.json')))
@@ -126,9 +151,10 @@ def main():
     out = (tpl.replace('{{LESSONS}}', '\n'.join(parts))
               .replace('{{META}}', json.dumps(metas, ensure_ascii=False))
               .replace('{{SCHEMI}}', json.dumps(SCHEMI, ensure_ascii=False).replace('</', '<\\/'))
+              .replace('{{PALESTRA}}', json.dumps(PALESTRA, ensure_ascii=False).replace('</', '<\\/'))
               .replace('{{EX}}', json.dumps(EXS, ensure_ascii=False).replace('</', '<\\/'))
               .replace('{{TRACES}}', json.dumps(traces, separators=(',', ':')).replace('</', '<\\/')))
     open(os.path.join(R, '..', 'dist', 'C89_piramide.html'), 'w', encoding='utf-8').write(out)
-    print('ok', len(out), 'byte,', len(metas), 'lezioni,', len(traces), 'tracce')
+    print('ok', len(out), 'byte,', len(metas), 'lezioni,', len(PALESTRA), 'esercizi di palestra,', len(traces), 'tracce')
 
 main()

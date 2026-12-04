@@ -14,7 +14,8 @@ make build                 # genera dist/C89_piramide.html
 make test                  # compila ed esegue tutte le soluzioni contro i casi "Prova con"
 make audit                 # controlla che nessuna lezione usi concetti spiegati dopo
 make trace NAME=t05_somma INPUT="4 7 2 -1"   # rigenera una traccia passo-passo (serve gdb)
-make all                   # test + audit + build
+make all                   # test + check-syntax + check-deps + audit + build
+make test-ui               # prova la palestra nel browser (serve node + playwright; non è in all)
 ```
 
 Requisiti: python3, gcc, bash; gdb solo per rigenerare le tracce; valgrind per i test delle lezioni 18-19

@@ -1,4 +1,4 @@
-.PHONY: all build test audit trace help check-syntax check-deps novice-views
+.PHONY: all build test audit trace help check-syntax check-deps novice-views test-ui
 
 help:
 	@echo "make build   - genera dist/C89_piramide.html"
@@ -8,6 +8,7 @@ help:
 	@echo "make check-syntax - controlla che il codice mostrato non usi costrutti non ancora spiegati (usa novice-views)"
 	@echo "make check-deps - controlla dipendenze tra esercizi (usa, schemi, codice delle soluzioni e delle schede degli schemi; usa novice-views)"
 	@echo "make novice-views - rigenera tools/novice/build (used.json, prose/, student/)"
+	@echo "make test-ui - prova la palestra nel browser con Playwright (serve node + playwright; NON fa parte di all)"
 	@echo "make all     - test + check-syntax + check-deps + audit + build"
 
 build:
@@ -37,3 +38,10 @@ check-deps: novice-views
 	python3 -I tools/novice/check_deps.py --root .
 
 all: test check-syntax check-deps audit build
+
+# Prova dell'interfaccia (palestra, filtri, indizi, localStorage rotto, 375 px) con Playwright.
+# Non e' in `all` di proposito: richiede node e il pacchetto playwright con Chromium, che non sono
+# requisiti del progetto (CLAUDE.md: python3, gcc, bash). Dipende da build; si lancia a parte.
+test-ui: build
+	@command -v node >/dev/null || { echo "test-ui: node non trovato"; exit 1; }
+	node tools/novice/test_palestra.js dist/C89_piramide.html

@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.000" data-g="1" data-lez="05" data-schemi="contatore" data-usa=""><div class="et"><span>P.000</span>Quanti numeri pari</div>
+<p>Leggi un intero n ≥ 0 e poi n interi. Stampa quanti tra gli n interi letti sono pari (lo zero è pari). Se n vale 0 non c'è nessun intero da leggere e il risultato è 0. Per esempio, con n = 4 e i numeri 3, 8, 5, 6 il risultato è 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵3↵8↵5↵6</code> → <code>2</code></div>
+<div><code>3↵1↵7↵9</code> → <code>0</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<div class="ind1"><p>Il testo chiede «quanti»: è lo schema <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>. Rileggi la scheda, poi chiediti quale proprietà deve avere un numero per essere contato.</p></div>
+<div class="ind2"><p>Stato: una variabile <code>pari</code> con il numero di pari incontrati finora. Inizio: <code>pari = 0</code>, prima di leggere qualunque numero. Passo: ad ogni giro si legge un numero e, solo se è pari, <code>pari</code> aumenta di 1. Fine: dopo n giri <code>pari</code> è la risposta. Con n = 0 il ciclo non gira e resta 0.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Un numero è pari se il resto della divisione per 2 è 0, cioè se <code>x % 2 == 0</code>. Il contatore parte da 0 fuori dal ciclo: se fosse azzerato dentro, conterebbe soltanto l'ultimo numero. L'incremento sta dentro l'<code>if</code>, perché si contano solo i numeri pari e non tutti quelli letti. Il ciclo <code>for</code> esegue il corpo esattamente n volte, quindi con n = 0 non legge nulla e stampa 0.</p><!--code:palestra/000.c#main--></details>
+</div>

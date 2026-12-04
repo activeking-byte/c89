@@ -179,6 +179,29 @@ h3.step{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(-
 .prova>b{display:block;font-size:12px;color:var(--t3);letter-spacing:.04em}
 .prova div{margin:2px 0}
 pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e8b4ae;font-size:12.5px;white-space:pre-wrap;margin:10px 0}
+/* palestra */
+.pf{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.pf label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--t3);flex:1 1 150px}
+.pf select{font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:42px;width:100%}
+.pcnt{font-size:14px;color:var(--t2);margin:10px 0}
+.pli{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--p1);margin:6px 0}
+.pli .t{flex:1 1 220px;font-weight:650;font-size:16px;color:var(--tx);text-decoration:none;line-height:1.35}
+.pli .t:hover{color:var(--acc)}
+.pli .gs{font:600 12px var(--mono);color:var(--acc);white-space:nowrap}
+.pli .ch{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.pli.fatto{border-color:#2f6b52}.pli.fatto .t::before{content:"✓ ";color:var(--ok)}
+.pli .chip,.pex .chip{text-decoration:none}
+.pli .chip.sc,.pex .chip.sc{color:var(--vio)}
+.plempty{border:1px dashed var(--ln);border-radius:10px;padding:18px;color:var(--t2);text-align:center;margin:10px 0}
+.pex .ex .et{display:none}
+.pex .ex{margin-top:6px}
+.hints{margin:16px 0}
+.hint{border-left:3px solid var(--acc);background:var(--p1);border-radius:0 10px 10px 0;padding:8px 16px;margin:10px 0;font-size:16px}
+.hint>b{display:block;font-size:12px;letter-spacing:.04em;color:var(--acc)}
+.hint details.sol{margin:0}
+.hint details.sol>summary{display:none}
+.hbtn{border-color:#6a5a33;color:var(--acc)}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top b{flex:1 1 100%}.top .sp{display:none}.bar{width:60px;flex:1 1 60px}.top button{padding:8px 10px}.nav2 .btn{flex:1 1 100%}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
@@ -188,6 +211,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
   <span class="ptx" id="ptx"></span><div class="bar"><i id="pbar"></i></div>
   <button id="toMap">Mappa</button>
   <button data-go="schemi">Schemi</button>
+  <button data-go="palestra">Palestra</button>
 </div>
 
 <section class="view" id="v-map"><div class="wrap">
@@ -195,7 +219,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
     <h1>Il C costruito a piramide</h1>
     <p>Ogni lezione usa soltanto ciò che hanno costruito quelle sotto di lei. Si parte dalla base e si sale: la lezione evidenziata è la prossima consigliata.</p>
     <p>In ogni lezione trovi un'idea chiave, un esempio da eseguire passo per passo (codice a sinistra, memoria a destra, valori reali registrati dal debugger), una verifica veloce ed esercizi graduati con soluzione.</p>
-    <p style="margin-top:16px"><button class="btn" id="go" style="border-color:#6a5a33;color:#f0b45c">Inizia</button> <button class="btn" data-go="schemi">Schemi di soluzione</button></p>
+    <p style="margin-top:16px"><button class="btn" id="go" style="border-color:#6a5a33;color:#f0b45c">Inizia</button> <button class="btn" data-go="schemi">Schemi di soluzione</button> <button class="btn" data-go="palestra">Palestra di esercizi</button></p>
   </div>
   <div class="pyr" id="pyr"></div>
 </div></section>
@@ -204,6 +228,10 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 <section class="view" id="v-sch"><div class="wrap" id="sch"></div></section>
 
+<section class="view" id="v-pal"><div class="wrap" id="pal"></div></section>
+
+<section class="view" id="v-pex"><div class="wrap pex" id="pex"></div></section>
+
 {{LESSONS}}
 
 <script>
@@ -211,8 +239,10 @@ const META={{META}};
 const TR={{TRACES}};
 const SCHEMI={{SCHEMI}};
 const EX={{EX}};
+const PALESTRA={{PALESTRA}};
 {
 const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const done=id=>S.get('c89v2:'+id)==='1';
 const byId={};META.forEach(m=>byId[m.id]=m);
 const LV=["","Fondamenta: la macchina e le prime istruzioni","Ripetere: cicli e metodo","Collezioni: array, stringhe, matrici","Organizzare: funzioni, puntatori, struct","Strutture: ricorsione e memoria dinamica","Persistenza e verifica"];
@@ -231,13 +261,65 @@ function showSchemi(){
   document.getElementById('sch').innerHTML=h;document.getElementById('v-sch').classList.add('on');window.scrollTo(0,0);prog()}
 function showSchema(sid){
   const s=schById[sid],m=byId[s.lez];
-  const ex=s.usatoDa.map(e=>{const x=EX[e];return '<a class="chip" href="#'+x[0]+'/ex-'+e+'" data-go="'+x[0]+'/ex-'+e+'">'+exLabel(e)+' · '+x[1]+'</a>'}).join('');
+  const ex=s.usatoDa.map(e=>{const x=EX[e],to=x[0]==='palestra'?e:x[0]+'/ex-'+e;return '<a class="chip" href="#'+to+'" data-go="'+to+'">'+exLabel(e)+' · '+x[1]+'</a>'}).join('');
   document.getElementById('sch').innerHTML='<div class="read lh"><div class="meta"><span class="chip" data-go="schemi">← tutti gli schemi</span><span>introdotto nella lezione</span><span class="chip" data-go="'+m.id+'">'+m.n+' '+m.t+'</span></div><h1>'+s.nome+'</h1></div>'+
    '<div class="body">'+document.getElementById('S-'+sid).innerHTML+'</div><div class="read"><h2>Esercizi che lo usano</h2>'+(ex?'<div class="exl">'+ex+'</div>':'<p>Nessun esercizio lo dichiara ancora.</p>')+'</div>';
   document.getElementById('v-sch').classList.add('on');window.scrollTo(0,0);prog()}
+/* palestra */
+const palById={};PALESTRA.forEach(e=>palById[e.id]=e);
+const mem={};
+function pget(k){const v=S.get(k);return v===null||v===undefined?(k in mem?mem[k]:null):v}
+function pset(k,v){mem[k]=v;S.set(k,v)}
+const pFatto=id=>pget('c89p:fatto:'+id)==='1';
+const pAiuto=id=>+pget('c89p:aiuto:'+id)||0;
+const GL={'0':'0 · base base','1':'1 · mattoni','2':'2 · combinare','3':'3 · ragionare','F':'F · da esame'};
+const F={lez:'',sch:'',g:'',st:''};
+function pFiltrati(){return PALESTRA.filter(e=>(!F.lez||e.lez.indexOf(F.lez)>=0)&&(!F.sch||e.schemi.indexOf(F.sch)>=0)&&(!F.g||e.g===F.g)&&
+  (!F.st||(F.st==='fatti')===pFatto(e.id)))}
+function pChips(e){return e.lez.map(l=>'<a class="chip" href="#'+l+'" data-go="'+l+'">lezione '+byId[l].n+'</a>').join('')+
+  e.schemi.filter(x=>schById[x]).map(x=>'<a class="chip sc" href="#schema-'+x+'" data-go="schema-'+x+'">'+esc(schById[x].nome)+'</a>').join('')}
+function pLista(){
+  const l=pFiltrati(),n=l.length;
+  document.getElementById('pl-cnt').textContent=n+' '+(n===1?'esercizio':'esercizi');
+  document.getElementById('pl-list').innerHTML=n?l.map(e=>'<div class="pli'+(pFatto(e.id)?' fatto':'')+'"><a class="t" href="#'+e.id+'" data-go="'+e.id+'">'+esc(e.titolo)+'</a>'+
+    '<span class="gs">difficoltà '+esc(e.g)+'</span><div class="ch">'+pChips(e)+'</div></div>').join(''):
+    '<div class="plempty">nessun esercizio con questi filtri</div>'}
+function showPal(){
+  const lez=META.filter(m=>PALESTRA.some(e=>e.lez.indexOf(m.id)>=0)),sch=SCHEMI.filter(s=>PALESTRA.some(e=>e.schemi.indexOf(s.id)>=0));
+  const sel=(id,lab,ops,v)=>'<label>'+lab+'<select id="'+id+'"><option value="">tutti</option>'+ops.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>';
+  document.getElementById('pal').innerHTML='<div class="read lh"><h1>Palestra</h1><p class="goal">Esercizi nuovi, in ordine sparso e senza blocchi: parti da dove vuoi. Filtra per lezione, per schema o per difficoltà. Ogni esercizio ha due indizi e la soluzione: aprili solo quando serve, uno alla volta.</p></div>'+
+   '<div class="pf">'+sel('f-lez','Lezione',lez.map(m=>[m.id,m.n+' · '+m.t]),F.lez)+sel('f-sch','Schema',sch.map(s=>[s.id,s.nome]),F.sch)+
+   sel('f-g','Difficoltà',['0','1','2','3','F'].map(g=>[g,GL[g]]),F.g)+sel('f-st','Stato',[['dafare','da fare'],['fatti','fatti']],F.st)+'</div>'+
+   '<div class="pcnt" id="pl-cnt" aria-live="polite"></div><div id="pl-list"></div>';
+  [['f-lez','lez'],['f-sch','sch'],['f-g','g'],['f-st','st']].forEach(([id,k])=>document.getElementById(id).onchange=function(){F[k]=this.value;pLista()});
+  pLista();document.getElementById('v-pal').classList.add('on');window.scrollTo(0,0);prog()}
+function showP(id){
+  const e=palById[id],box=document.createElement('div');
+  box.innerHTML=document.getElementById('P-'+id).innerHTML;
+  const hint=['ind1','ind2','sol'].map(c=>{const x=box.querySelector('.'+c);if(x)x.remove();return x});
+  let l=pFiltrati();if(l.indexOf(e)<0)l=PALESTRA;
+  const i=l.indexOf(e),pv=l[i-1],nx=l[i+1];
+  const nome=['Indizio 1','Indizio 2','Soluzione'];
+  document.getElementById('pex').innerHTML='<div class="read lh"><div class="meta"><span class="chip" data-go="palestra">← palestra</span><span>difficoltà '+esc(GL[e.g]||e.g)+'</span>'+pChips(e)+'</div><h1>'+esc(e.titolo)+'</h1></div>'+
+   '<div class="read">'+box.innerHTML+'<div class="hints" id="hints"></div><div><button class="btn" id="pdone"></button></div></div>'+
+   '<div class="nav2">'+(pv?'<button class="btn" data-go="'+pv.id+'">← '+esc(pv.titolo)+'</button>':'<span></span>')+
+   (nx?'<button class="btn" data-go="'+nx.id+'">'+esc(nx.titolo)+' →</button>':'<span></span>')+'</div>';
+  function hints(){
+    const n=pAiuto(id);let h='';
+    for(let k=0;k<n&&k<3;k++){const x=hint[k];if(!x)continue;if(k===2)x.open=true;
+      h+='<div class="hint"><b>'+nome[k]+'</b>'+x.outerHTML+'</div>'}
+    if(n<3)h+='<button class="btn hbtn" data-h="'+(n+1)+'">'+nome[n]+'</button>';
+    const el=document.getElementById('hints');el.innerHTML=h;
+    const b=el.querySelector('[data-h]');if(b)b.onclick=()=>{pset('c89p:aiuto:'+id,String(+b.dataset.h));hints()}}
+  function done(){const b=document.getElementById('pdone'),f=pFatto(id);b.classList.toggle('done-b',f);b.textContent=f?'Fatto ✓':'Segna come fatto'}
+  document.getElementById('pdone').onclick=()=>{pset('c89p:fatto:'+id,pFatto(id)?'0':'1');done()};
+  hints();done();
+  document.getElementById('v-pex').classList.add('on');window.scrollTo(0,0);prog()}
 function show(h){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   if(h==='schemi'){showSchemi();return}
+  if(h==='palestra'){showPal();return}
+  if(palById[h]){showP(h);return}
   if(h&&h.indexOf('schema-')===0&&schById[h.slice(7)]){showSchema(h.slice(7));return}
   const sl=(h||'').indexOf('/'),id=sl<0?h:h.slice(0,sl),anc=sl<0?'':h.slice(sl+1);
   if(!id||!byId[id]){map();document.getElementById('v-map').classList.add('on');prog();window.scrollTo(0,0);return}
@@ -278,7 +360,6 @@ function initBits(w){let v=+(w.dataset.v||0);
     w.querySelector('.u').textContent=v;w.querySelector('.c').textContent=v>127?v-256:v;w.querySelector('.h').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
   r()}
 /* stepper */
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function fmt(d){
   if(d===null||d===undefined)return '<span class="g">?</span>';
   if(typeof d==='number')return String(d);
