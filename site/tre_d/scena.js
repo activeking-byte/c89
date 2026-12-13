@@ -544,7 +544,7 @@ export class Scena {
 
   filo(p) {
     const { v } = p, id = p.id + ':' + v.i;
-    if (v.s === 'costante' || v.s === 'funzione') return null;         // il testo o il nome è già scritto nella cella
+    if (v.s === 'costante' || v.s === 'funzione' || v.s === 'file') return null;         // il testo o il nome è già scritto nella cella
     const a = this.arrivo(v), rotto = ROTTO.has(v.s);
     let f = this.fili.get(id);
     if (!f) this.fili.set(id, f = this.nuovoFilo(this.punto(p)));
@@ -701,7 +701,7 @@ export class Scena {
       libero: `Punta a ${chi}, già liberato.`,
       morto: 'Punta a una variabile che non esiste più.' + (v.riusato ? ' Quel posto ora è usato da altro.' : ''),
       oltre: `Punta subito dopo la fine di ${chi}: lecito, ma non va letto.`,
-      costante: 'Testo fisso scritto nel programma.', funzione: 'Punta a una funzione.',
+      costante: 'Testo fisso scritto nel programma.', funzione: 'Punta a una funzione.', file: `File aperto con fopen: ${v.c}.`,
       ignoto: 'Punta fuori da tutto ciò che Memoria riesce a vedere.',
     }[v.s]);
     if (v.k !== '?' && v.v !== undefined && !v.x) parti.push(`valore: ${v.v}`);
@@ -773,5 +773,5 @@ function diceValore(v) {
   if (v.k === '?') return 'non letto';
   if (v.k !== 'p') return v.x && !v.nota ? '?' : String(v.v);
   if (v.t !== undefined) return `"${v.t}"`;
-  return { nullo: 'NULL', incerto: '?', funzione: v.c, morto: 'sparita' }[v.s] || v.v;
+  return { nullo: 'NULL', incerto: '?', funzione: v.c, file: v.c, morto: 'sparita' }[v.s] || v.v;
 }

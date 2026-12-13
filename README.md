@@ -20,6 +20,8 @@ Sito: https://activeking-byte.github.io/c89/
   soluzione. Nessun esercizio è bloccato: scegli quello che vuoi.
 - **La vista 3D.** Nelle lezioni 12-19 la memoria degli esempi passo passo si può vedere in due modi, *Classica* o *3D*, con
   gli stessi passi e gli stessi valori. La scelta resta salvata.
+- **Il Laboratorio.** Scrivi un programma in C89, premi *Esegui* e guardi la memoria riga per riga. Gli errori tipici (indice fuori
+  dall'array, puntatore mai inizializzato, memoria già liberata) sono spiegati con la riga. Gira nel browser, anche senza rete.
 - **I progressi** si salvano nel browser (localStorage): restano sullo stesso dispositivo e browser.
 
 ## Uso offline

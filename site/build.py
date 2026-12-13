@@ -58,9 +58,9 @@ EX_ID = re.compile(r'(<div class="ex(?: [^"]*)?")[^>]*data-id="([^"]+)"')
 SCHEMI, EXS = [], {}
 
 def moduli_3d():
-    """La scena 3D (site/tre_d/*.js) compressa in un testo solo: la pagina la apre solo se si sceglie la vista 3D."""
+    """La scena 3D e l'interprete del Laboratorio (site/tre_d/*.js) compressi in un testo solo: la pagina lo apre solo quando serve."""
     m = {}
-    for f in ('three.core', 'three.module', 'OrbitControls', 'disposizione', 'scena'):
+    for f in ('three.core', 'three.module', 'OrbitControls', 'disposizione', 'scena', 'c89'):
         with open(os.path.join(R, 'tre_d', f + '.js'), encoding='utf-8') as fh: m[f] = fh.read()
     return base64.b64encode(gzip.compress(json.dumps(m, ensure_ascii=False).encode('utf-8'), 9, mtime=0)).decode('ascii')
 

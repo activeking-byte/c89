@@ -50,7 +50,7 @@ a{color:var(--blu)}
 .next h1{font-size:clamp(26px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;text-wrap:balance}
 .next p{color:var(--t2);margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .intro{color:var(--t2);margin:0 0 14px;max-width:62ch}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .tile{display:block;text-decoration:none;color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .tile:hover{transform:translateY(-3px);background:var(--p2);border-color:var(--acc)}
 .tile b{display:block;font-size:16px}
@@ -269,6 +269,44 @@ h3.step{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(-
 .prova>b{display:block;font-size:12px;color:var(--t3);letter-spacing:.04em}
 .prova div{margin:2px 0}
 pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e8b4ae;font-size:12.5px;white-space:pre-wrap;margin:10px 0}
+/* laboratorio: a sinistra si scrive, a destra si guarda */
+#v-lab .wrap{max-width:1500px}
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;margin-top:18px}
+.labd .trace{margin:0}
+.labd .trace .src,.labd .trace.in3d .src{display:none}
+.labd .trace .tb{grid-template-columns:1fr}
+.labd .sc3{height:clamp(270px,100vh - 470px,620px)}
+.labd .mem{min-height:260px}
+.labd .tn{height:60px;overflow:auto}
+.labb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.labb select{flex:1 1 180px;font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px}
+.edt{display:grid;grid-template-columns:44px minmax(0,1fr);height:min(560px,60vh);border:1px solid var(--ln);border-radius:12px;background:#090b0e;overflow:hidden}
+.edt:focus-within{border-color:var(--acc)}
+.edt pre,.edt textarea{font:13.5px/21px var(--mono);padding:10px 0;margin:0;tab-size:3;overflow:hidden;font-variant-ligatures:none}
+.edt .num{color:#8d98ad;text-align:right;padding-right:10px;user-select:none}
+.edt .fog{position:relative;overflow:hidden}
+.edt .fog pre{position:absolute;left:0;top:0;min-width:100%;padding-left:8px;pointer-events:none;will-change:transform}
+.edt textarea{position:absolute;inset:0;width:100%;height:100%;padding-left:8px;border:0;outline:0;resize:none;background:none;color:transparent;caret-color:var(--acc);white-space:pre;overflow:auto}
+.edt textarea::selection{background:#4a78d866}
+.edt .qui{position:absolute;left:0;right:0;height:21px;background:#ffcc3326;border-left:3px solid var(--acc)}
+.edt .qui.male{background:#ff465833;border-color:#ff4658}
+.labi{margin:10px 0 0}
+.labi>summary{color:var(--blu);font-size:15px;min-height:32px}
+.labi label{display:block;font-size:13.5px;color:var(--t2);margin:8px 0}
+.labi textarea,.labi input{display:block;width:100%;margin-top:3px;font:14px/1.5 var(--mono);color:var(--tx);background:var(--bg0);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical}
+.labm{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.labm[hidden],.labm:empty{display:none}
+.labm button{display:block;width:100%;text-align:left;font:15px/1.4 var(--sans);color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--blu);border-radius:0 10px 10px 0;padding:8px 14px;cursor:pointer}
+.labm button:hover{background:var(--p2)}
+.labm .e{border-left-color:#ff4658}.labm .m{border-left-color:var(--acc)}
+.labv{border:1px dashed var(--ln);border-radius:14px;padding:36px 26px;color:var(--t2)}
+.labv p{max-width:56ch}
+.labf{margin:12px 0 0}
+.labf pre{border:1px solid var(--ln);border-radius:8px;background:#090b0e;margin-top:4px;max-height:180px;overflow:auto}
+.trace .prv{font:600 13px var(--sans);color:var(--blu);background:none;border:0;padding:6px 8px;min-height:34px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.trace .th .az{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:980px){.lab{grid-template-columns:1fr}.labd .sc3{height:clamp(270px,100vh - 420px,460px)}.labd{scroll-margin-top:8px}.edt{height:min(420px,52vh)}}
+@media(max-width:600px){.nv button{padding:8px 9px}}
 /* palestra */
 .pf{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .pf label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--t3);flex:1 1 150px}
@@ -301,7 +339,7 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <body>
 <div class="top">
   <button class="lg" id="toMap" data-go="mappa" type="button">C89 a piramide</button>
-  <nav class="nv"><button data-go="mappa" data-v="map" type="button">Percorso</button><button data-go="schemi" data-v="sch" type="button">Schemi</button><button data-go="palestra" data-v="pal" type="button">Palestra</button></nav>
+  <nav class="nv"><button data-go="mappa" data-v="map" type="button">Percorso</button><button data-go="schemi" data-v="sch" type="button">Schemi</button><button data-go="palestra" data-v="pal" type="button">Palestra</button><button data-go="laboratorio" data-v="lab" type="button">Laboratorio</button></nav>
   <span class="sp"></span>
   <span class="prog"><span class="ptx" id="ptx"></span><div class="bar"><i id="pbar"></i></div></span>
 </div>
@@ -313,6 +351,8 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 <section class="view" id="v-sch"><div class="wrap" id="sch"></div></section>
 
 <section class="view" id="v-pal"><div class="wrap" id="pal"></div></section>
+
+<section class="view" id="v-lab"><div class="wrap" id="labor"></div></section>
 
 <section class="view" id="v-pex"><div class="wrap pex" id="pex"></div></section>
 
@@ -350,6 +390,7 @@ function map(){const nx=nextId(),any=META.some(m=>done(m.id));let h;
   h='<div>'+h+'<div class="trio">'+
     '<a class="tile fade" href="#schemi" data-go="schemi"><b>Schemi</b><span>I '+SCHEMI.length+' trucchi che tornano in ogni esercizio</span></a>'+
     '<a class="tile fade" href="#palestra" data-go="palestra"><b>Palestra</b><span>'+PALESTRA.length+' esercizi liberi con indizi</span></a>'+
+    '<a class="tile fade" href="#laboratorio" data-go="laboratorio"><b>Laboratorio</b><span>Scrivi un programma e guardalo girare</span></a>'+
     '<a class="tile fade" href="#esame" data-go="esame"><b>Esame</b><span>Simulazioni nello stile dello scritto</span></a></div></div>';
   let l='<div class="line">';
   for(let v=1;v<=6;v++){const ms=META.filter(m=>m.lv===v);if(!ms.length)continue;
@@ -424,6 +465,7 @@ function show(h){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   if(h==='schemi'){showSchemi();return}
   if(h==='palestra'){showPal();return}
+  if(h==='laboratorio'||(h||'').indexOf('laboratorio/')===0){showLab(h.slice(12));return}
   if(palById[h]){showP(h);return}
   if(h&&h.indexOf('schema-')===0&&schById[h.slice(7)]){showSchema(h.slice(7));return}
   const sl=(h||'').indexOf('/'),id=sl<0?h:h.slice(0,sl),anc=sl<0?'':h.slice(sl+1);
@@ -509,11 +551,18 @@ function fmt(d){
 /* vista 3D: facoltativa. Il codice si scompatta al primo uso; i passi sono gli stessi della vista classica */
 const aperte=new Set();let mod3d=null;
 const puo3d=typeof DecompressionStream==='function'&&typeof WebGL2RenderingContext==='function';
-function chiudi3d(){aperte.forEach(x=>x.chiudi());aperte.clear()}
-function carica3d(){return mod3d||(mod3d=(async()=>{
+function chiudi3d(){fermaLab();aperte.forEach(x=>x.chiudi());aperte.clear()}
+/* scena 3D e interprete C viaggiano compressi; ogni pezzo si apre al primo uso */
+let pezzi=null;
+function modulo(){return pezzi||(pezzi=(async()=>{
   const b=Uint8Array.from(atob(document.getElementById('tre-d').textContent),c=>c.charCodeAt(0));
   const m=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   const url=(nome,dip)=>URL.createObjectURL(new Blob([m[nome].replace(/(from\s*)(['"])([^'"]+)\2/g,(t,f,q,d)=>dip&&dip[d]?f+q+dip[d]+q:t)],{type:'text/javascript'}));
+  return {m,url}})())}
+let interprete=null;
+function caricaC(){return interprete||(interprete=modulo().then(({url})=>import(url('c89'))))}
+function carica3d(){return mod3d||(mod3d=(async()=>{
+  const {url}=await modulo();
   const core=url('three.core'),three=url('three.module',{'./three.core.js':core}),orb=url('OrbitControls',{three});
   return (await import(url('scena',{three,'./lib/addons/OrbitControls.js':orb,'./disposizione.js':url('disposizione')}))).Scena})())}
 /* in legenda solo cio' che c'e' nell'esempio: niente heap prima della lezione che lo spiega */
@@ -522,27 +571,30 @@ function leg3(d){
   const s=JSON.stringify(d.oggetti),heap=d.passi.some(p=>p.b.length);
   return (heap?'<span><i style="background:#c98636"></i>blocco nello heap</span>':'')+(s.includes('"k":"p"')?'<span><i class="f"></i>puntatore</span>':'')+
    (/"s":"(libero|morto)"/.test(s)?'<span><i class="r"></i>puntatore a memoria liberata</span>':'')}
-function initTrace(el){
-  const t=TR[el.dataset.t];if(!t){el.textContent='traccia mancante';return}
+/* lab: {t, titolo, passo(k,s), frase(k)} quando il programma arriva dal Laboratorio */
+function initTrace(el,lab){
+  lab=lab&&lab.t?lab:null;
+  const t=lab?lab.t:TR[el.dataset.t];if(!t){el.textContent='traccia mancante';return}
   const notes=JSON.parse(el.querySelector('script')?el.querySelector('script').textContent:'{}');
-  const title=el.dataset.title||'Esecuzione passo per passo';
-  el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span>'+(t.d3&&puo3d?'<span class="vista" role="group" aria-label="Come vedere la memoria"><button type="button" data-w="classica">Classica</button><button type="button" data-w="3d">3D</button></span>':'<span>valori reali, registrati con gdb</span>')+'</div>'+
+  const N=lab?t.n:t.steps.length,passo=lab?t.passo:i=>t.steps[i];
+  const title=lab?lab.titolo:el.dataset.title||'Esecuzione passo per passo';
+  el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span><span class="az">'+(lab?'':'<button class="prv" type="button" data-go="laboratorio/'+el.dataset.t+'">Modifica il codice</button>')+(t.d3&&puo3d?'<span class="vista" role="group" aria-label="Come vedere la memoria"><button type="button" data-w="classica">Classica</button><button type="button" data-w="3d">3D</button></span>':'<span>valori reali, registrati con gdb</span>')+'</span></div>'+
    '<div class="sc3" hidden><canvas role="img" aria-label="La memoria del programma in 3D"></canvas><button class="inq" type="button">Inquadra tutto</button><div class="sug" hidden></div><p class="avv">Preparo la scena…</p></div>'+
    '<div class="leg3" hidden><span><i style="background:#4a78d8"></i>funzione in corso</span>'+leg3(t.d3)+'<span>Trascina per girare la scena.</span></div>'+
    '<div class="tb"><div class="src">'+t.lines.map((l,i)=>'<div data-l="'+(i+1)+'"><i>'+(i+1)+'</i>'+l+'</div>').join('')+'</div><div class="mem"></div></div>'+
    '<div class="tn"></div><div class="io"><div><b>INPUT (tastiera)</b>'+(t.in?esc(t.in):'—')+'</div><div><b>OUTPUT (video)</b><span class="o"></span></div></div>'+
-   '<div class="ctl"><button data-a="0" title="inizio">⏮</button><button data-a="-1" title="indietro">◀</button><button class="main" data-a="1">Passo ▶</button><button data-a="9" title="fine">⏭</button><input type="range" min="0" max="'+(t.steps.length-1)+'" value="0"><span class="cnt"></span></div>';
+   '<div class="ctl"><button data-a="0" title="inizio">⏮</button><button data-a="-1" title="indietro">◀</button><button class="main" data-a="1">Passo ▶</button><button data-a="9" title="fine">⏭</button>'+(lab?'<button class="gio" type="button">Riproduci</button>':'')+'<input type="range" aria-label="Passo" min="0" max="'+(N-1)+'" value="0"><span class="cnt"></span></div>';
   const src=el.querySelector('.src'),mem=el.querySelector('.mem'),out=el.querySelector('.o'),tn=el.querySelector('.tn'),rg=el.querySelector('input'),cnt=el.querySelector('.cnt');
   let k=0,prevL=null,scena=null,vista='classica';
   function key(f,depth,name){return depth+':'+f.fn+':'+name}
   function render(){
-    const s=t.steps[k],p=k>0?t.steps[k-1]:null;
+    const s=passo(k),p=k>0?passo(k-1):null;
     src.querySelectorAll('div').forEach(d=>{d.classList.toggle('cur',+d.dataset.l===s.l);d.classList.toggle('prev',p&&+d.dataset.l===p.l&&p.l!==s.l)});
     const cur=src.querySelector('.cur');if(cur){const top=cur.offsetTop-src.clientHeight/2;if(src.scrollHeight>src.clientHeight)src.scrollTop=top}
     const pm={};if(p){p.f.forEach((f,i)=>{const d=p.f.length-1-i;f.v.forEach(v=>pm[key(f,d,v[0])]=JSON.stringify(v[1]))})}
     let h='';
     s.f.forEach((f,i)=>{const d=s.f.length-1-i;
-      h+='<div class="fr'+(i===0?' top_':'')+'"><div class="fn"><span>'+esc(f.fn)+'()</span><span>'+(i===0?'in esecuzione':'in attesa')+'</span></div><div class="vr">'+
+      h+='<div class="fr'+(i===0?' top_':'')+'"><div class="fn"><span>'+esc(f.fn)+(f.g?'':'()')+'</span><span>'+(f.g?'sempre presenti':i===0?'in esecuzione':'in attesa')+'</span></div><div class="vr">'+
       f.v.map(v=>{const kk=key(f,d,v[0]);const ch=p&&pm[kk]!==undefined&&pm[kk]!==JSON.stringify(v[1]);
         return '<span class="vn">'+esc(v[0])+'</span><span class="vv'+(ch?' chg':'')+'">'+fmt(v[1])+'</span>'}).join('')+'</div></div>'});
     const hs=s.h||{},hk=[],seen={};
@@ -555,12 +607,18 @@ function initTrace(el){
       return '<div class="node"><span class="nl">'+n+'</span>'+fs.map(x=>'<span>'+esc(x[0])+' '+fmt(x[1])+'</span>').join('')+'</div>'}).join('')+'</div></div>'}
     mem.innerHTML=h;
     out.textContent=s.o;
-    const nt=notes[s.l];tn.innerHTML=k===t.steps.length-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#d8cfb2">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
+    const nt=notes[s.l];if(lab){tn.textContent=lab.frase(k);lab.passo(k,s)}else tn.innerHTML=k===N-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#d8cfb2">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
     if(scena)scena.mostra(k);
-    rg.value=k;cnt.textContent=(k+1)+' / '+t.steps.length;
+    rg.value=k;cnt.textContent=(k+1)+' / '+N;
   }
-  el.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;k=a===0?0:a===9?t.steps.length-1:Math.max(0,Math.min(t.steps.length-1,k+a));render()});
-  rg.oninput=()=>{k=+rg.value;render()};
+  el.querySelectorAll('.ctl button[data-a]').forEach(b=>b.onclick=()=>{fermaLab();const a=+b.dataset.a;k=a===0?0:a===9?N-1:Math.max(0,Math.min(N-1,k+a));render()});
+  rg.oninput=()=>{fermaLab();k=+rg.value;render()};
+  if(lab){
+    const g=el.querySelector('.gio');
+    const gioca=()=>{if(k>=N-1)k=0;g.textContent='Ferma';render();const tic=()=>{if(k>=N-1){fermaLab();return}k++;render();if(k>=N-1){fermaLab();return}orologio=setTimeout(tic,N>120?450:850)};orologio=setTimeout(tic,850);
+      suFermo=()=>{g.textContent='Riproduci'}};
+    g.onclick=()=>{if(orologio)fermaLab();else gioca()};
+    lab.vai=i=>{fermaLab();k=Math.max(0,Math.min(N-1,i));render()};lab.gioca=gioca}
   render();
   if(!t.d3||!puo3d)return;
   const box=el.querySelector('.sc3'),avv=box.querySelector('.avv');
@@ -579,8 +637,112 @@ function initTrace(el){
   }
   box.querySelector('.inq').onclick=()=>{if(scena)scena.inquadra()};
   el.querySelectorAll('.vista button').forEach(b=>b.onclick=()=>{if(b.dataset.w===vista)return;S.set('c89v2:vista',b.dataset.w);scegli(b.dataset.w)});
-  scegli(S.get('c89v2:vista')==='3d'?'3d':'classica');
+  scegli((S.get('c89v2:vista')||(lab?'3d':''))==='3d'?'3d':'classica');
 }
+/* laboratorio: il programma gira nella pagina (site/tre_d/c89.js), niente viene spedito altrove */
+let orologio=0,suFermo=null;
+function fermaLab(){clearTimeout(orologio);orologio=0;if(suFermo)suFermo();suFermo=null}
+const MIO='#include <stdio.h>\n\nint main()\n{\n   int n, somma;\n\n   somma = 0;\n   scanf("%d", &n);\n   while (n != 0)\n   {\n      somma = somma + n;\n      scanf("%d", &n);\n   }\n   printf("somma: %d\\n", somma);\n   return 0;\n}\n';
+const COLORI=/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|<\w+\.h>)|\b(auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while)\b|(#\s*\w+)|\b(\d[\w.]*)\b/g;
+function colora(s){let h='',f=0;for(const m of s.matchAll(COLORI)){h+=esc(s.slice(f,m.index))+'<span class="'+(m[1]?'c_':m[2]?'s_':m[3]?'k_':m[4]?'p_':'n_')+'">'+esc(m[0])+'</span>';f=m.index+m[0].length}return h+esc(s.slice(f))+'\n'}
+function sorgenteDi(t){const d=document.createElement('div');return t.lines.map(l=>{d.innerHTML=l;return d.textContent}).join('\n')+'\n'}
+function showLab(nome){
+  if(!TR[nome])nome=S.get('c89v2:lab')||'mio';
+  if(nome!=='mio'&&!TR[nome])nome='mio';
+  let gr='';
+  META.forEach(m=>{const l=[...document.getElementById('L-'+m.id).content.querySelectorAll('.trace')];
+    if(l.length)gr+='<optgroup label="'+esc(m.n+' · '+m.t)+'">'+l.map(x=>'<option value="'+x.dataset.t+'">'+esc(x.dataset.title||x.dataset.t)+'</option>').join('')+'</optgroup>'});
+  const R=document.getElementById('labor');
+  R.innerHTML='<div class="read lh"><h1>Laboratorio</h1><p class="goal">Scrivi un programma in C89, eseguilo e guarda che cosa succede in memoria, una riga alla volta.</p></div>'+
+   '<div class="lab"><div class="labs"><div class="labb"><select id="lq" aria-label="Programma"><option value="mio">Il mio programma</option>'+gr+'</select>'+
+   '<button class="btn ghost" id="lrip" type="button" hidden>Torna all\'originale</button><button class="btn pri" id="lgo" type="button" title="Ctrl+Invio">Esegui</button></div>'+
+   '<div class="edt"><pre class="num" aria-hidden="true"></pre><div class="fog"><div class="qui" hidden></div><pre class="col" aria-hidden="true"></pre><textarea id="lsrc" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="Codice C. Tab inserisce il rientro; premi Esc e poi Tab per uscire."></textarea></div></div>'+
+   '<details class="labi" id="lin"><summary>Dati da tastiera (per scanf)</summary><label>Scrivi qui, prima di eseguire, quello che digiteresti<textarea id="ling" rows="3" spellcheck="false"></textarea></label></details>'+
+   '<details class="labi" id="lfi"><summary>File e argomenti</summary><label>Argomenti sulla riga di comando (argv), separati da spazi<input id="larg" spellcheck="false" autocomplete="off"></label>'+
+   '<label>Nome di un file di testo da far trovare al programma<input id="lfn" placeholder="dati.txt" spellcheck="false" autocomplete="off"></label><label>Contenuto del file<textarea id="lfc" rows="3" spellcheck="false"></textarea></label></details></div>'+
+   '<div class="labd" id="lde"></div></div>';
+  const $=id=>document.getElementById(id),src=$('lsrc'),dx=$('lde'),num=R.querySelector('.num'),col=R.querySelector('.col'),qui=R.querySelector('.qui');
+  const campi=[['lsrc','s'],['ling','i'],['larg','a'],['lfn','fn'],['lfc','fc']];
+  const origine=()=>nome==='mio'?{s:MIO,i:'3 5 2 0',a:'',fn:'',fc:''}:{s:sorgenteDi(TR[nome]),i:TR[nome].in||'',a:'',fn:'',fc:''};
+  let riga=0,eseguito=null,libero=false;
+  const stato=()=>Object.fromEntries(campi.map(([id,k])=>[k,$(id).value]));
+  const uguali=(a,b)=>campi.every(([,k])=>a[k]===b[k]);
+  function scorri(){col.style.transform='translate('+-src.scrollLeft+'px,'+-src.scrollTop+'px)';num.scrollTop=src.scrollTop;qui.style.top=10+(riga-1)*21-src.scrollTop+'px'}
+  function dipingi(){col.innerHTML=colora(src.value);num.textContent=src.value.split('\n').map((_,i)=>i+1).join('\n')+'\n\n\n';scorri()}
+  function segna(r,male){riga=r;qui.hidden=!r;qui.classList.toggle('male',!!male);if(!r)return;
+    const y=10+(r-1)*21;if(y<src.scrollTop+21||y>src.scrollTop+src.clientHeight-63)src.scrollTop=Math.max(0,y-src.clientHeight/2);scorri()}
+  function cambiato(){const s=stato(),o=origine(),ug=uguali(s,o);S.set('c89v2:lab:'+nome,ug?'':JSON.stringify(s));$('lrip').hidden=ug;
+    if(eseguito){fermaLab();segna(eseguito.s===s.s?riga:0);const v=dx.querySelector('.vecchio');if(v)v.hidden=uguali(eseguito,s)}
+    else segna(0)}
+  function vuoto(testo){dx.innerHTML='<div class="labv"><p>'+testo+'</p></div>'}
+  function apri(){
+    let s=null;try{s=JSON.parse(S.get('c89v2:lab:'+nome)||'null')}catch(e){}
+    const o=origine();s=s&&typeof s.s==='string'?Object.assign({},o,s):o;
+    campi.forEach(([id,k])=>$(id).value=s[k]);
+    $('lq').value=nome;S.set('c89v2:lab',nome);$('lrip').hidden=uguali(s,o);
+    $('lin').open=/\b(scanf|getchar|gets)\s*\(/.test(s.s)||!!s.i;$('lfi').open=!!(s.a||s.fn);
+    chiudi3d();eseguito=null;segna(0);src.scrollTop=src.scrollLeft=0;dipingi();
+    vuoto('Premi <b>Esegui</b> e qui compariranno le funzioni in corso, le loro variabili e i puntatori. Il programma gira in questa pagina: resta sul tuo computer, anche senza rete.')}
+  const voce=(classe,testo,fa)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className=classe;b.textContent=testo;b.onclick=fa;li.append(b);return li};
+  const vaiRiga=(r,male)=>{segna(r,male);const l=src.value.split('\n');let i=0;for(let k=0;k<r-1&&k<l.length;k++)i+=l[k].length+1;src.focus({preventScroll:true});src.setSelectionRange(i,i+(l[r-1]||'').length)};
+  async function esegui(){
+    if($('lgo').disabled)return;
+    $('lgo').disabled=true;$('lgo').textContent='Eseguo…';chiudi3d();
+    const q=stato();
+    try{
+      const C=await caricaC();
+      await new Promise(f=>setTimeout(f,20));
+      if(!src.isConnected)return;
+      const r=C.esegui(q.s,{ingresso:q.i&&!q.i.endsWith('\n')?q.i+'\n':q.i,argomenti:q.a.split(/\s+/).filter(Boolean),file:q.fn.trim()?{[q.fn.trim()]:q.fc}:{}});
+      eseguito=q;mostra(r,C,q);
+    }catch(e){console.error(e);eseguito=null;segna(0);vuoto('Non riesco a eseguire questo programma qui. '+(typeof DecompressionStream==='function'?'':'Serve un browser più recente.'))}
+    finally{if(src.isConnected){$('lgo').disabled=false;$('lgo').textContent='Esegui'}}
+  }
+  function mostra(r,C,q){
+    const ul=document.createElement('ul');ul.className='labm';
+    dx.replaceChildren(ul);
+    r.errori.forEach(e=>ul.append(voce('e','Riga '+e.riga+': '+e.testo,()=>vaiRiga(e.riga,true))));
+    if(r.errori.length){segna(r.errori[0].riga,true);r.avvisi.forEach(a=>ul.append(voce('','Riga '+a.riga+': '+a.testo,()=>vaiRiga(a.riga))));
+      dx.insertAdjacentHTML('beforeend','<div class="labv"><p>Il programma non può partire finché c\'è questo errore. La riga è evidenziata nel codice.</p></div>');
+      ul.setAttribute('role','alert');if(innerWidth<981)ul.scrollIntoView({block:'center'});return}
+    const u=r.passi.length-1,c=C.classica(r),el=document.createElement('div');el.className='trace';
+    const lab={t:{n:c.n,passo:c.passo,lines:[],in:q.i,d3:r},titolo:nome==='mio'?'Il mio programma':$('lq').selectedOptions[0].textContent,
+      passo(k,s){segna(src.value===q.s?s.l:0,r.fine.motivo==='guasto'&&k===u&&!r.tagliata)},
+      frase(k){const p=r.passi[k];
+        if(k===u&&r.fine.motivo!=='fine')return r.fine.testo;
+        if(k===u&&!r.tagliata)return r.fine.testo;
+        return (k===0?'La riga evidenziata è la prossima da eseguire.':(p.e?'Riga '+p.e+' eseguita: ':'')+(p.n.join('; ')||'niente cambia in memoria')+'.')}};
+    if(r.fine.motivo==='limite')ul.append(voce('m',r.fine.testo,()=>lab.vai(u)));
+    r.problemi.forEach(p=>ul.append(voce(p.tipo==='grave'?'e':'m',(p.tipo==='perso'?'':'Riga '+p.riga+': ')+p.testo,()=>lab.vai(p.passo))));
+    r.avvisi.forEach(a=>ul.append(voce('','Riga '+a.riga+': '+a.testo,()=>vaiRiga(a.riga))));
+    if(r.tagliata)ul.append(voce('m',r.tagliata+' L\'uscita completa è qui sotto.',()=>lab.vai(u)));
+    dx.insertAdjacentHTML('beforeend','<ul class="labm vecchio" hidden><li><button type="button" class="m">Hai cambiato il programma: esegui di nuovo per vedere la versione nuova.</button></li></ul>');
+    dx.querySelector('.vecchio button').onclick=esegui;
+    dx.append(el);initTrace(el,lab);
+    if(r.tagliata)dx.insertAdjacentHTML('beforeend','<div class="labf"><b>Uscita completa</b><pre>'+esc(r.uscita.slice(0,20000))+'</pre></div>');
+    if(r.erroreStd)dx.insertAdjacentHTML('beforeend','<div class="labf"><b>Scritto su stderr</b><pre>'+esc(r.erroreStd)+'</pre></div>');
+    const prima=q.fn.trim();
+    Object.keys(r.file).forEach(n=>{const b=r.file[n],t=new TextDecoder().decode(b);if(n===prima&&t===q.fc)return;
+      const bin=b.some(x=>x<9||x>13&&x<32);
+      dx.insertAdjacentHTML('beforeend','<div class="labf"><b>File '+esc(n)+'</b>, '+b.length+' byte<pre>'+(bin?[...b.slice(0,256)].map(x=>x.toString(16).padStart(2,'0')).join(' ')+(b.length>256?' …':''):esc(t.slice(0,20000)))+'</pre></div>')});
+    if(innerWidth<981)dx.scrollIntoView();
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&u>0)lab.gioca();
+  }
+  src.addEventListener('scroll',scorri);
+  R.oninput=e=>{if(e.target===src)dipingi();if(e.target.id!=='lq'&&!e.target.closest('.trace'))cambiato()};
+  src.onkeydown=e=>{
+    if(e.key==='Escape'){libero=true;return}
+    if(e.key==='Tab'&&!libero&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();document.execCommand('insertText',false,'   ')}
+    else if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.isComposing){e.preventDefault();const p=src.value.slice(0,src.selectionStart),l=p.slice(p.lastIndexOf('\n')+1);
+      document.execCommand('insertText',false,'\n'+/^ */.exec(l)[0]+(/\{\s*$/.test(l)?'   ':''))}
+    else if(e.key==='}'){const p=src.value.slice(0,src.selectionStart),l=p.slice(p.lastIndexOf('\n')+1);
+      if(/^ {3,}$/.test(l)&&src.selectionStart===src.selectionEnd){e.preventDefault();src.setSelectionRange(p.length-3,p.length);document.execCommand('insertText',false,'}')}}
+    if(e.key!=='Shift')libero=false};
+  R.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();esegui()}};
+  $('lq').onchange=()=>{const n=$('lq').value;if(location.hash==='#laboratorio/'+n||n==='mio'){nome=n;history.replaceState(null,'','#laboratorio'+(n==='mio'?'':'/'+n));apri()}else location.hash='laboratorio/'+n};
+  $('lrip').onclick=()=>{S.set('c89v2:lab:'+nome,'');apri()};
+  $('lgo').onclick=esegui;
+  document.getElementById('v-lab').classList.add('on');chrome('lab');apri();window.scrollTo(0,0);prog()}
 route();
 }
 </script>

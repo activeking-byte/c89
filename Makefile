@@ -1,4 +1,4 @@
-.PHONY: all build test audit trace help check-syntax check-deps novice-views test-ui
+.PHONY: all build test test-interprete audit trace help check-syntax check-deps novice-views test-ui
 
 help:
 	@echo "make build   - genera dist/C89_piramide.html"
@@ -9,7 +9,8 @@ help:
 	@echo "make check-deps - controlla dipendenze tra esercizi (usa, schemi, codice delle soluzioni e delle schede degli schemi; usa novice-views)"
 	@echo "make novice-views - rigenera tools/novice/build (used.json, prose/, student/)"
 	@echo "make test-ui - prova la palestra nel browser con Playwright (serve node + playwright; NON fa parte di all)"
-	@echo "make all     - test + check-syntax + check-deps + audit + build"
+	@echo "make test-interprete - prova l'interprete C del Laboratorio su tutti i casi Prova con (serve node; senza, si salta)"
+	@echo "make all     - test + test-interprete + check-syntax + check-deps + audit + build"
 
 build:
 	python3 site/build.py
@@ -38,7 +39,13 @@ check-syntax: novice-views
 check-deps: novice-views
 	python3 -I tools/novice/check_deps.py --root .
 
-all: test check-syntax check-deps audit build
+# L'interprete del Laboratorio contro tutti i casi "Prova con": stessa uscita che gcc da' in `make test`.
+test-interprete: novice-views
+	@if command -v node >/dev/null; then \
+	  python3 -I tools/novice/casi_interprete.py > tools/novice/build/casi.json && node tools/novice/test_interprete.mjs tools/novice/build/casi.json; \
+	else echo "test-interprete: node non trovato, saltato"; fi
+
+all: test test-interprete check-syntax check-deps audit build
 
 # Prova dell'interfaccia (palestra, filtri, indizi, localStorage rotto, 375 px) con Playwright.
 # Non e' in `all` di proposito: richiede node e il pacchetto playwright con Chromium, che non sono
