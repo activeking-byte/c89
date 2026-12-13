@@ -20629,7 +20629,7 @@ function initTrace(el,lab){
     const gioca=()=>{if(k>=N-1)k=0;g.textContent='Ferma';render();const tic=()=>{if(k>=N-1){fermaLab();return}k++;render();if(k>=N-1){fermaLab();return}orologio=setTimeout(tic,N>120?450:850)};orologio=setTimeout(tic,850);
       suFermo=()=>{g.textContent='Riproduci'}};
     g.onclick=()=>{if(orologio)fermaLab();else gioca()};
-    lab.vai=i=>{fermaLab();k=Math.max(0,Math.min(N-1,i));render()};lab.gioca=gioca}
+    lab.vai=i=>{fermaLab();k=Math.max(0,Math.min(N-1,i));render()}}
   render();
   if(!t.d3||!puo3d)return;
   const box=el.querySelector('.sc3'),avv=box.querySelector('.avv');
@@ -20722,7 +20722,7 @@ function showLab(nome){
       frase(k){const p=r.passi[k];
         if(k===u&&r.fine.motivo!=='fine')return r.fine.testo;
         if(k===u&&!r.tagliata)return r.fine.testo;
-        return (k===0?'La riga evidenziata è la prossima da eseguire.':(p.e?'Riga '+p.e+' eseguita: ':'')+(p.n.join('; ')||'niente cambia in memoria')+'.')}};
+        return (k===0?'La riga evidenziata è la prossima da eseguire. Vai avanti con Passo, oppure premi Riproduci.':(p.e?'Riga '+p.e+' eseguita: ':'')+(p.n.join('; ')||'niente cambia in memoria')+'.')}};
     if(r.fine.motivo==='limite')ul.append(voce('m',r.fine.testo,()=>lab.vai(u)));
     r.problemi.forEach(p=>ul.append(voce(p.tipo==='grave'?'e':'m',(p.tipo==='perso'?'':'Riga '+p.riga+': ')+p.testo,()=>lab.vai(p.passo))));
     r.avvisi.forEach(a=>ul.append(voce('','Riga '+a.riga+': '+a.testo,()=>vaiRiga(a.riga))));
@@ -20737,7 +20737,6 @@ function showLab(nome){
       const bin=b.some(x=>x<9||x>13&&x<32);
       dx.insertAdjacentHTML('beforeend','<div class="labf"><b>File '+esc(n)+'</b>, '+b.length+' byte<pre>'+(bin?[...b.slice(0,256)].map(x=>x.toString(16).padStart(2,'0')).join(' ')+(b.length>256?' …':''):esc(t.slice(0,20000)))+'</pre></div>')});
     if(innerWidth<981)dx.scrollIntoView();
-    if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&u>0)lab.gioca();
   }
   src.addEventListener('scroll',scorri);
   R.oninput=e=>{if(e.target===src)dipingi();if(e.target.id!=='lq'&&!e.target.closest('.trace'))cambiato()};
