@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import re, os, glob, json, html, sys
+import re, os, glob, json, html, sys, gzip, base64
 R = os.path.dirname(os.path.abspath(__file__))
 CODE = os.path.join(R, '..', 'code')
 
@@ -56,6 +56,13 @@ def trace_block(m):
 
 EX_ID = re.compile(r'(<div class="ex(?: [^"]*)?")[^>]*data-id="([^"]+)"')
 SCHEMI, EXS = [], {}
+
+def moduli_3d():
+    """La scena 3D (site/tre_d/*.js) compressa in un testo solo: la pagina la apre solo se si sceglie la vista 3D."""
+    m = {}
+    for f in ('three.core', 'three.module', 'OrbitControls', 'disposizione', 'scena'):
+        with open(os.path.join(R, 'tre_d', f + '.js'), encoding='utf-8') as fh: m[f] = fh.read()
+    return base64.b64encode(gzip.compress(json.dumps(m, ensure_ascii=False).encode('utf-8'), 9, mtime=0)).decode('ascii')
 
 def prefissi(metas):
     """Prefisso numerico del file della lezione (`08`, `02b`) -> (nome del file senza estensione, id della lezione)."""
@@ -231,13 +238,19 @@ def main():
         d = json.load(open(os.path.join(R, 'tr', name + '.c.json')))
         lines = hl(d['src'].rstrip('\n')).split('\n')
         traces[name] = {'lines': lines, 'in': d['in'], 'steps': d['steps']}
+        f3 = os.path.join(R, 'tr', name + '.3d.json')
+        if os.path.exists(f3):
+            with open(f3, encoding='utf-8') as fh: d3 = json.load(fh)
+            if len(d3['passi']) != len(d['steps']): sys.exit('%s.3d.json non corrisponde alla traccia: rigenerarlo con tracce3d.py' % name)
+            traces[name]['d3'] = d3
     out = (tpl.replace('{{LESSONS}}', '\n'.join(parts))
               .replace('{{META}}', json.dumps(metas, ensure_ascii=False))
               .replace('{{SCHEMI}}', json.dumps(SCHEMI, ensure_ascii=False).replace('</', '<\\/'))
               .replace('{{PALESTRA}}', json.dumps(PALESTRA, ensure_ascii=False).replace('</', '<\\/'))
               .replace('{{EX}}', json.dumps(EXS, ensure_ascii=False).replace('</', '<\\/'))
               .replace('{{TRACES}}', json.dumps(traces, separators=(',', ':')).replace('</', '<\\/')))
-    open(os.path.join(R, '..', 'dist', 'C89_piramide.html'), 'w', encoding='utf-8').write(out)
+    out = out.replace('{{TRE_D}}', moduli_3d())
+    open(os.path.join(R, '..', 'dist', 'C89_piramide.html'), 'w', encoding='utf-8', newline='\n').write(out)
     print('ok', len(out), 'byte,', len(metas), 'lezioni,', len(PALESTRA), 'esercizi di palestra,', len(traces), 'tracce')
 
 if __name__ == '__main__':

@@ -18,6 +18,8 @@ Sito: https://activeking-byte.github.io/c89/
   il codice e il motivo per cui funzionano.
 - **La palestra.** Esercizi extra, filtrabili per lezione, schema, difficoltà e stato, ciascuno con indizi graduali e
   soluzione. Nessun esercizio è bloccato: scegli quello che vuoi.
+- **La vista 3D.** Nella lezione 19 la memoria degli esempi passo passo si può vedere in due modi, *Classica* o *3D*, con
+  gli stessi passi e gli stessi valori. La scelta resta salvata.
 - **I progressi** si salvano nel browser (localStorage): restano sullo stesso dispositivo e browser.
 
 ## Uso offline
@@ -53,7 +55,8 @@ soluzioni devono compilare con `gcc -std=c89 -pedantic -Wall -Wextra -Werror`. N
 ## Licenze
 
 Codice, script e template: MIT (`LICENSE`). Testi di lezioni, esercizi e schemi: CC BY-SA 4.0
-(`LICENSE-contenuti`). I testi d'esame citati restano di chi li ha prodotti.
+(`LICENSE-contenuti`). I testi d'esame citati restano di chi li ha prodotti. La vista 3D usa three.js, licenza
+MIT (`site/tre_d/LICENSE-three`).
 
 ## Pubblicare il sito
 

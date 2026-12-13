@@ -153,6 +153,24 @@ function initBits(w){let v=+(w.dataset.v||0);
     w.querySelector('.u').textContent=v;w.querySelector('.c').textContent=v>127?v-256:v;w.querySelector('.h').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
   r()}
 /* stepper */
+.vista{display:inline-flex;border:1px solid #6a5a33;border-radius:8px;overflow:hidden;flex:none}
+.vista button{font:600 13px var(--sans);color:var(--t2);background:none;border:0;padding:6px 12px;min-height:34px;cursor:pointer}
+.vista button:hover{color:var(--tx)}
+.vista button[aria-pressed=true]{background:var(--acc);color:#141821}
+.vista button:focus-visible{outline:2px solid var(--tx);outline-offset:-3px}
+.sc3{position:relative;height:min(400px,48vh,100vw);background:radial-gradient(ellipse at 50% 42%,#2b2960,#1a1938 62%,#141330);border-bottom:1px solid var(--ln)}
+.sc3 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.sc3 canvas:active{cursor:grabbing}
+.sc3 .inq{position:absolute;right:10px;top:10px;font:600 13px var(--sans);color:var(--tx);background:#1c2230cc;border:1px solid var(--ln);border-radius:8px;padding:6px 12px;min-height:34px;cursor:pointer}
+.sc3 .avv{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--t2)}
+.sc3 .sug{position:absolute;z-index:1;max-width:300px;padding:8px 10px;white-space:pre-line;font:13px/1.45 var(--sans);color:var(--tx);background:#0f131bf2;border:1px solid var(--ln);border-radius:8px;pointer-events:none}
+.sc3 [hidden]{display:none}
+.leg3{display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 14px;font-size:13px;color:var(--t2);border-bottom:1px solid var(--ln)}
+.leg3 i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:7px}
+.leg3 .f{height:3px;vertical-align:middle;background:#eef3ff}.leg3 .r{height:3px;vertical-align:middle;background:#ff4658}
+.trace.in3d .tb{grid-template-columns:1fr}
+.trace.in3d .src{position:relative;max-height:150px;overflow-y:auto;border-right:0}
+.trace .mem[hidden],.leg3[hidden],.sc3[hidden]{display:none}
 .trace{margin:18px 0;border:1px solid #3a3322;border-radius:14px;background:var(--p1);overflow:hidden}
 .trace .th{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;background:#1a1810;border-bottom:1px solid #3a3322;font-size:13px;color:var(--acc)}
 .trace .tb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
@@ -300,6 +318,8 @@ pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e
 
 {{LESSONS}}
 
+<script type="text/plain" id="tre-d">{{TRE_D}}</script>
+
 <script>
 const META={{META}};
 const TR={{TRACES}};
@@ -411,6 +431,7 @@ function show(h){
   lezione(id,anc)}
 let spy=null;
 function lezione(id,anc){
+  chiudi3d();
   const m=byId[id],tpl=document.getElementById('L-'+id),i=META.indexOf(m),pv=META[i-1],nx=META[i+1];
   const box=document.createElement('div');box.innerHTML=tpl.innerHTML;
   const secs={};box.querySelectorAll(':scope>section[data-tappa]').forEach(x=>secs[x.dataset.tappa]=x);
@@ -455,7 +476,7 @@ function setStrip(){const ts=document.querySelector('.tsb'),mob=window.matchMedi
   document.documentElement.style.setProperty('--stripH',ts&&mob?ts.offsetHeight+'px':'0px')}
 window.addEventListener('scroll',()=>{if(spy&&document.getElementById('v-les').classList.contains('on'))spy()},{passive:true});
 window.addEventListener('resize',()=>{topH();setStrip()});
-function route(){show(location.hash.slice(1))}
+function route(){chiudi3d();show(location.hash.slice(1))}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
 window.addEventListener('hashchange',route);
 /* quiz */
@@ -485,16 +506,28 @@ function fmt(d){
   if(d.st)return Object.keys(d.st).map(k=>'<span><span class="vn">'+esc(k)+'</span> '+fmt(d.st[k])+'</span>').join(' &nbsp; ');
   return esc(JSON.stringify(d));
 }
+/* vista 3D: facoltativa. Il codice si scompatta al primo uso; i passi sono gli stessi della vista classica */
+const aperte=new Set();let mod3d=null;
+const puo3d=typeof DecompressionStream==='function'&&typeof WebGL2RenderingContext==='function';
+function chiudi3d(){aperte.forEach(x=>x.chiudi());aperte.clear()}
+function carica3d(){return mod3d||(mod3d=(async()=>{
+  const b=Uint8Array.from(atob(document.getElementById('tre-d').textContent),c=>c.charCodeAt(0));
+  const m=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const url=(nome,dip)=>URL.createObjectURL(new Blob([m[nome].replace(/(from\s*)(['"])([^'"]+)\2/g,(t,f,q,d)=>dip&&dip[d]?f+q+dip[d]+q:t)],{type:'text/javascript'}));
+  const core=url('three.core'),three=url('three.module',{'./three.core.js':core}),orb=url('OrbitControls',{three});
+  return (await import(url('scena',{three,'./lib/addons/OrbitControls.js':orb,'./disposizione.js':url('disposizione')}))).Scena})())}
 function initTrace(el){
   const t=TR[el.dataset.t];if(!t){el.textContent='traccia mancante';return}
   const notes=JSON.parse(el.querySelector('script')?el.querySelector('script').textContent:'{}');
   const title=el.dataset.title||'Esecuzione passo per passo';
-  el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span><span>valori reali, registrati con gdb</span></div>'+
+  el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span>'+(t.d3&&puo3d?'<span class="vista" role="group" aria-label="Come vedere la memoria"><button type="button" data-w="classica">Classica</button><button type="button" data-w="3d">3D</button></span>':'<span>valori reali, registrati con gdb</span>')+'</div>'+
+   '<div class="sc3" hidden><canvas role="img" aria-label="La memoria del programma in 3D"></canvas><button class="inq" type="button">Inquadra tutto</button><div class="sug" hidden></div><p class="avv">Preparo la scena…</p></div>'+
+   '<div class="leg3" hidden><span><i style="background:#4a78d8"></i>funzione in corso</span><span><i style="background:#c98636"></i>nodo nello heap</span><span><i class="f"></i>puntatore</span><span><i class="r"></i>puntatore a memoria liberata</span><span>Trascina per girare la scena.</span></div>'+
    '<div class="tb"><div class="src">'+t.lines.map((l,i)=>'<div data-l="'+(i+1)+'"><i>'+(i+1)+'</i>'+l+'</div>').join('')+'</div><div class="mem"></div></div>'+
    '<div class="tn"></div><div class="io"><div><b>INPUT (tastiera)</b>'+(t.in?esc(t.in):'—')+'</div><div><b>OUTPUT (video)</b><span class="o"></span></div></div>'+
    '<div class="ctl"><button data-a="0" title="inizio">⏮</button><button data-a="-1" title="indietro">◀</button><button class="main" data-a="1">Passo ▶</button><button data-a="9" title="fine">⏭</button><input type="range" min="0" max="'+(t.steps.length-1)+'" value="0"><span class="cnt"></span></div>';
   const src=el.querySelector('.src'),mem=el.querySelector('.mem'),out=el.querySelector('.o'),tn=el.querySelector('.tn'),rg=el.querySelector('input'),cnt=el.querySelector('.cnt');
-  let k=0,prevL=null;
+  let k=0,prevL=null,scena=null,vista='classica';
   function key(f,depth,name){return depth+':'+f.fn+':'+name}
   function render(){
     const s=t.steps[k],p=k>0?t.steps[k-1]:null;
@@ -517,11 +550,30 @@ function initTrace(el){
     mem.innerHTML=h;
     out.textContent=s.o;
     const nt=notes[s.l];tn.innerHTML=k===t.steps.length-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#d8cfb2">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
+    if(scena)scena.mostra(k);
     rg.value=k;cnt.textContent=(k+1)+' / '+t.steps.length;
   }
   el.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;k=a===0?0:a===9?t.steps.length-1:Math.max(0,Math.min(t.steps.length-1,k+a));render()});
   rg.oninput=()=>{k=+rg.value;render()};
   render();
+  if(!t.d3||!puo3d)return;
+  const box=el.querySelector('.sc3'),avv=box.querySelector('.avv');
+  async function scegli(v){
+    vista=v;
+    el.querySelectorAll('.vista button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===v));
+    const su=v==='3d';box.hidden=!su;el.querySelector('.leg3').hidden=!su;mem.hidden=su;el.classList.toggle('in3d',su);
+    if(!su){if(scena){aperte.delete(scena);scena.chiudi();scena=null;box.querySelector('canvas').replaceWith(box.querySelector('canvas').cloneNode())}render();return}
+    avv.hidden=false;
+    try{
+      const Scena=await carica3d();
+      if(vista!=='3d'||scena||!el.isConnected)return;
+      scena=new Scena(box.querySelector('canvas'),box.querySelector('.sug'),{inPagina:true});
+      aperte.add(scena);scena.carica(t.d3);avv.hidden=true;render();
+    }catch(e){console.error(e);avv.textContent='Questo browser non riesce a mostrare la scena 3D. La vista classica contiene le stesse informazioni.'}
+  }
+  box.querySelector('.inq').onclick=()=>{if(scena)scena.inquadra()};
+  el.querySelectorAll('.vista button').forEach(b=>b.onclick=()=>{if(b.dataset.w===vista)return;S.set('c89v2:vista',b.dataset.w);scegli(b.dataset.w)});
+  scegli(S.get('c89v2:vista')==='3d'?'3d':'classica');
 }
 route();
 }
