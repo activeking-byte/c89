@@ -5,8 +5,6 @@ import { readFileSync } from 'node:fs';
 import { esegui } from '../../site/tre_d/c89.js';
 
 const dir = new URL('../../', import.meta.url);
-// Soluzioni che leggono memoria mai scritta: gcc va bene per caso, l'interprete si ferma a ragione.
-const NOTE = new Set(['code/ex/14_F_1.c']);
 const testo = b => new TextDecoder().decode(b);
 let ok = 0, male = 0;
 const avvisi = new Map();
@@ -22,8 +20,7 @@ for (const c of JSON.parse(readFileSync(process.argv[2], 'utf8'))) {
     if (!perche.length && r.uscita.replace(/\n+$/, '') !== c.out.replace(/\n+$/, '')) perche.push(`atteso ${JSON.stringify(c.out)}, ottenuto ${JSON.stringify(r.uscita)}`);
     for (const n in c.fout) if (!perche.length && (!r.file[n] || testo(r.file[n]) !== c.fout[n])) perche.push(`file ${n}: atteso ${JSON.stringify(c.fout[n])}, ottenuto ${r.file[n] ? JSON.stringify(testo(r.file[n])) : 'niente'}`);
   } catch (e) { perche.push(e.stack.split('\n').slice(0, 3).join(' | ')); }
-  if (perche.length && NOTE.has(c.programma)) console.log(`noto    ${c.programma}: ${perche[0]}`);
-  else if (perche.length) { male++; console.log(`FALLITO ${c.programma} [${JSON.stringify(c.inp)} ${c.args}]\n   ${perche.join('\n   ')}`); } else ok++;
+  if (perche.length) { male++; console.log(`FALLITO ${c.programma} [${JSON.stringify(c.inp)} ${c.args}]\n   ${perche.join('\n   ')}`); } else ok++;
 }
 
 // Errori tipici: ognuno deve essere riconosciuto, con la riga giusta e una frase che lo spieghi.
@@ -36,6 +33,9 @@ const ERRORI = [
   ['double d; scanf("%f", &d);', /per un double serve %lf/],
   ['int *p; *p = 3;', /puntatore mai inizializzato/],
   ['int *p = NULL; *p = 3;', /vale NULL/],
+  ['int a, *p = &a, **n = &p; *n = 4; *p = 1;', /in \*n serve un indirizzo, ma c'è un numero/],
+  ['int *p = (int *)4; *p = 1;', /vale 0x4, che non è l'indirizzo di niente/],
+  ['Nodo *p = NULL; p->prox = NULL;', /vale NULL/, NODO],
   ['Nodo *p = malloc(sizeof(Nodo)); free(p); p->info = 3;', /scrive dentro Nodo 1, già liberato/, NODO],
   ['Nodo *p = malloc(sizeof(Nodo)); free(p); free(p);', /free ripetuta/, NODO],
   ['Nodo *p = malloc(sizeof(Nodo)); p = NULL;', /Nodo 1 .*non viene mai liberato/, NODO],

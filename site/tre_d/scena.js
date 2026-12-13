@@ -13,7 +13,7 @@ const C = {
 };
 const FONT = '"Cascadia Mono", Consolas, monospace', FONT_UI = 'Bahnschrift, "Segoe UI", sans-serif';
 const PX = 120;                                  // pixel di scritta per unità di spazio
-const ROTTO = new Set(['libero', 'morto']);
+const ROTTO = new Set(['libero', 'morto', 'casuale']);
 const YAW = -0.24, ALTO = 0.16;                  // da dove si guarda la scena, in radianti
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
@@ -701,7 +701,7 @@ export class Scena {
       libero: `Punta a ${chi}, già liberato.`,
       morto: 'Punta a una variabile che non esiste più.' + (v.riusato ? ' Quel posto ora è usato da altro.' : ''),
       oltre: `Punta subito dopo la fine di ${chi}: lecito, ma non va letto.`,
-      costante: 'Testo fisso scritto nel programma.', funzione: 'Punta a una funzione.', file: `File aperto con fopen: ${v.c}.`,
+      costante: 'Testo fisso scritto nel programma.', funzione: 'Punta a una funzione.', casuale: 'Contiene un numero che non è l’indirizzo di niente.', file: `File aperto con fopen: ${v.c}.`,
       ignoto: 'Punta fuori da tutto ciò che Memoria riesce a vedere.',
     }[v.s]);
     if (v.k !== '?' && v.v !== undefined && !v.x) parti.push(`valore: ${v.v}`);

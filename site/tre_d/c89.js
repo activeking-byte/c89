@@ -219,6 +219,8 @@ export function esegui(sorgente, { ingresso = '', file = {}, argomenti = [], reg
     if (problemi.some(p => p.riga === rigaOra && p.testo === testo)) return;
     problemi.push({ passo: Math.max(0, passi.length - 1), riga: rigaOra, tipo, testo, ...altro });
   };
+  const NULLO = 'il programma usa un puntatore che vale NULL';
+  const pieno = a => a === 0 ? guasto(NULLO) : a;
   const guasto = testo => { throw new Guasto(testo); };
   const nomeBlocco = b => `${b.t?.k === 's' && (b.t.c.alias || b.t.c.tag) || 'blocco'} ${b.id + 1}`;
   const chiama = o => o.g === 'b' ? nomeBlocco(o) : o.g === 'l' ? 'un testo fisso' : o.nome;
@@ -236,7 +238,7 @@ export function esegui(sorgente, { ingresso = '', file = {}, argomenti = [], reg
       return;
     }
     const cosa = scrive ? 'scrive' : 'legge';
-    if (!(a >= NULLI)) guasto(a === 0 || a < 2048 ? `il programma usa un puntatore che vale NULL` : 'questo puntatore non indica una variabile');
+    if (!(a >= NULLI)) guasto(a === 0 ? NULLO : a < 2048 ? `il programma usa un puntatore che vale 0x${a.toString(16)}, che non è l'indirizzo di niente` : 'questo puntatore non indica una variabile');
     if (a >= cimaPila) guasto(`il programma usa un puntatore mai inizializzato: contiene un indirizzo a caso`);
     if (o < 0) {
       const x = oggettiVivi[-o];
@@ -385,6 +387,7 @@ export function esegui(sorgente, { ingresso = '', file = {}, argomenti = [], reg
     if (!ini[a]) { r.s = 'incerto'; return r; }
     if (!v) { r.s = 'nullo'; return r; }
     r.a = v;
+    if (v < NULLI && (v < 2048 ? v % 16 || !funzioni[v / 16 - 1] : v % 8 || !flussi[(v - 2048) / 8])) { r.s = 'casuale'; return r; }
     if (v < NULLI) {
       const f = flussi[(v - 2048) / 8];
       r.s = v < 2048 ? 'funzione' : 'file';
@@ -670,7 +673,7 @@ export function esegui(sorgente, { ingresso = '', file = {}, argomenti = [], reg
     if (t.k === 's' || x.t.k === 's') { if (t.k !== 's' || x.t.k !== 's' || t.c !== x.t.c) no(); return x.f; }
     if (t.k === 'p' && x.t.k === 'p') {
       if (t.a.k !== 'v' && x.t.a.k !== 'v' && !stesso(t.a, x.t.a)) avviso(riga, `${dove}: serve ${nomeTipo(t)}, ma c'è ${nomeTipo(x.t)}`);
-    } else if (t.k === 'p' && !zero(x)) { if (x.t.k === 'f') no(); avviso(riga, `${dove}: un numero finisce in un puntatore`); }
+    } else if (t.k === 'p' && !zero(x)) { if (x.t.k === 'f') no(); avviso(riga, dove.startsWith('in ') ? `${dove} serve un indirizzo, ma c'è un numero` : `${dove}: serve un indirizzo, ma c'è un numero`); }
     else if (t.k !== 'p' && x.t.k === 'p') { if (t.k === 'f') no(); avviso(riga, `${dove}: un puntatore finisce in una variabile ${nomeTipo(t)}`); }
     if (x.c !== undefined) { const v = conversione(t, x.t)(x.c); return () => v; }
     if (stesso(t, x.t) && numerico(t)) return x.f;
@@ -902,7 +905,7 @@ export function esegui(sorgente, { ingresso = '', file = {}, argomenti = [], reg
         if (y.t.k !== 'i') errore('l\'indice di un array deve essere un intero', r);
         if (v.t.a.k === 's' && !v.t.a.c.campi || v.t.a.k === 'v') errore('questo puntatore non ha un tipo completo', r);
         const d = dim(v.t.a), b = v.f, k = y.f, n = x.t.k === 'a' ? x.t.n : undefined, nome = x.nome;
-        const dentro = largo => n === undefined ? () => b() + Number(k()) * d : () => {
+        const dentro = largo => n === undefined ? () => pieno(b()) + Number(k()) * d : () => {
           const j = Number(k());
           if (j < 0 || j >= n + largo) guasto(`l'indice ${j} è fuori da ${nome || "questo array"}, che ha ${n} elementi (da 0 a ${n - 1})`);
           return b() + j * d;
@@ -917,7 +920,7 @@ export function esegui(sorgente, { ingresso = '', file = {}, argomenti = [], reg
         if (!s.c.campi) errore(s.c.opaco ? 'i campi di FILE non si usano' : `${nomeTipo(s)} non è definita`, r);
         const q = s.c.campi.find(z => z.nome === c.v);
         if (!q) errore(`${nomeTipo(s)} non ha un campo ${c.v}`, c.r);
-        let a = fr ? v.f : v.a;
+        let a = fr ? (g => () => pieno(g()))(v.f) : v.a;
         if (!a) {                                         // una struct appena restituita: le si da' un posto provvisorio
           const t = statici, f = v.f, n = dim(s);
           statici = su(statici + n + BORDO, 16);
@@ -1604,7 +1607,7 @@ function racconta(passi, oggetti) {
     if (!p.p.length) { f.push('il programma è finito'); continue; }
     const dice = x => x.k !== 'p' ? x.x ? 'non inizializzato' : x.v : {
       nullo: 'NULL', incerto: 'non inizializzato', libero: 'memoria liberata', morto: 'una variabile che non esiste più', ignoto: 'un punto sconosciuto',
-      oltre: 'subito dopo la fine', funzione: x.c, file: x.c, costante: `"${x.t ?? ''}"`, vivo: x.c?.[0] === 'b' ? ora.get(x.c)?.nome : x.c === 'g' ? 'una variabile globale' : 'una variabile',
+      oltre: 'subito dopo la fine', funzione: x.c, file: x.c, casuale: `${x.v}, che non è l'indirizzo di niente`, costante: `"${x.t ?? ''}"`, vivo: x.c?.[0] === 'b' ? ora.get(x.c)?.nome : x.c === 'g' ? 'una variabile globale' : 'una variabile',
     }[x.s];
     for (const [id, o] of prima) if (id[0] === 'f' && !ora.has(id)) f.push(`${o.f} finisce, le sue variabili spariscono`);
     for (const [id, o] of ora) {
@@ -1621,7 +1624,7 @@ function racconta(passi, oggetti) {
       for (const [n, x] of righe(o)) {
         const y = vecchie.get(n), nome = id[0] === 'b' ? n ? `${o.nome}: ${n}` : o.nome : n, ignoto = x.x || x.s === 'incerto';
         if (y && y.v === x.v && !y.x === !x.x && y.s === x.s || ignoto || !y && id[0] === 'b' || x.k === 'b') continue;
-        f.push(x.k === 'p' && !['nullo', 'funzione', 'file'].includes(x.s) ? `${nome} ora punta a ${dice(x)}` : `${nome} diventa ${dice(x)}`);
+        f.push(x.k === 'p' && !['nullo', 'funzione', 'file', 'casuale'].includes(x.s) ? `${nome} ora punta a ${dice(x)}` : `${nome} diventa ${dice(x)}`);
       }
     }
     if (f.length > 5) f.splice(4, f.length, `e altri ${f.length - 4} cambiamenti`);
@@ -1648,7 +1651,7 @@ export function classica(r) {
       if (v.k === 'a') return v.t !== undefined && !v.t.endsWith('…') ? { s: [...v.t, '\\0'] } : { a: v.e.map(dato) };
       if (v.k === 's') return { st: Object.fromEntries(v.c.map(([n, x]) => [n, dato(x)])) };
       if (v.k === 'p') return v.s === 'incerto' ? null : { p: v.s === 'nullo' ? 'NULL' : v.s === 'vivo' ? v.c[0] === 'b' ? blocchi.get(+v.c.slice(1)).nome : nomi.get(v.a) || 'una variabile'
-        : { libero: 'memoria liberata', morto: 'una variabile che non esiste più', oltre: 'subito dopo la fine', costante: `"${v.t ?? ''}"` }[v.s] || v.c || 'un punto sconosciuto' };
+        : { libero: 'memoria liberata', morto: 'una variabile che non esiste più', oltre: 'subito dopo la fine', casuale: v.v, costante: `"${v.t ?? ''}"` }[v.s] || v.c || 'un punto sconosciuto' };
       if (v.k !== 'n' || v.x) return null;
       const c = /^-?\d+ '(.*)'$/s.exec(v.v);
       return c ? { c: c[1] } : Number.isFinite(+v.v) ? +v.v : { t: v.v };

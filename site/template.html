@@ -570,7 +570,8 @@ function leg3(d){
   if(!d)return '';
   const s=JSON.stringify(d.oggetti),heap=d.passi.some(p=>p.b.length);
   return (heap?'<span><i style="background:#c98636"></i>blocco nello heap</span>':'')+(s.includes('"k":"p"')?'<span><i class="f"></i>puntatore</span>':'')+
-   (/"s":"(libero|morto)"/.test(s)?'<span><i class="r"></i>puntatore a memoria liberata</span>':'')}
+   (/"s":"(libero|morto)"/.test(s)?'<span><i class="r"></i>puntatore a memoria liberata</span>':'')+
+   (s.includes('"s":"casuale"')?'<span><i class="r"></i>puntatore senza un indirizzo valido</span>':'')}
 /* lab: {t, titolo, passo(k,s), frase(k)} quando il programma arriva dal Laboratorio */
 function initTrace(el,lab){
   lab=lab&&lab.t?lab:null;

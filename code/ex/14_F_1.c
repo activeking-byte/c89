@@ -28,16 +28,18 @@ int Distanza(char P1[], char P2[])
          dist = dist + P2[i] - P1[i];
       i++;
    }
-   while (P1[i] != '\0')                      /* P1 piu' lunga */
-   {
-      dist = dist + 26;
-      i++;
-   }
-   while (P2[i] != '\0')                      /* P2 piu' lunga */
-   {
-      dist = dist + 26;
-      i++;
-   }
+   if (P1[i] != '\0')                         /* P1 piu' lunga */
+      while (P1[i] != '\0')
+      {
+         dist = dist + 26;
+         i++;
+      }
+   else                                       /* P2 piu' lunga, o pari */
+      while (P2[i] != '\0')
+      {
+         dist = dist + 26;
+         i++;
+      }
    return dist;
 }
 

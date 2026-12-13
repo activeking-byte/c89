@@ -60,7 +60,8 @@ def compact(raw, inp, hide=()):
                         r = heaplabel(a)
                         if 'to' in v and r not in heap:
                             heap[r] = None
-                            heap[r] = {k: disp(x) for k, x in v['to'].items()}
+                            # il contenuto di un nodo liberato non vale piu': seguirlo farebbe nascere nodi mai creati
+                            heap[r] = {} if r in freed else {k: disp(x) for k, x in v['to'].items()}
                     return {'p': r}
                 if 'ch' in v: return {'c': v['ch']}
                 if 'str' in v:

@@ -149,17 +149,19 @@ int Distanza(TipoParola p1, TipoParola p2)
       else dist = dist + p2[i] - p1[i];
       i++;
    }
-   while (p1[i] != '\0')                     /* p1 piu' lunga */
-   {
-      dist = dist + 26;
-      i++;
-   }
-   while (p2[i] != '\0')                     /* p2 piu' lunga */
-   {
-      dist = dist + 26;
-      i++;
-   }
-   return dist;                 /* al piu' uno dei due cicli finali gira */
+   if (p1[i] != '\0')                         /* p1 piu' lunga */
+      while (p1[i] != '\0')
+      {
+         dist = dist + 26;
+         i++;
+      }
+   else                                       /* p2 piu' lunga, o pari */
+      while (p2[i] != '\0')
+      {
+         dist = dist + 26;
+         i++;
+      }
+   return dist;
 }
 
 int Esiste(TipoParola p, Dizionario d)
