@@ -49,7 +49,7 @@ all: test test-interprete check-syntax check-deps audit build
 
 # Prova dell'interfaccia (palestra, filtri, indizi, localStorage rotto, 375 px) con Playwright.
 # Non e' in `all` di proposito: richiede node e il pacchetto playwright con Chromium, che non sono
-# requisiti del progetto (CLAUDE.md: python3, gcc, bash). Dipende da build; si lancia a parte.
+# requisiti del progetto (python3, gcc, bash). Dipende da build; si lancia a parte.
 test-ui: build
 	@command -v node >/dev/null || { echo "test-ui: node non trovato"; exit 1; }
 	node tools/novice/test_palestra.js dist/C89_piramide.html

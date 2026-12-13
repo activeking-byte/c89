@@ -48,7 +48,7 @@ make test-ui    # prova la palestra nel browser (non è in "all")
 
 ## Contribuire
 
-Leggi `CLAUDE.md` e `site/SPEC_esercizi.md`. In breve: C89 rigoroso (dichiarazioni in cima ai blocchi,
+Leggi `site/SPEC_esercizi.md`. In breve: C89 rigoroso (dichiarazioni in cima ai blocchi,
 solo `/* */`, 3 spazi di indentazione), prosa italiana senza tono scherzoso, nessun concetto usato
 prima di averlo spiegato, ogni esercizio con testo completo, esempio e blocco "Prova con". Le
 soluzioni devono compilare con `gcc -std=c89 -pedantic -Wall -Wextra -Werror`. Non si modifica mai
