@@ -6,7 +6,7 @@
 Serve solo per (ri)generare i dati: la build usa i file gia' pronti. I programmi girano in Memoria (il
 visualizzatore 3D), poi ogni valore si confronta con la traccia classica: se uno solo differisce, si esce con errore.
 """
-import json, os, sys
+import json, os, re, sys
 
 TR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tr')
 
@@ -43,11 +43,19 @@ def foglie_classiche(d):
     if isinstance(d, dict) and 'st' in d: return [f for x in d['st'].values() for f in foglie_classiche(x)]
     return [d]
 
-def uguale(c, v, nomi):
+def indicata(v, ogg):
+    """Nome della variabile a cui punta v, scritto come nella vista classica: x, oppure v[2]."""
+    o = next(o for o in ogg if 'f' in o and v['c'] == ('g' if o['id'] == 'g' else 'f%s' % o['id']))
+    for x in o['v']:
+        for n, f in enumerate(foglie(x[2])):
+            if f['i'] <= v['a'] < f['i'] + f['d']: return '%s[%d]' % (x[0], n) if x[2]['k'] == 'a' else x[0]
+
+def uguale(c, v, nomi, ogg):
     if c is None: return True                       # la classica lo considera non ancora assegnato
     if isinstance(c, dict) and 'p' in c:
         if v['s'] == 'nullo': return c['p'] == 'NULL'
-        return not (v.get('c') or '').startswith('b') or nomi[int(v['c'][1:])] == c['p']
+        if v['c'].startswith('b'): return nomi[int(v['c'][1:])] == c['p']
+        return indicata(v, ogg) == re.sub(r' \(.*', '', c['p'])
     return not isinstance(c, (int, float)) or str(v.get('v')).split(' ')[0] == str(c) or float(v['v']) == c
 
 def prepara(traccia, nome):
@@ -82,7 +90,7 @@ def prepara(traccia, nome):
             if len(a) != len(b): continue           # stringhe: le due viste le scrivono in modo diverso
             for x, y in zip(a, b):
                 confronti += 1
-                if not uguale(x, y, nomi): sys.exit('%s, passo %d: %s vale %r qui e %r in 3D' % (nome, k + 1, dove, x, y))
+                if not uguale(x, y, nomi, pila + [ogg[p["g"]]] * (p["g"] >= 0)): sys.exit('%s, passo %d: %s vale %r qui e %r in 3D' % (nome, k + 1, dove, x, y))
     passi = [{'p': t['passi'][j]['p'], 'b': t['passi'][j]['b'], 'g': t['passi'][j]['g']} for j in pos]
     usati = sorted({i for p in passi for i in [x[0] for x in p['p']] + p['b'] + ([p['g']] if p['g'] >= 0 else [])})
     nuovo = {v: i for i, v in enumerate(usati)}

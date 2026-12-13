@@ -516,13 +516,19 @@ function carica3d(){return mod3d||(mod3d=(async()=>{
   const url=(nome,dip)=>URL.createObjectURL(new Blob([m[nome].replace(/(from\s*)(['"])([^'"]+)\2/g,(t,f,q,d)=>dip&&dip[d]?f+q+dip[d]+q:t)],{type:'text/javascript'}));
   const core=url('three.core'),three=url('three.module',{'./three.core.js':core}),orb=url('OrbitControls',{three});
   return (await import(url('scena',{three,'./lib/addons/OrbitControls.js':orb,'./disposizione.js':url('disposizione')}))).Scena})())}
+/* in legenda solo cio' che c'e' nell'esempio: niente heap prima della lezione che lo spiega */
+function leg3(d){
+  if(!d)return '';
+  const s=JSON.stringify(d.oggetti),heap=d.passi.some(p=>p.b.length);
+  return (heap?'<span><i style="background:#c98636"></i>blocco nello heap</span>':'')+(s.includes('"k":"p"')?'<span><i class="f"></i>puntatore</span>':'')+
+   (/"s":"(libero|morto)"/.test(s)?'<span><i class="r"></i>puntatore a memoria liberata</span>':'')}
 function initTrace(el){
   const t=TR[el.dataset.t];if(!t){el.textContent='traccia mancante';return}
   const notes=JSON.parse(el.querySelector('script')?el.querySelector('script').textContent:'{}');
   const title=el.dataset.title||'Esecuzione passo per passo';
   el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span>'+(t.d3&&puo3d?'<span class="vista" role="group" aria-label="Come vedere la memoria"><button type="button" data-w="classica">Classica</button><button type="button" data-w="3d">3D</button></span>':'<span>valori reali, registrati con gdb</span>')+'</div>'+
    '<div class="sc3" hidden><canvas role="img" aria-label="La memoria del programma in 3D"></canvas><button class="inq" type="button">Inquadra tutto</button><div class="sug" hidden></div><p class="avv">Preparo la scena…</p></div>'+
-   '<div class="leg3" hidden><span><i style="background:#4a78d8"></i>funzione in corso</span><span><i style="background:#c98636"></i>nodo nello heap</span><span><i class="f"></i>puntatore</span><span><i class="r"></i>puntatore a memoria liberata</span><span>Trascina per girare la scena.</span></div>'+
+   '<div class="leg3" hidden><span><i style="background:#4a78d8"></i>funzione in corso</span>'+leg3(t.d3)+'<span>Trascina per girare la scena.</span></div>'+
    '<div class="tb"><div class="src">'+t.lines.map((l,i)=>'<div data-l="'+(i+1)+'"><i>'+(i+1)+'</i>'+l+'</div>').join('')+'</div><div class="mem"></div></div>'+
    '<div class="tn"></div><div class="io"><div><b>INPUT (tastiera)</b>'+(t.in?esc(t.in):'—')+'</div><div><b>OUTPUT (video)</b><span class="o"></span></div></div>'+
    '<div class="ctl"><button data-a="0" title="inizio">⏮</button><button data-a="-1" title="indietro">◀</button><button class="main" data-a="1">Passo ▶</button><button data-a="9" title="fine">⏭</button><input type="range" min="0" max="'+(t.steps.length-1)+'" value="0"><span class="cnt"></span></div>';

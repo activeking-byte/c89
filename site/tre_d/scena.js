@@ -381,15 +381,27 @@ export class Scena {
       if (v.k === 'a') v.e.forEach((x, i) => visita(chi, `${nome}[${i}]`, x));
       else if (v.i !== undefined) m.set(chi + ':' + v.i, nome);
     };
-    for (const [io] of p.p) { const o = this.t.oggetti[io]; o.v.forEach(([n, , v]) => visita('f' + o.id, n, v)); }
-    if (p.g >= 0) this.t.oggetti[p.g].v.forEach(([n, , v]) => visita('g', n, v));
+    // una struttura e il suo primo campo hanno lo stesso indirizzo: il tipo del puntatore dice quale dei due si intende
+    const intera = (chi, nome, tipo, v) => {
+      let x = v;
+      while (x.k === 's' && x.c.length) x = x.c[0][1];
+      if (v.k === 's' && x.i !== undefined) m.set(`${chi}:${x.i}=${tipo}`, nome);
+    };
+    for (const [io] of p.p) { const o = this.t.oggetti[io]; o.v.forEach(([n, tipo, v]) => { visita('f' + o.id, n, v); intera('f' + o.id, n, tipo, v); }); }
+    if (p.g >= 0) this.t.oggetti[p.g].v.forEach(([n, tipo, v]) => { visita('g', n, v); intera('g', n, tipo, v); });
     for (const io of p.b) m.set('b' + this.t.oggetti[io].id, this.t.oggetti[io].nome);
     return m;
   }
 
-  dice(v) {
+  /** Nome della variabile a cui punta v, dato il tipo del puntatore. */
+  indicata(v, tipo = '') {
+    const k = v.c + ':' + v.a;
+    return this.nomi.get(`${k}=${tipo.replace(/\s*\*$/, '')}`) || this.nomi.get(k);
+  }
+
+  dice(v, tipo) {
     if (v.k === 'p' && v.t === undefined && v.c?.[0] === 'b') return this.nomi.get(v.c);
-    if (v.k === 'p' && v.s === 'vivo' && v.t === undefined) return '&' + (this.nomi.get(v.c + ':' + v.a) || '…');
+    if (v.k === 'p' && v.s === 'vivo' && v.t === undefined) return '&' + (this.indicata(v, tipo) || '…');
     return diceValore(v);
   }
 
@@ -407,7 +419,7 @@ export class Scena {
     const righe = f.righe.map(r => this.riga(r, id, vecchi, false));
     this.scheda(o, id, {
       w: LARGA_PILA, h: f.h, titolo: id === 'g' ? 'Variabili globali' : f.o.f + '()', nota: f.riga ? `riga ${f.riga}` : '',
-      righe, corpo: f.cima ? 'cima' : 'pila', colore: C.pila, vuota: 'ancora nessuna variabile',
+      righe, corpo: f.cima ? 'cima' : 'pila', colore: C.pila, vuota: 'nessuna variabile',
     }, partenze, 'dx');
   }
 
@@ -432,7 +444,7 @@ export class Scena {
       nome: r.nome, tipo: r.tipo, celle: r.celle.map((v, i) => {
         const rotto = v.k === 'p' && ROTTO.has(v.s) && !spento, velato = !!v.x || v.s === 'incerto';
         const nuovo = !!vecchi && !spento && v.i !== undefined && !velato && vecchi.get(chi + v.i) !== v.v && !v.testo;
-        let testo = this.dice(v);
+        let testo = this.dice(v, r.tipo);
         if (r.celle.length > 1) testo = testo.replace(/^-?\d+ '(.+)'$/s, '$1');
         return { v, testo, rotto, velato, nuovo, nome: r.da === undefined ? r.nome : `[${r.da + i}]` };
       }),
@@ -457,7 +469,7 @@ export class Scena {
       for (const c of geo) if (c.nuovo) this.lampo(o, c.x, c.y, c.w, c.h, q.colore, 1);
     o.geo = geo;
     for (const c of geo) {
-      if (c.v.i !== undefined && !c.v.testo) this.celle.push({ id, lato, i: c.v.i, d: c.v.d, x: c.x, y: -c.y - c.h / 2, w: c.w });
+      if (c.v.i !== undefined && !c.v.testo) this.celle.push({ id, lato, i: c.v.i, d: c.v.d, x: c.x, y: -c.y - c.h / 2, w: c.w, ultima: c.x + c.w > q.w - BORDO - 0.1 });
       if (c.v.k === 'p' && !q.spento) partenze.push({ o, id, v: c.v, x: c.x + c.w, y: -c.y - c.h / 2 });
     }
   }
@@ -518,9 +530,16 @@ export class Scena {
       const inizio = this.t.passi[this.n].b.map(i => this.t.oggetti[i]).find(b => 'b' + b.id === v.c).i;
       // all'inizio di un blocco si punta il blocco; più avanti, la cella precisa
       if (v.a === inizio || !c) return { o, x: -0.06, y: -TITOLO / 2, lato: -1 };
-      return { o, x: c.x + c.w / 2, y: c.y - RIGA / 2 + 0.04, lato: 0 };     // da sotto, senza coprire le vicine
+      return this.inMezzo(o, c);
     }
-    return c ? { o, x: c.x + c.w, y: c.y, lato: 1 } : null;
+    if (!c) return null;
+    return c.ultima ? { o, x: c.x + c.w, y: c.y, lato: 1 } : this.inMezzo(o, c);
+  }
+
+  /** Un elemento in mezzo a una riga si indica in verticale, senza coprire i vicini: dall'alto se sopra c'è solo il titolo. */
+  inMezzo(o, c) {
+    const su = c.y > -TITOLO - RIGA ? 1 : -1;
+    return { o, x: c.x + c.w / 2, y: c.y + su * (RIGA / 2 - 0.04), lato: 0, su };
   }
 
   filo(p) {
@@ -542,7 +561,11 @@ export class Scena {
     f.colore.set(colore);
     for (const m of [f.punta, f.palla, f.tappo, ...f.croce.children]) m.material = this.tinta(colore);
     this.piega(f);
-    if (a?.lato === 0) f.c.m.set(-0.25, -1.1, 0.7);
+    if (a?.lato === 0) {
+      const daPila = v.c[0] !== 'b';
+      if (daPila) f.b.m.set(2, 0, 0.6);                              // si esce a destra e si rientra sopra la riga
+      f.c.m.set(daPila ? LARGA_PILA - a.x + 1.4 : -0.25, a.su * 1.4, 0.6);
+    }
     return id;
   }
 
@@ -674,7 +697,7 @@ export class Scena {
     if (v.x) parti.push('Mai inizializzato: contiene un valore a caso.');
     else if (v.k === 'p') parti.push({
       nullo: 'Non punta a nulla.', incerto: 'Mai inizializzato: non si sa dove punta.',
-      vivo: v.c?.[0] === 'b' ? `Punta a ${chi}.` : `Punta alla variabile ${this.nomi.get(v.c + ':' + v.a) || ''}.`,
+      vivo: v.c?.[0] === 'b' ? `Punta a ${chi}.` : `Punta alla variabile ${this.indicata(v, tipo) || ''}.`,
       libero: `Punta a ${chi}, già liberato.`,
       morto: 'Punta a una variabile che non esiste più.' + (v.riusato ? ' Quel posto ora è usato da altro.' : ''),
       oltre: `Punta subito dopo la fine di ${chi}: lecito, ma non va letto.`,

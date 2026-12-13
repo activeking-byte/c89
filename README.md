@@ -18,7 +18,7 @@ Sito: https://activeking-byte.github.io/c89/
   il codice e il motivo per cui funzionano.
 - **La palestra.** Esercizi extra, filtrabili per lezione, schema, difficoltà e stato, ciascuno con indizi graduali e
   soluzione. Nessun esercizio è bloccato: scegli quello che vuoi.
-- **La vista 3D.** Nella lezione 19 la memoria degli esempi passo passo si può vedere in due modi, *Classica* o *3D*, con
+- **La vista 3D.** Nelle lezioni 12-19 la memoria degli esempi passo passo si può vedere in due modi, *Classica* o *3D*, con
   gli stessi passi e gli stessi valori. La scelta resta salvata.
 - **I progressi** si salvano nel browser (localStorage): restano sullo stesso dispositivo e browser.
 

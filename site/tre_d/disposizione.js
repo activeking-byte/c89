@@ -146,7 +146,7 @@ export function disponiPila(passo, oggetti, massimo = 11) {
     f.y = y;                                        // bordo in alto
     f.z = Math.min(j, 8) * 0.5;
     f.cima = j === viste.length - 1;
-    y += 0.34;
+    y += 0.44;
   });
   if (passo.g >= 0) {
     const f = { o: oggetti[passo.g], riga: 0, y: -0.8, z: 0, cima: false };
