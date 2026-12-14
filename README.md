@@ -54,16 +54,14 @@ prima di averlo spiegato, ogni esercizio con testo completo, esempio e blocco "P
 soluzioni devono compilare con `gcc -std=c89 -pedantic -Wall -Wextra -Werror`. Non si modifica mai
 `dist/` a mano: si cambiano le sorgenti e `make all` deve uscire con 0.
 
-## Licenze
+## Terze parti
 
-Codice, script e template: MIT (`LICENSE`). Testi di lezioni, esercizi e schemi: CC BY-SA 4.0
-(`LICENSE-contenuti`). I testi d'esame citati restano di chi li ha prodotti. La vista 3D usa three.js, licenza
-MIT (`site/tre_d/LICENSE-three`).
+I testi d'esame citati restano di chi li ha prodotti. La vista 3D usa three.js, licenza MIT (`site/tre_d/LICENSE-three`).
 
 ## Pubblicare il sito
 
 1. Crea un repository pubblico su GitHub e carica il progetto con branch `main`.
 2. Su GitHub: Settings → Pages → Source: **GitHub Actions**.
-3. Ogni push su `main` esegue `.github/workflows/pages.yml`: lancia `make all` e pubblica
+3. Ogni push su `main` esegue il workflow alla radice del repository (`.github/workflows/pages.yml`): lancia `make all` e pubblica
    `dist/C89_piramide.html` come `index.html`. Il workflow si può lanciare anche a mano (Actions →
    Pubblica il sito → Run workflow).
